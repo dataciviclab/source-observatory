@@ -1,6 +1,6 @@
 {
   "source_id": "istat_sdmx",
-  "generated_at": "2026-11-23T13:43:09+00:00",
+  "generated_at": "2026-11-30T14:27:43+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Endpoint SDMX ricco e ad alto valore per scouting e source-check.",
-    "last_probed": "2026-11-23"
+    "last_probed": "2026-11-30"
   },
   "health": {
     "radar_status": "GREEN",
@@ -20,23 +20,23 @@
     "ssl_fallback": false
   },
   "inventory": {
-    "total_items": 4996,
-    "active_items": 4996,
+    "total_items": 5051,
+    "active_items": 5051,
     "stale_items": 0,
     "method": "dataflow_count",
-    "captured_at": "2026-11-23T13:14:00+00:00",
+    "captured_at": "2026-11-30T13:59:49+00:00",
     "baseline_value": 4212,
     "baseline_date": "2026-04-10",
     "freshness_hours": 0.5,
-    "delta": 784,
-    "delta_pct": 18.6,
+    "delta": 839,
+    "delta_pct": 19.9,
     "formats": {
-      "SDMX": 4996
+      "SDMX": 5051
     }
   },
   "source_check": {
-    "last_run": "2026-11-23T13:43:09Z",
-    "total_scored": 3611,
+    "last_run": "2026-11-30T14:27:43Z",
+    "total_scored": 3662,
     "reachable": 0,
     "csv_count": 0,
     "with_csv_schema": 0,
@@ -44,7 +44,7 @@
     "top_items": [],
     "not_checked_non_csv": 0,
     "blocked_items": 0,
-    "validation_skipped": 3611,
+    "validation_skipped": 3662,
     "catalog_only": true,
     "probeable_items": 0,
     "reachability_pct": null,
@@ -53,7 +53,7 @@
       "score": 10.0,
       "perc_aperto": 0.0,
       "perc_reachable": 0.0,
-      "total": 3611,
+      "total": 3662,
       "fonte": "source_check"
     }
   },
@@ -84,6 +84,10 @@
     },
     {
       "slug": "istat_occupazione_provinciale",
+      "status": "in_use"
+    },
+    {
+      "slug": "istat_pendolarismo_od",
       "status": "in_use"
     },
     {

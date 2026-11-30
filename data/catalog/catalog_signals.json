@@ -1,13 +1,13 @@
 {
-  "captured_at": "2026-11-23T13:43:09+00:00",
-  "sources_checked": 39,
+  "captured_at": "2026-11-30T14:27:43+00:00",
+  "sources_checked": 40,
   "signals": [
     {
       "source": "aci",
       "protocol": "ckan",
       "signal_type": "validated_metrics",
-      "result": "changed",
-      "detail": "reachable=40.0%; readiness=4.0",
+      "result": "unreachable",
+      "detail": "reachable=0.0%; readiness=0.4",
       "metric_value": 5,
       "suggested_action": "nessuna"
     },
@@ -16,8 +16,8 @@
       "protocol": "ckan",
       "signal_type": "validated_metrics",
       "result": "changed",
-      "detail": "reachable=100.0%; readiness=9.8",
-      "metric_value": 33,
+      "detail": "reachable=0.0%",
+      "metric_value": 65506,
       "suggested_action": "nessuna"
     },
     {
@@ -51,9 +51,9 @@
       "source": "aifa",
       "protocol": "html",
       "signal_type": "validated_metrics",
-      "result": "unreachable",
-      "detail": "reachable=3.3%; readiness=1.2",
-      "metric_value": 30,
+      "result": "stable",
+      "detail": "reachable=100.0%; readiness=9.7",
+      "metric_value": 28,
       "suggested_action": "nessuna"
     },
     {
@@ -178,7 +178,7 @@
       "protocol": "ckan",
       "signal_type": "validated_metrics",
       "result": "changed",
-      "detail": "reachable=99.4%; readiness=9.9",
+      "detail": "reachable=99.2%; readiness=9.9",
       "metric_value": 1814,
       "suggested_action": "nessuna"
     },
@@ -197,7 +197,7 @@
       "signal_type": "validated_metrics",
       "result": "changed",
       "detail": "reachable=0.0%",
-      "metric_value": 3611,
+      "metric_value": 3662,
       "suggested_action": "nessuna"
     },
     {
@@ -207,6 +207,15 @@
       "result": "unreachable",
       "detail": "reachable=0.0%; readiness=1.0",
       "metric_value": 83,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "mef_dag",
+      "protocol": "html",
+      "signal_type": "validated_metrics",
+      "result": "health_only",
+      "detail": "no data",
+      "metric_value": 0,
       "suggested_action": "nessuna"
     },
     {
@@ -233,7 +242,7 @@
       "signal_type": "validated_metrics",
       "result": "changed",
       "detail": "reachable=0.0%",
-      "metric_value": 45,
+      "metric_value": 43,
       "suggested_action": "nessuna"
     },
     {
@@ -250,7 +259,7 @@
       "protocol": "ckan",
       "signal_type": "validated_metrics",
       "result": "stable",
-      "detail": "reachable=90.9%; readiness=7.3",
+      "detail": "reachable=90.9%; readiness=7.4",
       "metric_value": 44,
       "suggested_action": "nessuna"
     },
@@ -267,8 +276,8 @@
       "source": "mit_opendata",
       "protocol": "ckan",
       "signal_type": "validated_metrics",
-      "result": "changed",
-      "detail": "reachable=78.6%; readiness=7.6",
+      "result": "unreachable",
+      "detail": "reachable=0.0%; readiness=0.9",
       "metric_value": 56,
       "suggested_action": "nessuna"
     },
@@ -296,7 +305,7 @@
       "signal_type": "validated_metrics",
       "result": "changed",
       "detail": "reachable=0.0%",
-      "metric_value": 3882,
+      "metric_value": 240,
       "suggested_action": "nessuna"
     },
     {
