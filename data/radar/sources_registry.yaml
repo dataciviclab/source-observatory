@@ -1,4 +1,5 @@
 istat_sdmx:
+  name: "ISTAT — SDMX"
   source_kind: catalog
   protocol: sdmx
   observation_mode: catalog-watch
@@ -36,6 +37,7 @@ istat_sdmx:
     skip_item_validation_reason: 'Catalogo SDMX di 3.580 gruppi: il validate item-level
       non aggiunge segnale rispetto al dataflow inventory.'
 anac:
+  name: "ANAC — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -74,6 +76,7 @@ anac:
   user_agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko)
     Chrome/120.0.0.0 Safari/537.36
 inps:
+  name: "INPS — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -114,6 +117,7 @@ inps:
     - inps_rdc_pdc
     - inps_retribuzioni
 openbdap:
+  name: "OpenBDAP — Ragioneria Generale dello Stato"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -172,6 +176,7 @@ openbdap:
       item-level su tutti non aggiunge segnale rispetto a inventory/diff (e il catalogo
       è dominato da partizioni annuali della stessa serie).'
 inail_opendata:
+  name: "INAIL — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -186,6 +191,7 @@ inail_opendata:
   datasets_in_use:
     - inail_malattie_professionali
 mim_opendata:
+  name: "MIM — Open Data (Istruzione e Merito)"
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
@@ -221,6 +227,7 @@ mim_opendata:
     - mim_personale_ata_supplenti
     - mim_scuola_infanzia
 dati_camera:
+  name: "Camera dei Deputati — Linked Data"
   source_kind: catalog
   protocol: sparql
   observation_mode: catalog-watch
@@ -272,6 +279,7 @@ dati_camera:
     - membri_governo
     - silos_infrastrutture
 dati_senato:
+  name: "Senato della Repubblica — Linked Data"
   source_kind: catalog
   protocol: sparql
   observation_mode: catalog-watch
@@ -327,6 +335,7 @@ dati_senato:
     - senato_votazioni
     - senato_votazioni_oggetto
 ispra_linked_data:
+  name: "ISPRA — Linked Data"
   source_kind: catalog
   protocol: sparql
   observation_mode: catalog-watch
@@ -373,6 +382,7 @@ ispra_linked_data:
     - ispra_ru_import
     - ispra_urban
 consip_open_data:
+  name: "Consip — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -403,6 +413,7 @@ consip_open_data:
     - consip_partecipazioni
     - consip_rdo_td_stipulate
 lavoro_opendata:
+  name: "Ministero del Lavoro — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -427,6 +438,7 @@ lavoro_opendata:
     - minlavoro_agevolazioni
     - minlavoro_flussi
 mur_ustat:
+  name: "MUR — USTAT Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -467,6 +479,7 @@ mur_ustat:
     - mur_personale_ateneo
     - mur_tasso_abbandono
 opencoesione:
+  name: "OpenCoesione"
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
@@ -505,6 +518,7 @@ opencoesione:
     - opencoesione_progetti_esteso
     - opencoesione_soggetti
 mef_dag:
+  name: "MEF — DAG Pensioni"
   source_kind: catalog
   protocol: html
   observation_mode: radar-only
@@ -518,6 +532,7 @@ mef_dag:
     - oneri_pensioni_pa
     - pensioni_pa_dag
 mef_finanze:
+  name: "MEF — Dipartimento delle Finanze"
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
@@ -561,6 +576,7 @@ mef_finanze:
     - iva_sez_attivita
     - mef_irpef_regionale
 opencivitas:
+  name: "OpenCivitas"
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
@@ -595,6 +611,7 @@ opencivitas:
     - opencivitas_glossario
     - opencivitas_indicatori
 aifa:
+  name: "AIFA — Dati"
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
@@ -621,6 +638,7 @@ aifa:
     - aifa_spesa_consumo
   last_probed: '2026-12-01'
 dait:
+  name: "DAIT — Open Data"
   source_kind: catalog
   protocol: html
   observation_mode: radar-only
@@ -636,6 +654,7 @@ dait:
     - dait_amministratori_locali
     - dait_amministratori_storico
 eligendo:
+  name: "Eligendo — Archivio elettorale"
   source_kind: catalog
   protocol: html
   observation_mode: radar-only
@@ -657,6 +676,7 @@ eligendo:
     - elezioni_referendum
     - elezioni_regionali
 mit_opendata:
+  name: "MIT — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -682,6 +702,7 @@ mit_opendata:
     note: Conteggio via package_search con fq=organization:ministero-infrastrutture-e-trasporti
       su dati.gov.it.
 openga:
+  name: "Giustizia Amministrativa — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -706,6 +727,7 @@ openga:
     - ga_sentenze_brevi
     - openga_ricorsi_appalto
 giustizia_statistiche:
+  name: "Ministero della Giustizia — Statistiche"
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
@@ -752,6 +774,7 @@ giustizia_statistiche:
     skip_item_validation_reason: 'Export XLSX non gestiti dal validator tabellare:
       validate item-level non probeable.'
 corte_costituzionale:
+  name: "Corte Costituzionale — Open Data"
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
@@ -775,6 +798,7 @@ corte_costituzionale:
     - pronunce_corte_costituzionale
     - sentenze_complete
 terna_opendata:
+  name: "Terna — Open Data"
   source_kind: catalog
   protocol: rest
   observation_mode: radar-only
@@ -831,6 +855,7 @@ terna_opendata:
     - terna_load_oraria
     - terna_storage_accumuli
 ministero_interno:
+  name: "Ministero dell'Interno — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: radar-only
@@ -853,6 +878,7 @@ ministero_interno:
     AIRE). Alto valore civico per analisi territoriale del voto.
   datasets_in_use: []
 agid:
+  name: "AgID — IndicePA"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -890,6 +916,7 @@ agid:
     skip_item_validation_reason: 'Resource xlsx/json non gestite dal validator tabellare:
       il validate è strutturalmente non probeable.'
 noipa_sparql:
+  name: "NoiPA — SPARQL"
   source_kind: catalog
   protocol: sparql
   observation_mode: catalog-watch
@@ -925,6 +952,7 @@ noipa_sparql:
     - noipa_ritenute_fiscali
     - noipa_ritenute_previdenziali
 mimit_rna:
+  name: "MIMIT — RNA Aiuti di Stato"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -959,6 +987,7 @@ mimit_rna:
     - rna_aiuti_stato
     - rna_misure
 ministero_turismo_opendata:
+  name: "Ministero del Turismo — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: radar-only
@@ -983,6 +1012,7 @@ ministero_turismo_opendata:
     #17 aperta per dati micro BDSR e catalogo completo.'
   datasets_in_use: []
 ministero_salute:
+  name: "Ministero della Salute — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -1013,6 +1043,7 @@ ministero_salute:
     - strutture_asl
     - strutture_ricovero_asl
 agcm:
+  name: "AGCM — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -1044,6 +1075,7 @@ agcm:
     ancora in uso.'
   datasets_in_use: []
 unioncamere:
+  name: "Unioncamere — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: radar-only
@@ -1056,6 +1088,7 @@ unioncamere:
     Se non emerge un catalogo proprio, valutare la rimozione dalla registry.'
   datasets_in_use: []
 pagopa:
+  name: "PagoPA — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: radar-only
@@ -1079,6 +1112,7 @@ pagopa:
     PA e adozione piattaforme digitali (IO, SEND).'
   datasets_in_use: []
 art_opendata:
+  name: "ART — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -1104,6 +1138,7 @@ art_opendata:
   datasets_in_use:
     - art_taxi_ncc
 aci:
+  name: "ACI — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -1137,6 +1172,7 @@ aci:
     - aci_radiazioni_classe_euro
     - aci_usato_proprieta
 adm_opendata:
+  name: "ADM — Open Data"
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -1162,6 +1198,7 @@ adm_opendata:
   datasets_in_use:
     - adm_accertato_accise
 arera:
+  name: "ARERA — Dati e statistiche"
   source_kind: catalog
   protocol: html
   observation_mode: radar-only
@@ -1174,6 +1211,7 @@ arera:
     pagine Drupal paginate (?pagina=N&settore=S), nessun catalogo né API. Assente
     da dati.gov.it. Collector paginato da costruire: per ora radar-only.'
 covip:
+  name: "COVIP — Open Data"
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
@@ -1205,6 +1243,7 @@ covip:
       - https://www.covip.it/open-data
     delay_seconds: 0.3
 agenas:
+  name: "AGENAS — Statistiche"
   source_kind: catalog
   protocol: html
   observation_mode: radar-only
@@ -1216,6 +1255,7 @@ agenas:
     apparecchiature, performance delle aziende SSN. Report e dashboard, niente bulk
     né API; data.agenas.it è raccolta dati autenticata. Assente da dati.gov.it.'
 gse:
+  name: "GSE — Open Data"
   source_kind: catalog
   protocol: html
   observation_mode: radar-only
