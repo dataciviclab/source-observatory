@@ -16,13 +16,16 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 from contextlib import AbstractContextManager, contextmanager
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
 import duckdb
+from lab_connectors.duckdb import safe_connect
 from lab_connectors.gcs.paths import CLEAN_BUCKET, parse_gs_url
 from lab_connectors.http import HttpClient
 
@@ -51,6 +54,13 @@ _RADAR_HISTORY_JSON = RADAR_HISTORY_PATH
 _STATUS_MD = STATUS_MD_PATH
 _REGISTRY_YAML = REGISTRY_PATH
 _DEFAULT_CACHE_MAX_AGE_HOURS = 24
+_DEFAULT_TIMESTAMP_TOLERANCE_MINUTES = 60
+_GCS_INFO_CACHE: dict[str, tuple[float, dict[str, Any] | None]] = {}
+
+
+class StaleArtifactError(RuntimeError):
+    """Nessun artifact valido e fresco: meglio un errore esplicito."""
+
 
 # ── GCS prefix defaults ──────────────────────────────────────────────────────
 
@@ -111,6 +121,104 @@ def _cache_max_age_hours() -> int:
 
 def _gcs_prefix(env_name: str) -> str | None:
     return _env(f"SO_{env_name}") or _env(env_name) or _DEFAULT_GCS_PREFIXES.get(env_name)
+
+
+def _timestamp_tolerance_minutes() -> int:
+    raw = _env("SO_ARTIFACT_TIMESTAMP_TOLERANCE_MINUTES")
+    if raw is None:
+        return _DEFAULT_TIMESTAMP_TOLERANCE_MINUTES
+    try:
+        return max(0, int(raw))
+    except ValueError:
+        return _DEFAULT_TIMESTAMP_TOLERANCE_MINUTES
+
+
+def _parse_timestamp(value: Any) -> datetime | None:
+    """Parse ISO/date/HTTP-date in un datetime UTC; None se non interpretabile."""
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            parsed = parsedate_to_datetime(text)
+        except (TypeError, ValueError):
+            return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def _gcs_object_info(uri: str, *, timeout: int = 5) -> dict[str, Any] | None:
+    """HEAD pubblico GCS: Last-Modified/generation, con cache breve."""
+    now = time.monotonic()
+    cached = _GCS_INFO_CACHE.get(uri)
+    if cached and now - cached[0] < 60:
+        return cached[1]
+    client = HttpClient(timeout=timeout)
+    try:
+        result = client.head(_public_url(uri))
+        if not result.is_ok or result.response is None:
+            info = None
+        else:
+            info = {
+                "last_modified": result.response.headers.get("last-modified"),
+                "generation": result.response.headers.get("x-goog-generation"),
+                "content_length": result.response.headers.get("content-length"),
+            }
+    except Exception:
+        info = None
+    finally:
+        client.close()
+    _GCS_INFO_CACHE[uri] = (now, info)
+    return info
+
+
+def _local_artifact_timestamp(artifact: "_ParquetArtifact | _JsonArtifact") -> datetime | None:
+    """Timestamp interno dell'artifact locale; None se non disponibile.
+
+    Non usiamo il solo mtime: un git checkout può assegnare un mtime recente
+    a un contenuto vecchio. Per inventory/JSON leggiamo il timestamp interno;
+    per validated usiamo pipeline/summary.json.
+    """
+    path = artifact.local_path
+    if not path.exists():
+        return None
+    try:
+        if isinstance(artifact, _JsonArtifact):
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            for key in ("generated_at", "captured_at", "probe_date"):
+                parsed = _parse_timestamp(payload.get(key))
+                if parsed:
+                    return parsed
+            return None
+        if artifact.name == "catalog_inventory_latest.parquet":
+            escaped = str(path).replace("'", "''")
+            with safe_connect(client="source-observatory-mcp") as con:
+                row = con.execute(
+                    f"SELECT max(captured_at) FROM read_parquet('{escaped}')"
+                ).fetchone()
+            return _parse_timestamp(row[0] if row else None)
+        summary = _REPO_ROOT / "data" / "pipeline" / "summary.json"
+        if summary.exists():
+            payload = json.loads(summary.read_text(encoding="utf-8"))
+            return _parse_timestamp(payload.get("generated_at"))
+        return None
+    except Exception:
+        return None
+
+
+def _probe_local_parquet(path: Path) -> bool:
+    try:
+        escaped = str(path).replace("'", "''")
+        with safe_connect(client="source-observatory-mcp") as con:
+            con.execute(f"SELECT 1 FROM read_parquet('{escaped}') LIMIT 1").fetchone()
+        return True
+    except Exception:
+        return False
 
 
 # ── Artifact types ────────────────────────────────────────────────────────────
@@ -220,6 +328,8 @@ def _artifact_cache_info(
     source: str = "local_cache",
     uri: str | None = None,
     fallback_warning: str | None = None,
+    selected_reason: str | None = None,
+    gcs_last_modified: str | None = None,
 ) -> dict[str, Any]:
     stat = path.stat()
     modified_at = datetime.fromtimestamp(stat.st_mtime, timezone.utc)
@@ -234,6 +344,8 @@ def _artifact_cache_info(
         "age_hours": round(age_hours, 2),
         "max_age_hours": max_age_hours,
         "stale": stale,
+        "selected_reason": selected_reason,
+        "gcs_last_modified": gcs_last_modified,
         "source_of_truth": "GitHub Actions artifact or configured GCS prefix",
     }
     if source == "gcs":
@@ -269,11 +381,18 @@ def _gs_to_s3(uri: str) -> str:
     return f"s3://{bucket}/{key}"
 
 
-def _direct_cache_info(uri: str) -> dict[str, Any]:
+def _direct_cache_info(
+    uri: str,
+    *,
+    selected_reason: str | None = None,
+    gcs_last_modified: str | None = None,
+) -> dict[str, Any]:
     """Cache info per artifact letto direttamente da GCS via S3 (nessun file locale)."""
     return {
         "source": "gcs_direct",
         "uri": uri,
+        "selected_reason": selected_reason,
+        "gcs_last_modified": gcs_last_modified,
         "note": "Lettura diretta da GCS via S3 — nessuna cache locale.",
     }
 
@@ -342,70 +461,139 @@ def _copy_gcs_to_temp(uri: str, artifact_name: str) -> Path:
 def _resolved_artifact(artifact: _ParquetArtifact | _JsonArtifact):
     backend = _artifact_backend()
     uri = artifact.gcs_uri()
-    fallback_warning = None
-    local_available = artifact.local_path.exists()
+    local_path = artifact.local_path
+    local_available = local_path.exists()
+    now = datetime.now(timezone.utc)
+    max_age_hours = _cache_max_age_hours()
+    tolerance = timedelta(minutes=_timestamp_tolerance_minutes())
 
-    # Modalità auto: locale prima, GCS come fallback
-    if backend == "auto" and local_available:
-        yield (
-            artifact.local_path,
-            _artifact_cache_info(
-                artifact.local_path,
-                source="local_cache",
-                uri=uri,
-            ),
+    local_ts = _local_artifact_timestamp(artifact) if local_available else None
+    local_age_hours = (now - local_ts).total_seconds() / 3600 if local_ts is not None else None
+    if local_age_hours is None and local_available:
+        # Fallback esplicito: mtime è meglio di niente, ma non è una prova.
+        local_age_hours = (
+            now - datetime.fromtimestamp(local_path.stat().st_mtime, timezone.utc)
+        ).total_seconds() / 3600
+    local_fresh = local_age_hours is not None and local_age_hours <= max_age_hours
+
+    gcs_info = _gcs_object_info(uri) if uri and backend in {"auto", "gcs"} else None
+    gcs_ts = _parse_timestamp((gcs_info or {}).get("last_modified"))
+    gcs_last_modified = (gcs_info or {}).get("last_modified")
+
+    def _local_info(reason: str, warning: str | None = None) -> dict[str, Any]:
+        return _artifact_cache_info(
+            local_path,
+            source="local_cache",
+            uri=uri,
+            fallback_warning=warning,
+            selected_reason=reason,
+            gcs_last_modified=gcs_last_modified,
         )
-        return
 
-    # Modalità auto (senza locale) o gcs → tenta GCS
-    if backend in {"auto", "gcs"} and uri:
-        # Parquet → lettura diretta via DuckDB S3 (nessun download)
+    def _yield_gcs(reason: str, *, validate: bool = True) -> Any:
+        if uri is None:
+            raise FileNotFoundError(f"{artifact.name}: nessun GCS URI configurato")
         if isinstance(artifact, _ParquetArtifact):
             s3_uri = _gs_to_s3(uri)
-            if backend == "gcs" or _probe_s3_parquet(s3_uri):
-                yield s3_uri, _direct_cache_info(s3_uri)
-                return
-            # auto + S3 non raggiungibile → fall through to local cache
-            fallback_warning = (
-                f"S3 URI {s3_uri} non raggiungibile; uso cache locale se disponibile."
+            if validate and not _probe_s3_parquet(s3_uri):
+                raise FileNotFoundError(f"{artifact.name}: GCS non leggibile ({uri})")
+            return s3_uri, _direct_cache_info(
+                s3_uri,
+                selected_reason=reason,
+                gcs_last_modified=gcs_last_modified,
             )
-        else:
-            # JSON → download su temp file
-            tmp_path: Path | None = None
-            try:
-                tmp_path = _copy_gcs_to_temp(uri, artifact.name)
-            except Exception as exc:
-                if backend == "gcs":
-                    raise RuntimeError(
-                        f"Cannot read {artifact.name} from GCS {uri}: {exc}"
-                    ) from exc
-                fallback_warning = (
-                    f"Cannot read GCS artifact {uri}; using local cache if available."
-                )
-            else:
-                try:
-                    yield tmp_path, _artifact_cache_info(tmp_path, source="gcs", uri=uri)
-                    return
-                finally:
-                    tmp_path.unlink(missing_ok=True)
-
-    # Fallback: locale se non ancora tentato (solo per backend == "gcs" che arriva qui)
-    if not local_available:
-        local_available = artifact.local_path.exists()
-    if local_available:
-        yield (
-            artifact.local_path,
-            _artifact_cache_info(
-                artifact.local_path,
-                source="local_cache",
-                uri=uri,
-                fallback_warning=fallback_warning,
-            ),
+        tmp_path = _copy_gcs_to_temp(uri, artifact.name)
+        return tmp_path, _artifact_cache_info(
+            tmp_path,
+            source="gcs",
+            uri=uri,
+            selected_reason=reason,
+            gcs_last_modified=gcs_last_modified,
         )
+
+    if backend == "local":
+        if not local_available:
+            raise FileNotFoundError(f"{artifact.name} not found at {local_path}")
+        if isinstance(artifact, _ParquetArtifact) and not _probe_local_parquet(local_path):
+            raise FileNotFoundError(f"{artifact.name}: parquet locale non leggibile ({local_path})")
+        yield local_path, _local_info("explicit_local")
+        return
+
+    if backend == "gcs":
+        if uri is None:
+            raise FileNotFoundError(f"{artifact.name}: nessun GCS URI configurato")
+        # Per i parquet _yield_gcs verifica la leggibilità; per JSON scarica.
+        if isinstance(artifact, _ParquetArtifact):
+            s3_uri, cache = _yield_gcs("explicit_gcs", validate=False)
+            yield s3_uri, cache
+            return
+        tmp_path, cache = _yield_gcs("explicit_gcs")
+        try:
+            yield tmp_path, cache
+        finally:
+            tmp_path.unlink(missing_ok=True)
+        return
+
+    # auto
+    local_valid = True
+    if local_available and isinstance(artifact, _ParquetArtifact):
+        local_valid = _probe_local_parquet(local_path)
+
+    if local_available and local_valid and gcs_ts is not None:
+        if local_ts is not None and local_ts > gcs_ts + tolerance:
+            yield local_path, _local_info("local_newer")
+            return
+        try:
+            s3_uri, cache = _yield_gcs("gcs_newer")
+        except Exception:
+            if local_fresh:
+                yield (
+                    local_path,
+                    _local_info(
+                        "gcs_fallback_local",
+                        "GCS non leggibile; uso locale entro la soglia di freschezza.",
+                    ),
+                )
+                return
+            raise
+        if isinstance(artifact, _ParquetArtifact):
+            yield s3_uri, cache
+            return
+        try:
+            yield s3_uri, cache
+        finally:
+            s3_uri.unlink(missing_ok=True)
+        return
+
+    if local_available and local_valid:
+        if local_fresh:
+            yield (
+                local_path,
+                _local_info(
+                    "local_only_fresh",
+                    "GCS non disponibile o senza timestamp; uso locale entro la soglia.",
+                ),
+            )
+            return
+        raise StaleArtifactError(
+            f"{artifact.name}: locale non fresco "
+            f"({local_age_hours:.1f}h > {max_age_hours}h) e GCS non disponibile "
+            f"({uri or 'nessun URI'})."
+        )
+
+    if uri is not None and gcs_info is not None:
+        s3_uri, cache = _yield_gcs("gcs_only")
+        if isinstance(artifact, _ParquetArtifact):
+            yield s3_uri, cache
+            return
+        try:
+            yield s3_uri, cache
+        finally:
+            s3_uri.unlink(missing_ok=True)
         return
 
     raise FileNotFoundError(
-        f"{artifact.name} not found locally at {artifact.local_path}"
+        f"{artifact.name} not found locally at {local_path}"
         + (f" and no readable GCS artifact at {uri}" if uri else "")
     )
 

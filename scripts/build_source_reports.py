@@ -25,7 +25,11 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from scripts._constants import STALE_REASON_NOT_CATALOG_WATCH, load_registry
+from scripts._constants import (
+    STALE_REASON_NOT_CATALOG_WATCH,
+    STALE_REASON_UNSCOPED_FALLBACK,
+    load_registry,
+)
 from scripts.engine.report import build_report
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -58,7 +62,10 @@ def _load_inventory_rows() -> dict[str, list[dict]]:
         sid = r.get("source_id")
         if not sid:
             continue
-        if r.get("stale_reason") == STALE_REASON_NOT_CATALOG_WATCH:
+        if r.get("stale_reason") in {
+            STALE_REASON_NOT_CATALOG_WATCH,
+            STALE_REASON_UNSCOPED_FALLBACK,
+        }:
             continue
         result.setdefault(sid, []).append(r)
     return result
@@ -211,6 +218,7 @@ def main() -> int:
         source_summaries.append(
             {
                 "source_id": source_id,
+                "name": cfg.get("name"),
                 "protocol": cfg.get("protocol"),
                 "radar": (radar_result or {}).get("status"),
                 "inventory_items": len(rows),

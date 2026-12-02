@@ -17,7 +17,7 @@ Le risposte sui parquet includono un blocco `cache` con scadenza configurabile.
 | `observatory.yml` | **weekly** lun 03:20 | inventory parquet, validated parquet (pipeline), source reports (33 JSON) | upload GCS + commit report su git |
 | `ci.yml` | PR/push su main | test, lint, mypy | solo CI |
 
-Il server MCP legge i dati in `auto` (default) con priorità: **locale (git) → GCS**.
+Il server MCP legge i dati in `auto` (default) scegliendo l'artifact **più recente e valido** tra locale e GCS. Il locale non vince solo perché esiste: se è stale oltre `SO_CACHE_MAX_AGE_HOURS` e GCS non è disponibile, la risposta è un errore esplicito.
 
 ## Avvio
 
@@ -49,7 +49,7 @@ Variabili supportate per override:
 - `CATALOG_INVENTORY_GCS_PREFIX` o `SO_CATALOG_INVENTORY_GCS_PREFIX`: override del prefisso GCS inventory/source-check (valgono entrambi, con priorità alla versione `SO_`)
 - `SO_CACHE_MAX_AGE_HOURS`: soglia di freschezza per cache locale (`24` default)
 
-In `auto`, il server prova i prefissi GCS pubblici; se il read GCS fallisce, usa la cache locale e lo dichiara in `cache.fallback_warning`. In `gcs`, un errore GCS è bloccante. In `local`, il server usa solo i file locali.
+In `auto`, il server confronta il timestamp interno dell'artifact locale (`captured_at`/`generated_at`, non il solo mtime) con il `Last-Modified` GCS. Se GCS non è raggiungibile, usa il locale solo se è entro la soglia di freschezza; altrimenti solleva `StaleArtifactError`. La risposta include `cache.selected_reason`. In `gcs`, un errore GCS è bloccante. In `local`, il server usa solo i file locali.
 
 ## Tool — 5 strumenti
 
@@ -57,9 +57,9 @@ In `auto`, il server prova i prefissi GCS pubblici; se il read GCS fallisce, usa
 |---|---|---|---|
 | 1 | `so_source_report` | 📋 Report completo per fonte (health, inventory, validated, verdict) | `data/reports/source_reports/{id}.json` (git) |
 | 2 | `so_dashboard` | 📊 KPI riassuntivi di tutte le fonti | `data/reports/sources_dashboard.json` (git) |
-| 3 | `so_inventory_search` | Cerca in `catalog_inventory_latest.parquet`: 3 modalità | parquet (locale → GCS) |
-| 4 | `so_source_check` | Query `validated.parquet` + inventory status/diff | parquet (locale → GCS) |
-| 5 | `so_find_by_url` | Cerca URL su validated + catalog_inventory (cross-parquet) | parquet (locale → GCS) |
+| 3 | `so_inventory_search` | Cerca in `catalog_inventory_latest.parquet`: 3 modalità | parquet (più recente locale/GCS) |
+| 4 | `so_source_check` | Query `validated.parquet` + inventory status/diff | parquet (più recente locale/GCS) |
+| 5 | `so_find_by_url` | Cerca URL su validated + catalog_inventory (cross-parquet) | parquet (più recente locale/GCS) |
 
 ### Modalità `so_inventory_search`
 

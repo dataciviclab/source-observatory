@@ -46,7 +46,7 @@ def test_collect_ckan_inventory_via_package_show_sample(monkeypatch) -> None:
         "source_kind": "catalog",
         "protocol": "ckan",
         "catalog_baseline": {"method": "package_list"},
-        "inventory": {"package_show_sample": True, "sample_size": 25},
+        "inventory": {"method": "package_list", "package_show_sample": True, "sample_size": 25},
     }
 
     def fake_search(*_args, **_kwargs):
@@ -107,7 +107,12 @@ def test_collect_ckan_inventory_inps_enriches_with_package_show_sample(monkeypat
         "source_kind": "catalog",
         "protocol": "ckan",
         "catalog_baseline": {"method": "package_list"},
-        "inventory": {"skip_current_list": True, "package_show_sample": True, "sample_size": 25},
+        "inventory": {
+            "method": "package_list",
+            "skip_current_list": True,
+            "package_show_sample": True,
+            "sample_size": 25,
+        },
     }
 
     def fake_search(*_args, **_kwargs):
@@ -203,6 +208,41 @@ def test_collect_ckan_inventory_inps_enriches_with_package_show_sample(monkeypat
     assert warning["package_show_sample_warning"]["type"] == "partial_package_show_sample"
     assert warning["package_show_sample_warning"]["errors_preview"] == 1
     assert warning["package_show_sample_warning"]["enriched_count"] == 1
+
+
+def test_collect_ckan_inventory_fails_closed_on_search_error(monkeypatch) -> None:
+    """H1: il wrapper del centrale non usa package_list come fallback."""
+    source_cfg = {
+        "base_url": "https://dati.gov.it/opendata/api/3/action/package_list",
+        "source_kind": "catalog",
+        "protocol": "ckan",
+        "inventory": {"fq": "organization:adm"},
+    }
+    called = []
+
+    def fake_search(*_args, **_kwargs):
+        raise RuntimeError("429")
+
+    def fake_package_list(*_args, **_kwargs):
+        called.append(True)
+        return []
+
+    monkeypatch.setattr(
+        scripts.build_catalog_inventory, "collect_ckan_inventory_via_search", fake_search
+    )
+    monkeypatch.setattr(
+        scripts.build_catalog_inventory,
+        "collect_ckan_inventory_via_package_list",
+        fake_package_list,
+    )
+
+    from scripts.collectors.ckan import CkanScopeError
+
+    with pytest.raises(CkanScopeError):
+        scripts.build_catalog_inventory.collect_ckan_inventory(
+            "adm_opendata", source_cfg, "2026-12-02T00:00:00+00:00"
+        )
+    assert called == []
 
 
 def test_ckan_get_json_reports_non_json_response(monkeypatch) -> None:

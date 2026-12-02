@@ -389,3 +389,26 @@ class TestVerdictBlocked:
             },
         )
         assert v["label"] == "STABLE"
+
+
+@pytest.mark.pure_unit
+def test_report_identity_includes_source_name() -> None:
+    """Il nome editoriale della fonte arriva al source report."""
+    from scripts.engine.report import build_report
+
+    report = build_report(
+        source_id="test_src",
+        cfg={
+            "name": "Fonte Test",
+            "source_kind": "catalog",
+            "protocol": "ckan",
+            "base_url": "https://example.com",
+        },
+        radar_result={},
+        rows=[],
+        captured_at=None,
+        results=[],
+    )
+
+    assert report["identity"]["source_id"] == "test_src"
+    assert report["identity"]["name"] == "Fonte Test"

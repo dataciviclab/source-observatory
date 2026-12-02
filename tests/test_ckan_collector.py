@@ -3,8 +3,10 @@ from __future__ import annotations
 import pytest
 
 from scripts.collectors.ckan import (
+    CkanScopeError,
     _ckan_api_base,
     _ckan_search_params,
+    _ckan_standard_path,
     _has_datastore_active,
     _resource_count,
     _resource_format,
@@ -710,3 +712,63 @@ class TestSearchPaginationConfig:
                 captured_at="2026-11-07",
             )
         assert calls == [(0, 1000)]
+
+
+class TestCkanScopeSafety:
+    """H1: package_list non è un fallback implicito."""
+
+    def _call(self, inv, *, search, package_list):
+        return _ckan_standard_path(
+            source_id="test_src",
+            source_cfg={"base_url": "https://x.test/api/3/action/package_list"},
+            captured_at="2026-12-02",
+            inv=inv,
+            search_fn=search,
+            package_list_fn=package_list,
+            package_show_sample_fn=lambda **_kwargs: ([], None),
+        )
+
+    def test_search_failure_fails_closed(self):
+        called = []
+
+        def package_list(*_args, **_kwargs):
+            called.append(True)
+            return []
+
+        with pytest.raises(CkanScopeError, match="fallback package_list disabilitato"):
+            self._call(
+                {"fq": "organization:adm"},
+                search=lambda *_a, **_k: (_ for _ in ()).throw(RuntimeError("429")),
+                package_list=package_list,
+            )
+        assert called == []
+
+    def test_allow_scoped_without_verification_fails(self):
+        with pytest.raises(CkanScopeError, match="scoped package_list fallback non disponibile"):
+            self._call(
+                {"fq": "organization:adm", "fallback_policy": "allow_scoped"},
+                search=lambda *_a, **_k: (_ for _ in ()).throw(RuntimeError("429")),
+                package_list=lambda *_a, **_k: [],
+            )
+
+    def test_primary_package_list_is_explicit(self):
+        rows = [
+            {
+                "item_id": "1",
+                "item_name": "1",
+                "inventory_method": "package_list",
+                "scope": None,
+                "scope_status": "unscoped",
+                "fallback_used": False,
+            }
+        ]
+        result, warning = self._call(
+            {"method": "package_list"},
+            search=lambda *_a, **_k: (_ for _ in ()).throw(
+                AssertionError("search non deve partire")
+            ),
+            package_list=lambda *_a, **_k: rows,
+        )
+        assert result == rows
+        assert warning is not None
+        assert warning["type"] == "package_list_primary"

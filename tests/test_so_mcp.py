@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta, timezone
 
 import duckdb  # noqa: E402
 import pandas as pd  # must be before duckdb
@@ -62,6 +63,9 @@ def test_query_inventory_falls_back_to_local_when_remote_unreachable(tmp_path, m
     monkeypatch.setenv("SO_ARTIFACT_BACKEND", "auto")
     monkeypatch.setenv("CATALOG_INVENTORY_GCS_PREFIX", "gs://any-bucket")
     monkeypatch.setattr(_artifact, "_probe_s3_parquet", lambda _: False)
+    monkeypatch.setattr(
+        _artifact, "_local_artifact_timestamp", lambda _a: datetime.now(timezone.utc)
+    )
 
     result = query_inventory(source_id="local_src", limit=10)
 
@@ -457,7 +461,7 @@ def test_inventory_status_sources_not_a_list(tmp_path, monkeypatch) -> None:
     report_path.write_text(json.dumps({"sources": "not_a_list"}), encoding="utf-8")
     monkeypatch.setattr(_artifact, "_INVENTORY_REPORT", report_path)
     result = inventory_status()
-    assert result["sources"] == "not_a_list"
+    assert result["sources"] == []
 
 
 def test_inventory_status_source_items_mixed_types(tmp_path, monkeypatch) -> None:
@@ -476,7 +480,59 @@ def test_inventory_status_source_items_mixed_types(tmp_path, monkeypatch) -> Non
     )
     monkeypatch.setattr(_artifact, "_INVENTORY_REPORT", report_path)
     result = inventory_status()
-    assert len(result["sources"]) == 2
+    assert len(result["sources"]) == 1
+
+
+def test_inventory_status_accepts_real_dict_shape(tmp_path, monkeypatch) -> None:
+    """Il report reale usa sources come dict {source_id: info}."""
+    report_path = tmp_path / "inventory_report.json"
+    report_path.write_text(
+        json.dumps(
+            {
+                "captured_at": "2026-11-30T13:59:49+00:00",
+                "sources": {
+                    "anac": {"status": "error", "error": "HTTP 403"},
+                    "agcm": {"status": "ok", "rows": 1141, "method": "package_search"},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(_artifact, "_INVENTORY_REPORT", report_path)
+
+    summary = inventory_status()
+    filtered = inventory_status(source_id="agcm")
+
+    assert len(summary["sources"]) == 2
+    assert filtered["sources"][0]["source_id"] == "agcm"
+    assert filtered["sources"][0]["rows"] == 1141
+
+
+def test_inventory_diff_accepts_real_dict_shape(tmp_path, monkeypatch) -> None:
+    report_path = tmp_path / "inventory_report.json"
+    report_path.write_text(
+        json.dumps(
+            {
+                "captured_at": "2026-11-30T13:59:49+00:00",
+                "sources": {
+                    "anac": {
+                        "status": "error",
+                        "error": "HTTP 403",
+                        "method": "package_search",
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(_artifact, "_INVENTORY_REPORT", report_path)
+
+    result = inventory_diff("anac")
+
+    assert result["status"] == "error"
+    assert result["error"] == "HTTP 403"
+    assert result["delta_since_last"] is None
+    assert result["delta_reason"] == "no_previous_snapshot"
 
 
 def test_query_inventory_has_results_true(tmp_path, monkeypatch) -> None:
@@ -864,3 +920,89 @@ def test_inventory_search_parquet_not_found(tmp_path, monkeypatch) -> None:
 # ---------------------------------------------------------------------------
 # Contract: so_radar_summary include_history
 # ---------------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------------
+# H3: artifact resolution
+# ---------------------------------------------------------------------------
+
+
+def _artifact_with_dummy(tmp_path, monkeypatch):
+    path = tmp_path / "validated.parquet"
+    path.write_text("dummy")
+    monkeypatch.setattr(_artifact, "_VALIDATED_PARQUET", path)
+    monkeypatch.setenv("SO_ARTIFACT_BACKEND", "auto")
+    monkeypatch.setenv("CATALOG_INVENTORY_GCS_PREFIX", "gs://test-bucket")
+    return _artifact._source_check_parquet()
+
+
+def test_auto_prefers_gcs_when_local_is_older(tmp_path, monkeypatch) -> None:
+    artifact = _artifact_with_dummy(tmp_path, monkeypatch)
+    now = datetime.now(timezone.utc)
+    monkeypatch.setattr(_artifact, "_local_artifact_timestamp", lambda _a: now - timedelta(days=30))
+    monkeypatch.setattr(
+        _artifact,
+        "_gcs_object_info",
+        lambda _uri: {"last_modified": now.strftime("%a, %d %b %Y %H:%M:%S GMT")},
+    )
+    monkeypatch.setattr(_artifact, "_probe_s3_parquet", lambda _uri: True)
+    monkeypatch.setattr(_artifact, "_probe_local_parquet", lambda _p: True)
+
+    with _artifact._resolved_parquet(artifact) as (path, cache):
+        assert str(path).startswith("s3://test-bucket/")
+        assert cache["source"] == "gcs_direct"
+        assert cache["selected_reason"] == "gcs_newer"
+
+
+def test_auto_prefers_local_when_local_is_newer(tmp_path, monkeypatch) -> None:
+    artifact = _artifact_with_dummy(tmp_path, monkeypatch)
+    now = datetime.now(timezone.utc)
+    monkeypatch.setattr(_artifact, "_local_artifact_timestamp", lambda _a: now)
+    monkeypatch.setattr(
+        _artifact,
+        "_gcs_object_info",
+        lambda _uri: {
+            "last_modified": (now - timedelta(days=30)).strftime("%a, %d %b %Y %H:%M:%S GMT")
+        },
+    )
+    monkeypatch.setattr(_artifact, "_probe_local_parquet", lambda _p: True)
+
+    with _artifact._resolved_parquet(artifact) as (path, cache):
+        assert str(path).endswith("validated.parquet")
+        assert cache["source"] == "local_cache"
+        assert cache["selected_reason"] == "local_newer"
+
+
+def test_auto_fails_when_local_stale_and_gcs_missing(tmp_path, monkeypatch) -> None:
+    artifact = _artifact_with_dummy(tmp_path, monkeypatch)
+    now = datetime.now(timezone.utc)
+    monkeypatch.setattr(_artifact, "_local_artifact_timestamp", lambda _a: now - timedelta(days=30))
+    monkeypatch.setattr(_artifact, "_gcs_object_info", lambda _uri: None)
+    monkeypatch.setattr(_artifact, "_probe_local_parquet", lambda _p: True)
+
+    with pytest.raises(_artifact.StaleArtifactError):
+        with _artifact._resolved_parquet(artifact):
+            pass
+
+
+def test_auto_uses_fresh_local_when_gcs_missing(tmp_path, monkeypatch) -> None:
+    artifact = _artifact_with_dummy(tmp_path, monkeypatch)
+    now = datetime.now(timezone.utc)
+    monkeypatch.setattr(_artifact, "_local_artifact_timestamp", lambda _a: now)
+    monkeypatch.setattr(_artifact, "_gcs_object_info", lambda _uri: None)
+    monkeypatch.setattr(_artifact, "_probe_local_parquet", lambda _p: True)
+
+    with _artifact._resolved_parquet(artifact) as (path, cache):
+        assert str(path).endswith("validated.parquet")
+        assert cache["selected_reason"] == "local_only_fresh"
+
+
+def test_local_artifact_timestamp_for_json(tmp_path, monkeypatch) -> None:
+    path = tmp_path / "report.json"
+    path.write_text(json.dumps({"generated_at": "2026-11-30T14:27:43+00:00"}), encoding="utf-8")
+    artifact = _artifact._JsonArtifact(
+        name="report.json", local_path=path, gcs_env="X", gcs_key="report.json"
+    )
+    assert _artifact._local_artifact_timestamp(artifact) == datetime(
+        2026, 11, 30, 14, 27, 43, tzinfo=timezone.utc
+    )

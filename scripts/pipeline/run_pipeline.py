@@ -33,7 +33,10 @@ import pandas as pd
 
 from scripts.collectors import dispatch_validate
 from scripts.collectors._validate_base import pick_best_url
-from scripts.collectors.base import STALE_REASON_NOT_CATALOG_WATCH
+from scripts.collectors.base import (
+    STALE_REASON_NOT_CATALOG_WATCH,
+    STALE_REASON_UNSCOPED_FALLBACK,
+)
 from scripts.pipeline._merge_utils import add_dataset_group_columns
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -60,10 +63,14 @@ def load_inventory(path: Path, source_ids: list[str] | None = None) -> pd.DataFr
     # Le righe delle fonti demote restano nello storico ma non si validano:
     # radar-only non produce inventory, quindi non deve costare probe.
     if "stale_reason" in df.columns:
-        demoted = df["stale_reason"].fillna("") == STALE_REASON_NOT_CATALOG_WATCH
-        if demoted.any():
-            print(f"   Escluse {int(demoted.sum())} righe di fonti non catalog-watch")
-            df = df[~demoted]
+        excluded = (
+            df["stale_reason"]
+            .fillna("")
+            .isin({STALE_REASON_NOT_CATALOG_WATCH, STALE_REASON_UNSCOPED_FALLBACK})
+        )
+        if excluded.any():
+            print(f"   Escluse {int(excluded.sum())} righe stale/quarantinate")
+            df = df[~excluded]
 
     if source_ids:
         df = df[df["source_id"].isin(source_ids)]

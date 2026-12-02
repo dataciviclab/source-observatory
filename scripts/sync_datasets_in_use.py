@@ -29,14 +29,20 @@ DEFAULT_TIMEOUT = 30
 USER_AGENT = "DataCivicLab-SourceObservatory/1.0"
 
 # Contratto ACB: il topic index è un artifact generato, non una release.
-# Se cambia forma ci fermiamo prima di scrivere un registry sbagliato.
-EXPECTED_SCHEMA_VERSION = 7
+# Supportiamo 7 (storico) e 8 (dal 2026-11-24). Versioni future richiedono
+# una mapping review esplicita, non un semplice bump.
+SUPPORTED_SCHEMA_VERSIONS = frozenset({7, 8})
+EXPECTED_SCHEMA_VERSION = max(SUPPORTED_SCHEMA_VERSIONS)  # backward-compat
 MIN_EXPECTED_LINKS = 50
 MAX_LINK_DROP_PCT = 20.0
 
 
 class UsageDropError(RuntimeError):
     """Il payload ACB sembra parziale: il registry non viene scritto."""
+
+
+class MappingChangeError(RuntimeError):
+    """Uno slug è passato da una fonte a un'altra: serve una review umana."""
 
 
 def fetch_topic_index(
@@ -58,10 +64,11 @@ def fetch_topic_index(
         raise ValueError(f"ACB topic index is not valid JSON: {url}") from exc
     if not isinstance(payload, dict):
         raise ValueError(f"ACB topic index must be a JSON object: {url}")
-    if payload.get("schema_version") != EXPECTED_SCHEMA_VERSION:
+    version = payload.get("schema_version")
+    if version not in SUPPORTED_SCHEMA_VERSIONS:
         raise ValueError(
             "ACB topic index schema_version "
-            f"{payload.get('schema_version')!r} != expected {EXPECTED_SCHEMA_VERSION}: {url}"
+            f"{version!r} not supported (supported: {sorted(SUPPORTED_SCHEMA_VERSIONS)}): {url}"
         )
     if not isinstance(payload.get("datasets"), dict):
         raise ValueError(f"ACB topic index missing 'datasets' mapping: {url}")
@@ -101,6 +108,7 @@ def update_registry(
     *,
     dry_run: bool = False,
     allow_drop: bool = False,
+    allow_mapping_change: bool = False,
 ) -> int:
     """Aggiorna ``datasets_in_use`` nel registry.
 
@@ -108,7 +116,9 @@ def update_registry(
     - una fonte senza dataset in ACB riceve una lista vuota;
     - le fonti ACB non presenti nel registry vengono saltate e loggate;
     - ``dry_run`` mostra il diff senza scrivere;
-    - ``allow_drop`` autorizza esplicitamente rimozioni di dataset/fonti.
+    - ``allow_drop`` autorizza esplicitamente rimozioni di dataset/fonti;
+    - ``allow_mapping_change`` autorizza lo spostamento di uno slug da una
+      fonte a un'altra. Senza, il default è fail-closed.
 
     Guardia anti-wipe: un payload ACB parziale è uno stato previsto (un repo
     può mancare dal merge). Prima di scrivere, il default rifiuta di:
@@ -127,6 +137,31 @@ def update_registry(
         old_raw = registry[source_id].get("datasets_in_use") or []
         old_lists[source_id] = old_raw if isinstance(old_raw, list) else []
         new_lists[source_id] = sorted(source_groups.get(source_id, []))
+
+    old_source_by_slug = {
+        slug: source_id for source_id, slugs in old_lists.items() for slug in slugs
+    }
+    new_source_by_slug = {
+        slug: source_id for source_id, slugs in new_lists.items() for slug in slugs
+    }
+    moved = sorted(
+        (
+            slug,
+            old_source_by_slug[slug],
+            new_source_by_slug[slug],
+        )
+        for slug in set(old_source_by_slug) & set(new_source_by_slug)
+        if old_source_by_slug[slug] != new_source_by_slug[slug]
+    )
+    if moved:
+        print("  MAPPING CHANGE:")
+        for slug, old_source, new_source in moved:
+            print(f"    {slug}: {old_source} -> {new_source}")
+        if not allow_mapping_change and not dry_run:
+            raise MappingChangeError(
+                f"{len(moved)} slug cambiano fonte: "
+                + ", ".join(f"{slug} ({old}->{new})" for slug, old, new in moved)
+            )
 
     old_total = sum(len(slugs) for slugs in old_lists.values())
     new_total = sum(len(slugs) for slugs in new_lists.values())
@@ -209,6 +244,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Autorizza esplicitamente la rimozione di dataset/fonti (bypassa la guardia anti-wipe).",
     )
+    parser.add_argument(
+        "--allow-mapping-change",
+        action="store_true",
+        help="Autorizza uno slug a cambiare fonte dopo review del mapping diff.",
+    )
     return parser.parse_args(argv)
 
 
@@ -236,7 +276,16 @@ def main(argv: list[str] | None = None) -> int:
             groups,
             dry_run=args.dry_run,
             allow_drop=args.allow_drop,
+            allow_mapping_change=args.allow_mapping_change,
         )
+    except MappingChangeError as exc:
+        print(f"ERROR: mapping change: {exc}", file=sys.stderr)
+        print(
+            "Registry invariato. Rivedi il diff e usa --allow-mapping-change "
+            "solo dopo approvazione.",
+            file=sys.stderr,
+        )
+        return 3
     except UsageDropError as exc:
         print(f"ERROR: guardia anti-wipe: {exc}", file=sys.stderr)
         print(
