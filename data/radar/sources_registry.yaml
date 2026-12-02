@@ -23,12 +23,11 @@ istat_sdmx:
     - istat_abitazioni_censimento
     - istat_asia_ul
     - istat_cittadinanze
-    - istat_gini_regionale
     - istat_housing_crowding
-    - istat_ipab_aree
     - istat_occupazione_provinciale
     - istat_pendolarismo_od
     - istat_pil_territoriale
+    - istat_presidi_residenziali
     - istat_prezzi_agricoli
     - mortalita_istat_evitabile
     - popolazione_istat_comunale_2019_2025
@@ -1039,6 +1038,7 @@ ministero_salute:
   datasets_in_use:
     - farmacie
     - personale_ssn
+    - posti_letto_stabilimento
     - reparti_ricovero
     - strutture_asl
     - strutture_ricovero_asl
