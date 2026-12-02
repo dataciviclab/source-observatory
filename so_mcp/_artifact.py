@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any
 
 import duckdb
+from lab_connectors.duckdb import safe_connect
 from lab_connectors.gcs.paths import CLEAN_BUCKET, parse_gs_url
 from lab_connectors.http import HttpClient
 
@@ -196,13 +197,10 @@ def _local_artifact_timestamp(artifact: "_ParquetArtifact | _JsonArtifact") -> d
             return None
         if artifact.name == "catalog_inventory_latest.parquet":
             escaped = str(path).replace("'", "''")
-            con = duckdb.connect()
-            try:
+            with safe_connect(client="source-observatory-mcp") as con:
                 row = con.execute(
                     f"SELECT max(captured_at) FROM read_parquet('{escaped}')"
                 ).fetchone()
-            finally:
-                con.close()
             return _parse_timestamp(row[0] if row else None)
         summary = _REPO_ROOT / "data" / "pipeline" / "summary.json"
         if summary.exists():
@@ -216,12 +214,9 @@ def _local_artifact_timestamp(artifact: "_ParquetArtifact | _JsonArtifact") -> d
 def _probe_local_parquet(path: Path) -> bool:
     try:
         escaped = str(path).replace("'", "''")
-        con = duckdb.connect()
-        try:
+        with safe_connect(client="source-observatory-mcp") as con:
             con.execute(f"SELECT 1 FROM read_parquet('{escaped}') LIMIT 1").fetchone()
-            return True
-        finally:
-            con.close()
+        return True
     except Exception:
         return False
 
