@@ -218,6 +218,7 @@ def main() -> int:
         source_summaries.append(
             {
                 "source_id": source_id,
+                "name": cfg.get("name"),
                 "protocol": cfg.get("protocol"),
                 "radar": (radar_result or {}).get("status"),
                 "inventory_items": len(rows),

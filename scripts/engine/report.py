@@ -408,6 +408,8 @@ def build_report(
         "note": cfg.get("note"),
         "last_probed": cfg.get("last_probed"),
     }
+    if cfg.get("name"):
+        identity["name"] = cfg["name"]
 
     # Health
     health: dict | None = None
