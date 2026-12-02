@@ -142,3 +142,9 @@ class TestRegistryNames:
         registry = load_registry()
         missing = sorted(sid for sid, cfg in registry.items() if not cfg.get("name"))
         assert missing == [], f"fonti senza name: {missing}"
+
+    def test_every_source_has_publisher(self):
+        """Ogni fonte appartiene a un publisher (ombrello ente)."""
+        registry = load_registry()
+        missing = sorted(sid for sid, cfg in registry.items() if not cfg.get("publisher"))
+        assert missing == [], f"fonti senza publisher: {missing}"
