@@ -36,6 +36,7 @@ Manutenzione del Registry:
 - Se l'URL è cambiato, aggiornare `data/radar/sources_registry.yaml`.
 - Se la fonte è definitivamente rimossa, valutare la disattivazione o rimozione nel registry.
 - `user_agent`, se presente nella fonte del registry, è un contratto della fonte: lo usano radar, inventory e validate. Serve per i portali dietro WAF (es. ANAC).
+- `name` è il nome editoriale della fonte. `publisher` raggruppa per ente ma **non è un identificatore**: la chiave resta `source_id`. Due `source_id` sotto lo stesso `publisher` sono fonti distinte, con health e inventory separati (es. `istat_sdmx` e `istat_dbnomics`).
 
 Boundary:
 

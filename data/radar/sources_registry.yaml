@@ -1,11 +1,13 @@
 istat_sdmx:
+  name: ISTAT — SDMX
+  publisher: istat
   source_kind: catalog
   protocol: sdmx
   observation_mode: catalog-watch
   base_url: https://esploradati.istat.it/SDMXWS/rest/dataflow/IT1
   inventory:
     timeout: 600
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-04-10'
     metric: dataflow_count
@@ -22,12 +24,11 @@ istat_sdmx:
     - istat_abitazioni_censimento
     - istat_asia_ul
     - istat_cittadinanze
-    - istat_gini_regionale
     - istat_housing_crowding
-    - istat_ipab_aree
     - istat_occupazione_provinciale
     - istat_pendolarismo_od
     - istat_pil_territoriale
+    - istat_presidi_residenziali
     - istat_prezzi_agricoli
     - mortalita_istat_evitabile
     - popolazione_istat_comunale_2019_2025
@@ -36,13 +37,15 @@ istat_sdmx:
     skip_item_validation_reason: 'Catalogo SDMX di 3.580 gruppi: il validate item-level
       non aggiunge segnale rispetto al dataflow inventory.'
 anac:
+  name: ANAC — Open Data
+  publisher: anac
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://dati.anticorruzione.it/opendata/api/3/action/package_list?limit=1
   inventory:
     timeout: 180
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-11-06'
     metric: package_count
@@ -74,13 +77,15 @@ anac:
   user_agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko)
     Chrome/120.0.0.0 Safari/537.36
 inps:
+  name: INPS — Open Data
+  publisher: inps
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://opendata.inps.it/opendata/api/3/action/package_list?limit=1
   inventory:
     timeout: 180
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-07-18'
     metric: package_count
@@ -114,6 +119,8 @@ inps:
     - inps_rdc_pdc
     - inps_retribuzioni
 openbdap:
+  name: OpenBDAP — Ragioneria Generale dello Stato
+  publisher: mef
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -128,7 +135,7 @@ openbdap:
     package_show_max_workers: 4
     package_show_timeout: 20
     sample_size: 25
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-11-07'
     metric: package_count
@@ -172,6 +179,8 @@ openbdap:
       item-level su tutti non aggiunge segnale rispetto a inventory/diff (e il catalogo
       è dominato da partizioni annuali della stessa serie).'
 inail_opendata:
+  name: INAIL — Open Data
+  publisher: inail
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -179,18 +188,20 @@ inail_opendata:
   inventory:
     fq: organization:inail
     timeout: 180
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: go
   note: Fonte via dati.gov.it. 102 dataset INAIL su infortuni sul lavoro e malattie
     professionali. Complementare al portale diretto dati.inail.it (protocollo AEM).
   datasets_in_use:
     - inail_malattie_professionali
 mim_opendata:
+  name: MIM — Open Data (Istruzione e Merito)
+  publisher: mim
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
   base_url: https://dati.istruzione.it/opendata/opendata/catalogo/
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-04-27'
     metric: csv_magnet_total_links
@@ -221,13 +232,15 @@ mim_opendata:
     - mim_personale_ata_supplenti
     - mim_scuola_infanzia
 dati_camera:
+  name: Camera dei Deputati — Linked Data
+  publisher: camera
   source_kind: catalog
   protocol: sparql
   observation_mode: catalog-watch
   base_url: https://dati.camera.it/sparql
   scraping_blocked: true
   scraping_blocked_reason: reCAPTCHA / WAF blocca richieste HTTP non-browser
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-04-11'
     metric: dataset_count
@@ -272,6 +285,8 @@ dati_camera:
     - membri_governo
     - silos_infrastrutture
 dati_senato:
+  name: Senato della Repubblica — Linked Data
+  publisher: senato
   source_kind: catalog
   protocol: sparql
   observation_mode: catalog-watch
@@ -280,7 +295,7 @@ dati_senato:
     timeout: 600
     timeout_reason: 99 query SPARQL (1 discover + 98 schema enrich × 15 pred). stimate
       5s/query su Virtuoso. 99 × 5 × 1.2 = 594s
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-05-31'
     metric: named_graph_count
@@ -327,11 +342,13 @@ dati_senato:
     - senato_votazioni
     - senato_votazioni_oggetto
 ispra_linked_data:
+  name: ISPRA — Linked Data
+  publisher: ispra
   source_kind: catalog
   protocol: sparql
   observation_mode: catalog-watch
   base_url: https://dati.isprambiente.it/sparql
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-04-11'
     metric: dataset_count
@@ -373,11 +390,13 @@ ispra_linked_data:
     - ispra_ru_import
     - ispra_urban
 consip_open_data:
+  name: Consip — Open Data
+  publisher: consip
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://dati.consip.it/api/3/action/package_list?limit=1
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-04-10'
     metric: package_count
@@ -403,6 +422,8 @@ consip_open_data:
     - consip_partecipazioni
     - consip_rdo_td_stipulate
 lavoro_opendata:
+  name: Ministero del Lavoro — Open Data
+  publisher: ministero_lavoro
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -410,7 +431,7 @@ lavoro_opendata:
   inventory:
     fq: organization:ministero-del-lavoro
     timeout: 180
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-05-24'
     metric: package_count
@@ -427,13 +448,15 @@ lavoro_opendata:
     - minlavoro_agevolazioni
     - minlavoro_flussi
 mur_ustat:
+  name: MUR — USTAT Open Data
+  publisher: mur
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://dati-ustat.mur.gov.it/api/3/action/package_list?limit=1
   inventory:
     timeout: 45
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-11-06'
     metric: package_count
@@ -467,13 +490,15 @@ mur_ustat:
     - mur_personale_ateneo
     - mur_tasso_abbandono
 opencoesione:
+  name: OpenCoesione
+  publisher: opencoesione
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
   base_url: https://opencoesione.gov.it/it/opendata/
   user_agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko)
     Chrome/120.0.0.0 Safari/537.36
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: go
   catalog_baseline:
     captured_at: '2026-11-09'
@@ -505,11 +530,13 @@ opencoesione:
     - opencoesione_progetti_esteso
     - opencoesione_soggetti
 mef_dag:
+  name: MEF — DAG Pensioni
+  publisher: mef
   source_kind: catalog
   protocol: html
   observation_mode: radar-only
   base_url: https://datipensioni.mef.gov.it/datipensioni/download
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: go
   note: 'Portale MEF DAG — open data pensioni (Tipo Pensione) e oneri per amministrazione.
     Il download dei file e'' via POST form-encoded, non catalogabile dal radar: il
@@ -518,11 +545,13 @@ mef_dag:
     - oneri_pensioni_pa
     - pensioni_pa_dag
 mef_finanze:
+  name: MEF — Dipartimento delle Finanze
+  publisher: mef
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
   base_url: https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?opendata=yes
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-05-03'
     metric: csv_magnet_homepage_links
@@ -561,11 +590,13 @@ mef_finanze:
     - iva_sez_attivita
     - mef_irpef_regionale
 opencivitas:
+  name: OpenCivitas
+  publisher: opencivitas
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
   base_url: https://www.opencivitas.it/portale/open-data
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-11-06'
     metric: catalog_table_rows
@@ -595,6 +626,8 @@ opencivitas:
     - opencivitas_glossario
     - opencivitas_indicatori
 aifa:
+  name: AIFA — Dati
+  publisher: aifa
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
@@ -619,13 +652,15 @@ aifa:
     probe_content_type: true
   datasets_in_use:
     - aifa_spesa_consumo
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
 dait:
+  name: DAIT — Open Data
+  publisher: ministero_interno
   source_kind: catalog
   protocol: html
   observation_mode: radar-only
   base_url: https://dait.interno.gov.it/contenuti/tipo/open_data
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: go
   note: 'DAIT — Anagrafe Amministratori locali. CSV snapshot annuali 1991-2026 +  corrente.
     41 su 42 entry sono snapshot dello stesso dataset. radar-only iniziale per evitare
@@ -636,11 +671,13 @@ dait:
     - dait_amministratori_locali
     - dait_amministratori_storico
 eligendo:
+  name: Eligendo — Archivio elettorale
+  publisher: ministero_interno
   source_kind: catalog
   protocol: html
   observation_mode: radar-only
   base_url: https://elezionistorico.interno.gov.it/eligendo/opendata.php
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: go
   note: 'Eligendo — Archivio storico elettorale del DAIT (Ministero dell''Interno).  Risultati
     elettorali per comune dal 1946: Camera (19 tornate 1948-2022),  Senato (19 tornate),
@@ -657,11 +694,13 @@ eligendo:
     - elezioni_referendum
     - elezioni_regionali
 mit_opendata:
+  name: MIT — Open Data
+  publisher: mit
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://dati.gov.it/opendata/api/3/action/package_list?limit=1
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: go
   note: 'Dataset del Ministero Infrastrutture e Trasporti via dati.gov.it (portale
     MIT dati.mit.gov.it non raggiungibile da 2026-05). 70 dataset: contratti pubblici,
@@ -682,11 +721,13 @@ mit_opendata:
     note: Conteggio via package_search con fq=organization:ministero-infrastrutture-e-trasporti
       su dati.gov.it.
 openga:
+  name: Giustizia Amministrativa — Open Data
+  publisher: giustizia_amministrativa
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://openga.giustizia-amministrativa.it/api/3/action/package_list?limit=1
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: go
   note: 'Portale CKAN Giustizia Amministrativa — ~270 dataset su ricorsi TAR+CDS,
     sentenze, ordinanze, pareri. CC-BY 4.0. Aggiornamento mensile. Si incastra con
@@ -706,11 +747,13 @@ openga:
     - ga_sentenze_brevi
     - openga_ricorsi_appalto
 giustizia_statistiche:
+  name: Ministero della Giustizia — Statistiche
+  publisher: ministero_giustizia
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
   base_url: https://datiestatistiche.giustizia.it/
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: go
   note: 'Portale statistico Ministero Giustizia — XLSX scaricabili su flussi civili/penali,
     clearance rate, disposition time, sorveglianza, intercettazioni, monitoraggio
@@ -752,11 +795,13 @@ giustizia_statistiche:
     skip_item_validation_reason: 'Export XLSX non gestiti dal validator tabellare:
       validate item-level non probeable.'
 corte_costituzionale:
+  name: Corte Costituzionale — Open Data
+  publisher: corte_costituzionale
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
   base_url: https://dati.cortecostituzionale.it/Scarica_i_dati/Scarica_i_dati
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: go
   note: 'Portale Open Data Corte Costituzionale — Pronunce (1956-oggi), Massime, Anagrafica
     Giudici, Atti di promovimento. CSV/XML/JSON in ZIP. Agg. giornaliero. Endpoint
@@ -775,11 +820,13 @@ corte_costituzionale:
     - pronunce_corte_costituzionale
     - sentenze_complete
 terna_opendata:
+  name: Terna — Open Data
+  publisher: terna
   source_kind: catalog
   protocol: rest
   observation_mode: radar-only
   base_url: https://dati.terna.it/
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: go
   note: 'Portale Dati Terna — API Sitecore REST. 31+ dataset su energia (fabbisogno,
     generazione, trasmissione, mercato, adeguatezza). API pubblica ritorna XLSX. Già
@@ -831,6 +878,8 @@ terna_opendata:
     - terna_load_oraria
     - terna_storage_accumuli
 ministero_interno:
+  name: Ministero dell'Interno — Open Data
+  publisher: ministero_interno
   source_kind: catalog
   protocol: ckan
   observation_mode: radar-only
@@ -838,7 +887,7 @@ ministero_interno:
   inventory:
     fq: organization:ministero-dell-interno
     timeout: 180
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-05-24'
     metric: package_count
@@ -853,13 +902,15 @@ ministero_interno:
     AIRE). Alto valore civico per analisi territoriale del voto.
   datasets_in_use: []
 agid:
+  name: AgID — IndicePA
+  publisher: agid
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://indicepa.gov.it/ipa-dati/api/3/action/package_list?limit=1
   inventory:
     timeout: 180
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-11-06'
     metric: package_count
@@ -890,11 +941,13 @@ agid:
     skip_item_validation_reason: 'Resource xlsx/json non gestite dal validator tabellare:
       il validate è strutturalmente non probeable.'
 noipa_sparql:
+  name: NoiPA — SPARQL
+  publisher: mef
   source_kind: catalog
   protocol: sparql
   observation_mode: catalog-watch
   base_url: https://sparql-noipa.mef.gov.it/sparql
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: go
   note: 'NoiPA SPARQL — MEF/RGS. Dati mensili personale PA
 
@@ -925,6 +978,8 @@ noipa_sparql:
     - noipa_ritenute_fiscali
     - noipa_ritenute_previdenziali
 mimit_rna:
+  name: MIMIT — RNA Aiuti di Stato
+  publisher: mimit
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -936,7 +991,7 @@ mimit_rna:
     max_concurrency: 2
     skip_item_validation: true
     skip_item_validation_reason: 0/43 gruppi reachable; risorse RNA su host vecchio/HTML.
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-05-24'
     metric: package_count
@@ -959,6 +1014,8 @@ mimit_rna:
     - rna_aiuti_stato
     - rna_misure
 ministero_turismo_opendata:
+  name: Ministero del Turismo — Open Data
+  publisher: ministero_turismo
   source_kind: catalog
   protocol: ckan
   observation_mode: radar-only
@@ -966,7 +1023,7 @@ ministero_turismo_opendata:
   inventory:
     fq: organization:ministero-del-turismo
     timeout: 180
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-07-16'
     metric: package_count
@@ -983,6 +1040,8 @@ ministero_turismo_opendata:
     #17 aperta per dati micro BDSR e catalogo completo.'
   datasets_in_use: []
 ministero_salute:
+  name: Ministero della Salute — Open Data
+  publisher: ministero_salute
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -990,7 +1049,7 @@ ministero_salute:
   inventory:
     fq: organization:ministero-della-salute
     timeout: 180
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-05-24'
     metric: package_count
@@ -1009,10 +1068,13 @@ ministero_salute:
   datasets_in_use:
     - farmacie
     - personale_ssn
+    - posti_letto_stabilimento
     - reparti_ricovero
     - strutture_asl
     - strutture_ricovero_asl
 agcm:
+  name: AGCM — Open Data
+  publisher: agcm
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -1025,7 +1087,7 @@ agcm:
     timeout: 180
     package_search_page_size: 100
     package_search_min_page_size: 50
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-11-09'
     metric: package_count
@@ -1044,11 +1106,13 @@ agcm:
     ancora in uso.'
   datasets_in_use: []
 unioncamere:
+  name: Unioncamere — Open Data
+  publisher: unioncamere
   source_kind: catalog
   protocol: ckan
   observation_mode: radar-only
   base_url: https://dati.gov.it/opendata/api/3/action/package_list?limit=1
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: watchlist
   note: 'Canary di dati.gov.it, NON dell''ente: Unioncamere non ha un catalogo open
     data proprio (verificato 2026-11-09 su unioncamere.gov.it e opengovernment.unioncamere.gov.it).
@@ -1056,6 +1120,8 @@ unioncamere:
     Se non emerge un catalogo proprio, valutare la rimozione dalla registry.'
   datasets_in_use: []
 pagopa:
+  name: PagoPA — Open Data
+  publisher: pagopa
   source_kind: catalog
   protocol: ckan
   observation_mode: radar-only
@@ -1063,7 +1129,7 @@ pagopa:
   inventory:
     fq: organization:pagopa-s-p-a
     timeout: 180
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-06-11'
     metric: package_count
@@ -1079,6 +1145,8 @@ pagopa:
     PA e adozione piattaforme digitali (IO, SEND).'
   datasets_in_use: []
 art_opendata:
+  name: ART — Open Data
+  publisher: art
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -1086,7 +1154,7 @@ art_opendata:
   inventory:
     fq: organization:autorita-di-regolazione-dei-trasporti
     timeout: 180
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-07-16'
     metric: package_count
@@ -1104,6 +1172,8 @@ art_opendata:
   datasets_in_use:
     - art_taxi_ncc
 aci:
+  name: ACI — Open Data
+  publisher: aci
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -1111,7 +1181,7 @@ aci:
   inventory:
     fq: organization:aci
     timeout: 180
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-06-11'
     metric: package_count
@@ -1137,6 +1207,8 @@ aci:
     - aci_radiazioni_classe_euro
     - aci_usato_proprieta
 adm_opendata:
+  name: ADM — Open Data
+  publisher: adm
   source_kind: catalog
   protocol: ckan
   observation_mode: catalog-watch
@@ -1144,7 +1216,7 @@ adm_opendata:
   inventory:
     fq: organization:agenzia-delle-dogane-e-dei-monopoli
     timeout: 180
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-07-16'
     metric: package_count
@@ -1162,11 +1234,13 @@ adm_opendata:
   datasets_in_use:
     - adm_accertato_accise
 arera:
+  name: ARERA — Dati e statistiche
+  publisher: arera
   source_kind: catalog
   protocol: html
   observation_mode: radar-only
   base_url: https://www.arera.it/dati-e-statistiche
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: watchlist
   note: 'ARERA — Autorità di Regolazione per Energia Reti e Ambiente. Dati e statistiche
     su elettricità, gas, acqua, rifiuti e teleriscaldamento: prezzi retail, switching,
@@ -1174,13 +1248,15 @@ arera:
     pagine Drupal paginate (?pagina=N&settore=S), nessun catalogo né API. Assente
     da dati.gov.it. Collector paginato da costruire: per ora radar-only.'
 covip:
+  name: COVIP — Open Data
+  publisher: covip
   source_kind: catalog
   protocol: html
   observation_mode: catalog-watch
   base_url: https://www.covip.it/open-data
   user_agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko)
     Chrome/120.0.0.0 Safari/537.36
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   catalog_baseline:
     captured_at: '2026-11-09'
     metric: data_file_links
@@ -1205,24 +1281,52 @@ covip:
       - https://www.covip.it/open-data
     delay_seconds: 0.3
 agenas:
+  name: AGENAS — Statistiche
+  publisher: agenas
   source_kind: catalog
   protocol: html
   observation_mode: radar-only
   base_url: https://stat.agenas.it/
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: watchlist
   note: 'AGENAS — Agenzia Nazionale per i Servizi Sanitari Regionali. Portale statistico
     (stat.agenas.it): LEA, mobilità sanitaria interregionale, tempi di attesa, grandi
     apparecchiature, performance delle aziende SSN. Report e dashboard, niente bulk
     né API; data.agenas.it è raccolta dati autenticata. Assente da dati.gov.it.'
 gse:
+  name: GSE — Open Data
+  publisher: gse
   source_kind: catalog
   protocol: html
   observation_mode: radar-only
   base_url: https://opendata.gse.it/
-  last_probed: '2026-12-01'
+  last_probed: '2026-12-02'
   verdict: watchlist
   note: 'GSE — Gestore dei Servizi Energetici. Open data su incentivi FER, Conto Energia,
     certificati verdi/bianchi, GRIN. Portale SharePoint (opendata.gse.it) con catena
     TLS non valida e redirect a http: il probe usa fallback SSL. Nessuna API/bulk
     stabile; assente da dati.gov.it.'
+istat_dbnomics:
+  name: ISTAT — DBnomics
+  publisher: istat
+  source_kind: catalog
+  protocol: rest
+  observation_mode: radar-only
+  base_url: https://api.db.nomics.world/v22/
+  last_probed: '2026-12-02'
+  verdict: go
+  note: ISTAT via DBnomics (API v22). Accesso alternativo ai dataflow ISTAT; radar-only,
+    inventario DBnomics non enumerato dal collector.
+  datasets_in_use:
+    - istat_asia_imprese_addetti
+    - istat_gini_regionale
+    - istat_ipab_aree
+    - istat_migrazioni
+    - istat_nic_prezzi_consumo
+    - istat_ospiti_presidi
+    - istat_permessi
+    - istat_sbs_imprese
+    - istat_stranieri_residenti
+    - istat_trasporto_ferroviario
+    - istat_trasporto_merci_strada
+    - istat_va_branca

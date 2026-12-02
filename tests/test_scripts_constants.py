@@ -134,3 +134,17 @@ class TestRegistry:
         save_registry(p, {"test_source": {"datasets_in_use": ["a", "b"]}})
         content = p.read_text(encoding="utf-8")
         assert "  datasets_in_use:\n    - a\n    - b\n" in content
+
+
+class TestRegistryNames:
+    def test_every_source_has_editorial_name(self):
+        """Ogni fonte del registry ha un nome editoriale non vuoto."""
+        registry = load_registry()
+        missing = sorted(sid for sid, cfg in registry.items() if not cfg.get("name"))
+        assert missing == [], f"fonti senza name: {missing}"
+
+    def test_every_source_has_publisher(self):
+        """Ogni fonte appartiene a un publisher (ombrello ente)."""
+        registry = load_registry()
+        missing = sorted(sid for sid, cfg in registry.items() if not cfg.get("publisher"))
+        assert missing == [], f"fonti senza publisher: {missing}"
