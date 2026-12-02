@@ -143,6 +143,10 @@ python scripts/pipeline/run_pipeline.py --workers 16 --max-concurrency-per-host 
 inventory. Il numero di worker del pool non è il numero di richieste
 concorrenti consentite su un singolo host.
 
+### CKAN: scope e fallback
+
+`package_search` è il percorso primario. `package_list` **non** applica `fq`: non è un fallback implicito. Se `package_search` fallisce, il default è `fail_closed` e la fonte va in errore, invece di attribuire alla fonte il catalogo generico dell'aggregatore. `package_list` è ammesso solo come metodo primario esplicito (`inventory.method: package_list`, `package_list_primary: true` o `skip_package_search: true`).
+
 ### Semantica di `reachable`
 
 Il probe è una HEAD; `HttpResult.is_ok` significa solo "nessuna eccezione",
@@ -248,7 +252,9 @@ Disciplina:
 - `--skip-red-sources` usato in CI per evitare tentativi su fonti già RED (timeout, WAF)
 - `sync_datasets_in_use.py` viene eseguito nel workflow `radar.yml` per allineare il catalogo ACB (`topic_index.json`, branch `context`: `https://raw.githubusercontent.com/dataciviclab/agent-context-builder/context/topic_index.json`). Se ACB non risponde, il registry resta invariato.
   **La chiave del registry deve coincidere con il `source_id` usato dai repo e da ACB**: se differisce, l'uso reale non si aggancia e la fonte risulta a zero (è quello che era successo a `cortecostituzionale` vs `corte_costituzionale`). Prima di demote/rimuovere una fonte, verificare che l'id non sia solo un alias.
-- Il sync ha una guardia anti-wipe: rifiuta `schema_version` diverso da 7, fonti non vuote che diventerebbero vuote, calo link >20% e discesa sotto 50 link. Per rimozioni intenzionali usare `--allow-drop`.
+- Il sync supporta `schema_version` 7 e 8. Una versione futura va rifiutata finché non c'è una mapping review.
+- Guardia anti-wipe: rifiuta fonti non vuote che diventerebbero vuote, calo link >20% e discesa sotto 50 link. Per rimozioni intenzionali usare `--allow-drop`.
+- Guardia mapping: se uno slug cambia fonte il sync fallisce e stampa il diff. Rivedere e rilanciare con `--allow-mapping-change` solo se il cambio è legittimo. Caso reale: `pensioni_pa_dag` è `mef_dag` nel `dataset.yml` ma `inps` in `registry/registry.json`; il move `mef_dag -> inps` è un errore upstream e **non** va autorizzato. Il dry-run mostra il diff senza scrivere.
 
 ## Ordine consigliato
 

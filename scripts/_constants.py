@@ -18,6 +18,9 @@ import jsonschema
 from scripts.collectors.base import (  # noqa: F401
     STALE_REASON_NOT_CATALOG_WATCH as STALE_REASON_NOT_CATALOG_WATCH,
 )
+from scripts.collectors.base import (  # noqa: F401
+    STALE_REASON_UNSCOPED_FALLBACK as STALE_REASON_UNSCOPED_FALLBACK,
+)
 from scripts.engine.formats import (  # noqa: F401
     FORMAT_CSV_KEYWORDS as FORMAT_CSV_KEYWORDS,
 )

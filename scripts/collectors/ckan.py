@@ -28,6 +28,15 @@ CKAN_ACTION_NAMES = {
 }
 
 
+class CkanScopeError(ValueError):
+    """Il collector non può dimostrare lo scope della fonte.
+
+    Un fallback ``package_list`` non applica ``fq``: senza una prova di scope
+    il risultato sarebbe il catalogo generico dell'aggregatore, non quello
+    della fonte. In quel caso meglio un errore esplicito.
+    """
+
+
 def _ckan_api_base(url: str) -> str | None:
     if not url:
         return None
@@ -306,7 +315,8 @@ def extract_ckan_inventory_row(
 
     landing_page = _landing_page(item)
     distribution_url = _distribution_url(item)
-    if inventory_cfg(source_cfg).get("force_https"):
+    inv = inventory_cfg(source_cfg)
+    if inv.get("force_https"):
         # Solo l'host della fonte: un resource esterno in http-only non va toccato.
         from urllib.parse import urlsplit
 
@@ -314,12 +324,17 @@ def extract_ckan_inventory_row(
         landing_page = force_https(landing_page, allowed_host)
         distribution_url = force_https(distribution_url, allowed_host)
 
+    scope = inv.get("fq") or inv.get("scope")
     return {
         "captured_at": captured_at,
         "source_id": source_id,
         "source_kind": source_cfg.get("source_kind"),
         "protocol": source_cfg.get("protocol"),
         "inventory_method": inventory_method,
+        "scope": scope,
+        "scope_status": "explicit" if scope else "unscoped",
+        "fallback_used": False,
+        "collection_status": "ok",
         "item_kind": "dataset",
         "item_id": item.get("id") or item.get("name"),
         "item_name": item.get("name") or item.get("id"),
@@ -550,6 +565,7 @@ def collect_ckan_inventory_via_package_list(
     captured_at: str,
     *,
     client: Any | None = None,
+    fallback_used: bool = False,
 ) -> list[dict[str, Any]]:
     from lab_connectors.http import HttpClient
 
@@ -565,6 +581,8 @@ def collect_ckan_inventory_via_package_list(
     if not isinstance(result, list):
         raise ValueError(f"Unexpected CKAN payload for {source_id}: result is not a list")
 
+    inv = inventory_cfg(source_cfg)
+    scope = inv.get("fq") or inv.get("scope")
     rows: list[dict[str, Any]] = []
     for idx, item_name in enumerate(result, start=1):
         rows.append(
@@ -573,8 +591,14 @@ def collect_ckan_inventory_via_package_list(
                 "source_id": source_id,
                 "source_kind": source_cfg.get("source_kind"),
                 "protocol": source_cfg.get("protocol"),
-                "inventory_method": source_cfg.get("catalog_baseline", {}).get(
-                    "method", "package_list"
+                # Il metodo effettivo è package_list, non quello della baseline.
+                "inventory_method": "package_list",
+                "scope": scope,
+                # package_list non applica fq: lo scope non è verificabile.
+                "scope_status": "unscoped",
+                "fallback_used": fallback_used,
+                "collection_status": (
+                    "fallback_package_list" if fallback_used else "primary_package_list"
                 ),
                 "item_kind": "dataset",
                 "item_id": str(item_name),
@@ -741,27 +765,49 @@ def _ckan_standard_path(
     package_list_fn,
     package_show_sample_fn,
 ) -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
-    """Ramo standard: package_search -> fallback package_list (+ package_show_sample).
+    """Ramo standard CKAN: ``package_search`` primario, niente fallback implicito.
 
-    1. Prova package_search (se non skip_package_search)
-    2. Fallback: package_list (ID nudi)
-    3. Se package_show_sample configurato: arricchisce con package_show
-    4. Altrimenti: usa package_list così com'è
+    ``package_list`` non applica ``fq``: usarlo dopo un errore di
+    ``package_search`` significa attribuire alla fonte il catalogo generico
+    dell'aggregatore. Per questo è ammesso solo come metodo primario esplicito
+    (``inventory.method: package_list``, ``package_list_primary`` o
+    ``skip_package_search``).
     """
+    primary_package_list = bool(
+        inv.get("method") == "package_list"
+        or inv.get("package_list_primary")
+        or inv.get("skip_package_search")
+    )
     search_exc: Exception | None = None
 
-    if not inv.get("skip_package_search"):
+    if not primary_package_list:
         try:
             rows = search_fn(source_id, source_cfg, captured_at, client=client)
             return rows, None
         except Exception as exc:
             search_exc = exc
-    else:
-        search_exc = ValueError(
-            f"CKAN package_search disabled for {source_id} ({inv.get('skip_package_search_reason', 'disabled by registry config')})."
-        )
 
-    package_list_rows = package_list_fn(source_id, source_cfg, captured_at, client=client)
+    if not primary_package_list:
+        policy = str(inv.get("fallback_policy") or "fail_closed")
+        if policy == "allow_scoped":
+            # package_list non può applicare fq. Un fallback "scoped" richiede
+            # una verifica via package_show che H1 non introduce.
+            raise CkanScopeError(
+                f"CKAN {source_id}: scoped package_list fallback non disponibile; "
+                "package_search è fallito e non esiste una verifica di scope."
+            ) from search_exc
+        raise CkanScopeError(
+            f"CKAN {source_id}: package_search fallito e fallback package_list "
+            f"disabilitato (fallback_policy={policy}): {search_exc}"
+        ) from search_exc
+
+    package_list_rows = package_list_fn(
+        source_id,
+        source_cfg,
+        captured_at,
+        client=client,
+        fallback_used=False,
+    )
 
     if inv.get("package_show_sample"):
         enriched_rows, sample_warning = package_show_sample_fn(
@@ -786,6 +832,7 @@ def _ckan_standard_path(
             "message": f"Enrichment via package_show_sample per {source_id}.",
             "rows_enriched": len(enriched_by_id),
             "rows_missing_metadata": missing_metadata,
+            "fallback_used": False,
             "package_search_error": str(search_exc) if search_exc is not None else None,
         }
         if sample_warning:
@@ -793,11 +840,10 @@ def _ckan_standard_path(
         return merged_rows, warn
 
     return package_list_rows, {
-        "type": "fallback_package_list",
-        "message": "Fallback a package_list dopo fallimento di package_search.",
-        "package_search_error": str(search_exc)
-        if search_exc is not None
-        else "package_search skipped",
+        "type": "package_list_primary",
+        "message": "package_list usato come metodo primario esplicito.",
+        "fallback_used": False,
+        "package_search_error": None,
     }
 
 

@@ -347,7 +347,7 @@ def test_write_output_counts_three_states(tmp_path):
 
 
 def test_load_inventory_drops_not_catalog_watch_rows(tmp_path):
-    """Le righe delle fonti demote restano nello storico ma fuori dal validate."""
+    """Demote e fallback non verificato restano nello storico ma fuori dal validate."""
     from scripts.pipeline.run_pipeline import load_inventory
 
     inventory = tmp_path / "inv.parquet"
@@ -355,6 +355,7 @@ def test_load_inventory_drops_not_catalog_watch_rows(tmp_path):
         [
             {"source_id": "aci", "dataset_group": "a", "stale_reason": None},
             {"source_id": "agcm", "dataset_group": "b", "stale_reason": "not_catalog_watch"},
+            {"source_id": "adm", "dataset_group": "d", "stale_reason": "unscoped_fallback"},
             {"source_id": "anac", "dataset_group": "c", "stale_reason": "timeout"},
         ]
     ).to_parquet(inventory, index=False)

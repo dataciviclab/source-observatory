@@ -31,6 +31,9 @@ def strip_query(url: str) -> str:
 # Righe inventory di fonti non più `catalog-watch` (radar-only/demote):
 # restano nello storico come stale, ma fuori da validate e report.
 STALE_REASON_NOT_CATALOG_WATCH = "not_catalog_watch"
+# Righe preservate da un fallback package_list non verificato: restano nello
+# storico ma non devono entrare in validate/report.
+STALE_REASON_UNSCOPED_FALLBACK = "unscoped_fallback"
 
 
 def inventory_cfg(source_cfg: dict[str, Any]) -> dict[str, Any]:

@@ -18,6 +18,7 @@ from scripts._constants import (
     RADAR_SUMMARY_PATH,
     REGISTRY_PATH,
     STALE_REASON_NOT_CATALOG_WATCH,
+    STALE_REASON_UNSCOPED_FALLBACK,
     get_red_source_ids,
     load_registry,
     stale_reason_from_exception,
@@ -25,12 +26,13 @@ from scripts._constants import (
 from scripts.collectors import dispatch, supported_protocols
 from scripts.collectors.base import inventory_cfg, now_utc_iso
 from scripts.collectors.ckan import (
-    collect as _collect_ckan_inventory,
-)
-from scripts.collectors.ckan import (
+    CkanScopeError,
     collect_ckan_inventory_via_package_list,
     collect_ckan_inventory_via_package_show_sample,
     collect_ckan_inventory_via_search,
+)
+from scripts.collectors.ckan import (
+    collect as _collect_ckan_inventory,
 )
 from scripts.collectors.sdmx import collect as _collect_sdmx_inventory
 from scripts.collectors.sparql import collect as _collect_sparql_inventory
@@ -183,6 +185,16 @@ def _has_previous_rows(existing_df: pd.DataFrame | None, source_id: str) -> bool
     if existing_df is None or "source_id" not in existing_df.columns:
         return False
     return bool((existing_df["source_id"] == source_id).any())
+
+
+def _actual_inventory_method(rows: list[dict[str, Any]]) -> str | None:
+    """Metodo effettivo del collector, non quello dichiarato nella baseline."""
+    methods = {str(row.get("inventory_method")) for row in rows if row.get("inventory_method")}
+    if not methods:
+        return None
+    if len(methods) == 1:
+        return methods.pop()
+    return "mixed"
 
 
 def _mark_demoted_stale(
@@ -484,10 +496,42 @@ def main() -> None:
                 "status": "error",
                 "protocol": source_cfg.get("protocol"),
                 "error": str(err),
-                "method": source_cfg.get("catalog_baseline", {}).get("method"),
+                # Il metodo della baseline non è il metodo effettivo: su errore
+                # non sappiamo quale sarebbe stato usato.
+                "method": None,
+                "collection_status": "error",
                 "collect_seconds": round(max(0.0, source_timing.get(source_id, 0.0)), 1),
             }
-            all_rows.extend(_stale_rows(existing_df, source_id, stale_reason_from_exception(err)))
+            stale_reason = (
+                STALE_REASON_UNSCOPED_FALLBACK
+                if isinstance(err, CkanScopeError)
+                else stale_reason_from_exception(err)
+            )
+            all_rows.extend(_stale_rows(existing_df, source_id, stale_reason))
+            continue
+
+        # Difesa in profondità: un fallback package_list non verificato non
+        # deve mai diventare inventory "active". H1 lo impedisce a monte; qui
+        # proteggiamo anche artifact/report legacy.
+        fallback_unscoped = bool(
+            (warning or {}).get("type") == "fallback_package_list"
+            or any(
+                row.get("fallback_used") is True and row.get("scope_status") != "explicit"
+                for row in rows
+            )
+        )
+        if fallback_unscoped:
+            report["sources"][source_id] = {
+                "status": "error",
+                "protocol": source_cfg.get("protocol"),
+                "error": "unscoped package_list fallback: righe non attribuibili alla fonte",
+                "method": "package_list",
+                "collection_status": "quarantined",
+                "collect_seconds": round(max(0.0, source_timing.get(source_id, 0.0)), 1),
+            }
+            if warning:
+                report["sources"][source_id]["warning"] = warning
+            all_rows.extend(_stale_rows(existing_df, source_id, STALE_REASON_UNSCOPED_FALLBACK))
             continue
 
         # robots.txt ha bloccato tutte le pagine: non è un catalogo vuoto.
@@ -498,7 +542,8 @@ def main() -> None:
                 "status": "robots_blocked",
                 "protocol": source_cfg.get("protocol"),
                 "reason": "robots.txt ha bloccato tutte le pagine",
-                "method": source_cfg.get("catalog_baseline", {}).get("method"),
+                "method": (summary or {}).get("method")
+                or source_cfg.get("catalog_baseline", {}).get("method"),
                 "collect_seconds": round(max(0.0, source_timing.get(source_id, 0.0)), 1),
             }
             if summary:
@@ -514,7 +559,8 @@ def main() -> None:
                 "status": "empty_result",
                 "protocol": source_cfg.get("protocol"),
                 "reason": "collector senza righe; inventory precedente preservato come stale",
-                "method": source_cfg.get("catalog_baseline", {}).get("method"),
+                "method": (summary or {}).get("method")
+                or source_cfg.get("catalog_baseline", {}).get("method"),
                 "collect_seconds": round(max(0.0, source_timing.get(source_id, 0.0)), 1),
             }
             if warning:
@@ -536,7 +582,15 @@ def main() -> None:
             "status": "ok",
             "protocol": source_cfg.get("protocol"),
             "rows": len(rows),
-            "method": source_cfg.get("catalog_baseline", {}).get("method"),
+            # Metodo effettivo: package_search/package_list/package_show_sample.
+            "method": _actual_inventory_method(rows)
+            or source_cfg.get("catalog_baseline", {}).get("method"),
+            "scope": next((row.get("scope") for row in rows if row.get("scope")), None),
+            "scope_status": next(
+                (row.get("scope_status") for row in rows if row.get("scope_status")),
+                "unscoped",
+            ),
+            "collection_status": "ok",
             "collect_seconds": round(max(0.0, source_timing.get(source_id, 0.0)), 1),
         }
         if warning:

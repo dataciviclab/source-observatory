@@ -151,19 +151,41 @@ def query_inventory(
         }
 
 
+def _normalize_sources(data: dict[str, Any]) -> list[dict[str, Any]]:
+    """Normalizza ``sources``: dict (report reale) o lista (fixture legacy)."""
+    raw = data.get("sources", {})
+    if isinstance(raw, dict):
+        return [
+            {"source_id": source_id, **info}
+            for source_id, info in raw.items()
+            if isinstance(info, dict)
+        ]
+    if isinstance(raw, list):
+        return [item for item in raw if isinstance(item, dict)]
+    return []
+
+
 def inventory_status(source_id: str | None = None) -> dict[str, Any]:
-    """Inventory status from catalog_inventory_report.json."""
-    path = _artifact._INVENTORY_REPORT
-    if not path.exists():
+    """Inventory status from catalog_inventory_report.json.
+
+    Usa la resolution artifact (locale/GCS) come gli altri tool, così il
+    report non è per forza la copia locale stantia.
+    """
+    loaded = _artifact._load_inventory_report()
+    if loaded is None:
         return {"error": "catalog_inventory_report.json non trovato"}
     try:
-        data = json.loads(path.read_text())
-        sources = data.get("sources", [])
+        data, cache = loaded
+        sources = _normalize_sources(data)
         if source_id:
             sources = [s for s in sources if s.get("source_id") == source_id]
             if not sources:
                 return {"error": f"Source '{source_id}' non trovato"}
-        return {"sources": sources, "captured_at": data.get("captured_at")}
+        return {
+            "sources": sources,
+            "captured_at": data.get("captured_at"),
+            "cache": cache,
+        }
     except Exception as exc:
         return {"error": str(exc)}
 
@@ -172,35 +194,36 @@ def _source_radar_context(source_id: str) -> str | None:
     """Build radar context string for a source."""
     try:
         radar = json.loads(_artifact._RADAR_JSON.read_text())
-        entry = radar.get("sources", {}).get(source_id)
-        if entry:
-            status = entry.get("status", "?")
-            http = entry.get("http_code", "?")
-            return f"radar={status} http={http}"
+        for entry in radar.get("sources", []):
+            if isinstance(entry, dict) and entry.get("id") == source_id:
+                status = entry.get("status", "?")
+                http = entry.get("http_code", "?")
+                return f"radar={status} http={http}"
     except Exception:
         pass
     return None
 
 
 def inventory_diff(source_id: str) -> dict[str, Any]:
-    """Inventory diff from catalog_inventory_report.json."""
+    """Inventory status/diff from catalog_inventory_report.json.
+
+    Il report non conserva uno snapshot precedente: ``delta_since_last`` è
+    ``None`` con un motivo esplicito. Un diff reale richiede O09/RC5.
+    """
     status = inventory_status(source_id)
     if "error" in status:
         return status
 
-    path = _artifact._INVENTORY_REPORT
-    data = json.loads(path.read_text())
-    total = 0
-    delta: int | None = None
-    for s in data.get("sources", []):
-        if s.get("source_id") == source_id:
-            total = s.get("total", 0)
-            delta = s.get("since_last")
-            break
-
+    entry = status["sources"][0]
+    delta = entry.get("since_last")
     return {
         "source_id": source_id,
-        "inventory_total": total,
+        "status": entry.get("status"),
+        "inventory_total": entry.get("rows", entry.get("total", 0)),
+        "method": entry.get("method"),
+        "warning": entry.get("warning"),
+        "error": entry.get("error"),
         "delta_since_last": delta,
+        "delta_reason": None if delta is not None else "no_previous_snapshot",
         "radar_context": _source_radar_context(source_id),
     }
