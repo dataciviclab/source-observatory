@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02T23:34:09.280711+00:00",
-  "probe_date": "2026-12-02",
+  "generated_at": "2026-12-03T02:03:42.556519+00:00",
+  "probe_date": "2026-12-03",
   "sources_total": 41,
   "status_counts": {
-    "GREEN": 40,
-    "YELLOW": 1,
+    "GREEN": 36,
+    "YELLOW": 5,
     "RED": 0
   },
   "persistent_red": 0,
@@ -19,26 +19,26 @@
     },
     {
       "id": "anac",
-      "status": "GREEN",
+      "status": "YELLOW",
       "protocol": "ckan",
-      "http_code": "200",
+      "http_code": "403",
       "note": null,
       "ssl_fallback_used": false
     },
     {
       "id": "inps",
-      "status": "YELLOW",
-      "protocol": "ckan",
-      "http_code": "-",
-      "note": "Retry timeout/connection: Timeout (ReadTimeout)",
-      "ssl_fallback_used": false
-    },
-    {
-      "id": "openbdap",
       "status": "GREEN",
       "protocol": "ckan",
       "http_code": "200",
       "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "openbdap",
+      "status": "YELLOW",
+      "protocol": "ckan",
+      "http_code": "-",
+      "note": "Retry timeout/connection: Timeout (ReadTimeout)",
       "ssl_fallback_used": false
     },
     {
@@ -99,17 +99,17 @@
     },
     {
       "id": "mur_ustat",
-      "status": "GREEN",
+      "status": "YELLOW",
       "protocol": "ckan",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
       "ssl_fallback_used": false
     },
     {
       "id": "opencoesione",
-      "status": "GREEN",
+      "status": "YELLOW",
       "protocol": "html",
-      "http_code": "200",
+      "http_code": "403",
       "note": null,
       "ssl_fallback_used": false
     },
@@ -323,13 +323,11 @@
     },
     {
       "id": "gse",
-      "status": "GREEN",
+      "status": "YELLOW",
       "protocol": "html",
-      "http_code": "200",
-      "note": "SSL verify failed; fallback verify=False used (SSLError)",
-      "ssl_fallback_used": true,
-      "ssl_issue": true,
-      "ssl_streak": 2
+      "http_code": "-",
+      "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
+      "ssl_fallback_used": false
     },
     {
       "id": "istat_dbnomics",
