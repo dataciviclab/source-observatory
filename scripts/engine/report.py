@@ -22,6 +22,26 @@ from datetime import datetime, timezone
 from typing import Any
 
 
+def _coverage_status(
+    *,
+    groups_total: int | None,
+    groups_checked: int,
+    groups_probed: int,
+    catalog_only: bool,
+    skipped: int,
+) -> str:
+    """Stato della copertura: full/partial/none/not_applicable/unknown_denominator."""
+    if not groups_total:
+        return "unknown_denominator"
+    if catalog_only or (groups_checked and skipped == groups_checked):
+        return "not_applicable"
+    if groups_probed == 0:
+        return "none"
+    if groups_probed >= groups_total:
+        return "full"
+    return "partial"
+
+
 def _is_missing(value: Any) -> bool:
     """True per None, stringa vuota e NaN (pandas usa NaN per i campi assenti)."""
     if value is None:
@@ -100,9 +120,11 @@ def aggregate_source_check(results: list[dict]) -> dict:
         return {
             "total": 0,
             "reachable": 0,
+            "not_reachable": 0,
             "formats": {},
             "with_csv_schema": 0,
             "avg_readiness": None,
+            "readiness_applicable": False,
             "no_year": 0,
             "problematic": [],
             "csv_count": 0,
@@ -129,10 +151,17 @@ def aggregate_source_check(results: list[dict]) -> dict:
 
     formats = Counter(r.get("format") or "?" for r in active)
     csv_count = sum(1 for r in active if r.get("format") and "csv" in r.get("format", "").lower())
-    with_schema = [r for r in active if r.get("num_columns") and r["num_columns"] > 0]
+    with_schema = [
+        r
+        for r in active
+        if "csv" in str(r.get("format") or "").lower()
+        and (r.get("columns") or (r.get("num_columns") or 0) > 0)
+    ]
+    readiness_applicable = bool(with_schema)
 
-    # Readiness score medio
-    scores = [r["readiness_score"] for r in active if r.get("readiness_score") is not None]
+    # Readiness solo su righe con schema CSV: gli altri formati non sono
+    # confrontabili sullo stesso numero.
+    scores = [r["readiness_score"] for r in with_schema if r.get("readiness_score") is not None]
     avg_readiness = round(sum(scores) / len(scores), 1) if scores else None
 
     # Anni
@@ -196,6 +225,7 @@ def aggregate_source_check(results: list[dict]) -> dict:
         "csv_count": csv_count,
         "with_csv_schema": len(with_schema),
         "avg_readiness": avg_readiness,
+        "readiness_applicable": readiness_applicable,
         "no_year": no_year,
         "problematic": problematic[:3],
         "top_items": scored[:5],
@@ -366,7 +396,9 @@ def compute_operational_verdict(
     if delta is not None and delta != 0:
         triggers.append("inventory_changed")
 
-    coverage = source_check_data.get("coverage_pct")
+    coverage = source_check_data.get("coverage_probed_pct")
+    if coverage is None:
+        coverage = source_check_data.get("coverage_pct")
     if coverage is not None and coverage < 50:
         triggers.append("source_check_partial")
 
@@ -531,47 +563,61 @@ def build_report(
     if inv_agg["years_range"]:
         inventory["years_range"] = inv_agg["years_range"]
 
-    # Source-check
+    # Source-check / coverage semantics (H5)
     sc_agg = aggregate_source_check(results)
+    groups_checked = sc_agg["total"]
+    groups_not_checked = sc_agg["not_checked_non_csv"]
+    groups_blocked = sc_agg["blocked_items"]
+    groups_skipped = sc_agg["validation_skipped"]
+    groups_probed = max(0, groups_checked - groups_not_checked - groups_blocked - groups_skipped)
+    groups_total = total_groups if total_groups is not None else None
+    groups_reachable = sc_agg["reachable"]
+    coverage_anomaly = None
+    if not groups_total:
+        coverage_probed_pct = None
+    else:
+        coverage_probed_pct = round(groups_probed / groups_total * 100, 1)
+        if coverage_probed_pct > 100:
+            coverage_anomaly = "probed_gt_total"
+            coverage_probed_pct = 100.0
+    coverage_status = _coverage_status(
+        groups_total=groups_total,
+        groups_checked=groups_checked,
+        groups_probed=groups_probed,
+        catalog_only=sc_agg["catalog_only"],
+        skipped=groups_skipped,
+    )
     source_check: dict = {
         "last_run": sc_agg.get("last_run"),
-        "total_scored": sc_agg["total"],
-        "reachable": sc_agg["reachable"],
+        "groups_total": groups_total,
+        "groups_checked": groups_checked,
+        "groups_probed": groups_probed,
+        "groups_reachable": groups_reachable,
+        "groups_unreachable": sc_agg["not_reachable"],
+        "groups_not_checked": groups_not_checked,
+        "groups_blocked": groups_blocked,
+        "groups_skipped": groups_skipped,
+        "coverage_probed_pct": coverage_probed_pct,
+        "coverage_status": coverage_status,
+        "coverage_anomaly": coverage_anomaly,
+        # Alias legacy per un ciclo: ora è la copertura probed, non checked.
+        "coverage_pct": coverage_probed_pct,
+        "total_scored": groups_checked,
+        "reachable": groups_reachable,
         "csv_count": sc_agg.get("csv_count", 0),
         "with_csv_schema": sc_agg.get("with_csv_schema", 0),
         "avg_readiness": sc_agg.get("avg_readiness"),
+        "readiness_applicable": sc_agg.get("readiness_applicable", False),
+        "readiness_basis": ("csv_schema" if sc_agg.get("readiness_applicable") else None),
         "top_items": sc_agg["top_items"],
-        "not_checked_non_csv": sc_agg["not_checked_non_csv"],
-        "blocked_items": sc_agg["blocked_items"],
-        "validation_skipped": sc_agg["validation_skipped"],
+        "not_checked_non_csv": groups_not_checked,
+        "blocked_items": groups_blocked,
+        "validation_skipped": groups_skipped,
         "catalog_only": sc_agg["catalog_only"],
-        "probeable_items": (
-            sc_agg["total"]
-            - sc_agg["not_checked_non_csv"]
-            - sc_agg["blocked_items"]
-            - sc_agg["validation_skipped"]
-        ),
+        "probeable_items": groups_probed,
         "reachability_pct": (
-            round(
-                sc_agg["reachable"]
-                / (
-                    sc_agg["total"]
-                    - sc_agg["not_checked_non_csv"]
-                    - sc_agg["blocked_items"]
-                    - sc_agg["validation_skipped"]
-                )
-                * 100,
-                1,
-            )
-            if (
-                sc_agg["total"]
-                - sc_agg["not_checked_non_csv"]
-                - sc_agg["blocked_items"]
-                - sc_agg["validation_skipped"]
-            )
-            else None
+            round(groups_reachable / groups_probed * 100, 1) if groups_probed else None
         ),
-        "coverage_pct": (round(sc_agg["total"] / total_groups * 100, 1) if total_groups else None),
         "formato_aperto": compute_formato_aperto(results, rows),
     }
 

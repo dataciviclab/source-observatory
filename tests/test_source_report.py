@@ -97,7 +97,19 @@ class TestAggregateSourceCheck:
         assert agg["reachable"] == 2
         assert agg["csv_count"] == 2
         assert agg["with_csv_schema"] == 2
-        assert agg["avg_readiness"] == pytest.approx(1.7, 0.1)
+        # H5: readiness solo sulle righe con schema CSV, non su ZIP/SPARQL.
+        assert agg["readiness_applicable"] is True
+        assert agg["avg_readiness"] == pytest.approx(2.5, 0.1)
+
+    @pytest.mark.smoke
+    def test_readiness_not_applicable_without_schema(self):
+        results = [
+            {"dataset_group": "g1", "reachable": True, "readiness_score": 3, "format": "SPARQL"},
+            {"dataset_group": "g2", "reachable": True, "readiness_score": 2, "format": "SPARQL"},
+        ]
+        agg = aggregate_source_check(results)
+        assert agg["readiness_applicable"] is False
+        assert agg["avg_readiness"] is None
 
     @pytest.mark.smoke
     def test_top_items(self):
@@ -286,8 +298,13 @@ class TestBuildReport:
             results=self._make_source_check(),
             total_groups=10,
         )
-        assert report["source_check"]["coverage_pct"] == 50.0
-        assert report["source_check"]["reachability_pct"] == 100.0
+        sc = report["source_check"]
+        assert sc["coverage_pct"] == 50.0
+        assert sc["coverage_probed_pct"] == 50.0
+        assert sc["coverage_status"] == "partial"
+        assert sc["groups_total"] == 10
+        assert sc["groups_probed"] == 5
+        assert sc["reachability_pct"] == 100.0
 
     @pytest.mark.smoke
     def test_catalog_only_report(self):
@@ -305,6 +322,7 @@ class TestBuildReport:
         )
         assert report["source_check"]["catalog_only"] is True
         assert report["source_check"]["probeable_items"] == 0
+        assert report["source_check"]["coverage_status"] == "not_applicable"
         assert report["operational_verdict"]["label"] == "CATALOG_ONLY"
 
     @pytest.mark.smoke
@@ -324,6 +342,7 @@ class TestBuildReport:
         )
         assert report["source_check"]["probeable_items"] == 0
         assert report["source_check"]["reachability_pct"] is None
+        assert report["source_check"]["coverage_status"] == "none"
         assert report["operational_verdict"]["label"] == "NOT_PROBEABLE"
 
     @pytest.mark.smoke
@@ -628,3 +647,126 @@ def test_stale_rows_without_validation_is_stale_not_no_data() -> None:
     )
     assert verdict["label"] == "STALE"
     assert "no_data" not in verdict["triggers"]
+
+
+# ── H5: copertura probed vs reachability ────────────────────────────────────
+
+
+def _results(n: int, *, reachable: bool | None = True, **extra) -> list[dict]:
+    return [
+        {
+            "dataset_group": f"src/g{i}",
+            "source_id": "src",
+            "reachable": reachable,
+            "format": "csv",
+            "num_columns": 5,
+            "readiness_score": 8,
+            **extra,
+        }
+        for i in range(n)
+    ]
+
+
+def _report_with(total_groups: int | None, results: list[dict]) -> dict:
+    return build_report(
+        source_id="src",
+        cfg={"source_kind": "catalog", "protocol": "ckan", "base_url": "https://ex.it"},
+        radar_result={},
+        rows=[{"item_id": str(i), "format": "CSV"} for i in range(max(1, len(results)))],
+        captured_at="2026-12-03T11:00:00+00:00",
+        results=results,
+        total_groups=total_groups,
+    )
+
+
+@pytest.mark.pure_unit
+def test_coverage_full() -> None:
+    sc = _report_with(10, _results(10))["source_check"]
+    assert sc["coverage_status"] == "full"
+    assert sc["coverage_probed_pct"] == 100.0
+    assert sc["reachability_pct"] == 100.0
+
+
+@pytest.mark.pure_unit
+def test_coverage_partial_vs_reachability() -> None:
+    """Il caso AGCM: pochi probed su molti gruppi, ma tutti raggiungibili."""
+    results = _results(5) + _results(95, reachable=None)
+    sc = _report_with(100, results)["source_check"]
+    assert sc["groups_total"] == 100
+    assert sc["groups_probed"] == 5
+    assert sc["coverage_probed_pct"] == 5.0
+    assert sc["coverage_status"] == "partial"
+    assert sc["reachability_pct"] == 100.0
+
+
+@pytest.mark.pure_unit
+def test_coverage_none() -> None:
+    sc = _report_with(10, [])["source_check"]
+    assert sc["coverage_probed_pct"] == 0.0
+    assert sc["coverage_status"] == "none"
+    assert sc["reachability_pct"] is None
+
+
+@pytest.mark.pure_unit
+def test_coverage_unknown_denominator() -> None:
+    sc = _report_with(None, [])["source_check"]
+    assert sc["coverage_probed_pct"] is None
+    assert sc["coverage_status"] == "unknown_denominator"
+
+
+@pytest.mark.pure_unit
+def test_coverage_catalog_only_not_applicable() -> None:
+    results = _results(10, reachable=None, validation_skipped=True)
+    sc = _report_with(10, results)["source_check"]
+    assert sc["coverage_status"] == "not_applicable"
+    assert sc["groups_probed"] == 0
+
+
+@pytest.mark.pure_unit
+def test_coverage_exclusions() -> None:
+    results = (
+        _results(5)
+        + _results(3, reachable=None, blocked=True)
+        + _results(2, reachable=None, validation_skipped=True)
+    )
+    sc = _report_with(10, results)["source_check"]
+    assert sc["groups_checked"] == 10
+    assert sc["groups_blocked"] == 3
+    assert sc["groups_skipped"] == 2
+    assert sc["groups_probed"] == 5
+    assert sc["coverage_probed_pct"] == 50.0
+    assert sc["reachability_pct"] == 100.0
+
+
+@pytest.mark.pure_unit
+def test_coverage_unknown_denominator_with_results() -> None:
+    """Senza groups_total non si inventa il denominatore dal numeratore."""
+    sc = _report_with(None, _results(5))["source_check"]
+    assert sc["coverage_probed_pct"] is None
+    assert sc["coverage_status"] == "unknown_denominator"
+
+
+@pytest.mark.pure_unit
+def test_coverage_clamped_when_probed_exceeds_total() -> None:
+    sc = _report_with(3, _results(5))["source_check"]
+    assert sc["coverage_probed_pct"] == 100.0
+    assert sc["coverage_anomaly"] == "probed_gt_total"
+    assert sc["coverage_status"] == "full"
+
+
+@pytest.mark.pure_unit
+def test_readiness_ignores_non_csv_with_columns() -> None:
+    """Un formato non CSV con columns non deve entrare nella media readiness."""
+    results = [
+        {
+            "dataset_group": "g1",
+            "reachable": True,
+            "readiness_score": 9,
+            "format": "SPARQL",
+            "columns": ["s", "p"],
+            "num_columns": 2,
+        }
+    ]
+    sc = _report_with(1, results)["source_check"]
+    assert sc["readiness_applicable"] is False
+    assert sc["avg_readiness"] is None
