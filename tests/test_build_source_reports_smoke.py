@@ -66,3 +66,90 @@ def test_inventory_outcome(info, expected) -> None:
     from scripts.build_source_reports import _inventory_outcome
 
     assert _inventory_outcome(info) == expected
+
+
+def test_dashboard_row_exposes_source_identity() -> None:
+    """La riga dashboard porta l'identità della fonte: base_url e license."""
+    from scripts.build_source_reports import _dashboard_row
+
+    row = _dashboard_row(
+        "inps",
+        {
+            "name": "INPS — API",
+            "protocol": "rest",
+            "base_url": "https://x/api/",
+            "license": None,
+            "datasets_in_use": ["a", "b"],
+        },
+        {"source_check": {}, "operational_verdict": {"score": None}},
+        {
+            "rows_total": 0,
+            "validated_groups": 0,
+            "reachable": 0,
+            "verdict": "HEALTH_ONLY",
+            "freshness_hours": None,
+        },
+        None,
+        "2026-12-03T19:46:19+00:00",
+    )
+
+    assert row["base_url"] == "https://x/api/"
+    assert row["license"] is None
+    assert row["license_status"] == "unknown"
+    assert row["datasets_in_use"] == 2
+    assert row["last_inventory_run"] == "2026-12-03T19:46:19+00:00"
+
+
+@pytest.mark.parametrize(
+    ("base_url", "expected"),
+    [
+        ("https://servizi2.inps.it/servizi/osservatoristatistici/api/", "https://servizi2.inps.it"),
+        (
+            "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=",
+            "https://dati.istruzione.it",
+        ),
+        (
+            "https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?open",
+            "https://www1.finanze.gov.it",
+        ),
+        (
+            "https://dati.anticorruzione.it/opendata/api/3/action/package_list?limit=1",
+            "https://dati.anticorruzione.it/opendata",
+        ),
+    ],
+)
+def test_portal_url_never_points_at_api(base_url: str, expected: str) -> None:
+    """Un link «Fonte» non deve scaricare JSON né essere un endpoint."""
+    from scripts.build_source_reports import _portal_url
+
+    result = _portal_url({"base_url": base_url})
+
+    assert result == expected
+    assert "/api/" not in result
+
+
+def test_portal_url_clean_on_full_registry() -> None:
+    """Guardia: nessuna fonte del registry produce un portal_url con /api/."""
+    from scripts._constants import load_registry
+    from scripts.build_source_reports import _portal_url
+
+    bad = {sid: _portal_url(cfg) for sid, cfg in load_registry().items()}
+    bad = {sid: url for sid, url in bad.items() if url and "/api/" in url}
+
+    assert bad == {}
+
+
+def test_portal_url_from_html_portal_strips_query() -> None:
+    """Anche un ``area_page`` con query string torna all'origine."""
+    from scripts.build_source_reports import _portal_url
+
+    cfg = {
+        "base_url": "https://dati.istruzione.it/opendata/api/",
+        "html_portal": {
+            "area_pages": [
+                "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole"
+            ]
+        },
+    }
+
+    assert _portal_url(cfg) == "https://dati.istruzione.it"
