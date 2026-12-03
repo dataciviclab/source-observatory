@@ -1,64 +1,34 @@
-"""E2E di una singola fonte: collect → preserve → validate → report → state.
+"""Unità E2E di una fonte: collect → preserve → validate → report → state.
 
-Non tocca gli artifact del batch (`data/catalog_inventory/generated/`,
-`data/pipeline/`, `data/reports/`): scrive tutto sotto
-``data/sources/<source_id>/``. Serve a diagnosticare una fonte senza
-dipendere dal run di tutte le altre e a introdurre lo stato per fonte.
+Un solo posto per la semantica di una fonte. Lo usano:
 
-Uso:
-    python scripts/source_run.py --source-id adm_opendata
-    python scripts/source_run.py --source-id opencoesione --no-validate
-    python scripts/source_run.py --source-id anac --json
+- ``scripts/source_cli.py`` (``so-source run/inventory``) per la diagnosi;
+- ``scripts/build_catalog_inventory.py`` per collect e preservazione nel batch;
+- in prospettiva, il batch e ``so-catalog`` per validate/report.
 
-Artifact prodotti:
-
-    data/sources/<id>/inventory.parquet   righe attive o preservate stale
-    data/sources/<id>/validated.parquet   solo se la validate è stata eseguita
-    data/sources/<id>/report.json         source report (engine.report)
-    data/sources/<id>/state.json          stato della fonte
+I/O solo qui e nel chiamante: le funzioni di classificazione sono pure e
+testabili senza rete.
 """
 
 from __future__ import annotations
 
-import argparse
 import json
-import sys
 import time
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
-from scripts._constants import load_registry, stale_reason_from_exception
+from scripts._constants import load_registry
 from scripts.collectors.base import inventory_cfg, now_utc_iso
 from scripts.engine.report import build_report
+from scripts.engine.source_collect import collect_one  # noqa: F401 — re-export
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SOURCES_DIR = REPO_ROOT / "data" / "sources"
 
-_MISSING = {"not_catalog_watch", "unscoped_fallback"}
 
-
-# ── Stato e righe ────────────────────────────────────────────────────────────
-
-
-def _read_json(path: Path) -> dict[str, Any]:
-    if not path.exists():
-        return {}
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def _read_parquet(path: Path) -> pd.DataFrame:
-    if not path.exists():
-        return pd.DataFrame()
-    return pd.read_parquet(path)
-
-
-def _write_json(path: Path, payload: dict[str, Any]) -> None:
-    path.write_text(
-        json.dumps(payload, indent=2, ensure_ascii=False, default=str),
-        encoding="utf-8",
-    )
+# ── Righe ────────────────────────────────────────────────────────────────────
 
 
 def preserve_previous(
@@ -95,77 +65,7 @@ def prepare_active_rows(rows: list[dict[str, Any]], captured_at: str) -> pd.Data
     return df.reset_index(drop=True)
 
 
-def collect_one(
-    source_id: str,
-    cfg: dict[str, Any],
-    captured_at: str,
-    *,
-    timeout: int | None = None,
-) -> dict[str, Any]:
-    """Esegue il collector di una fonte e classifica l'esito.
-
-    ``timeout`` è il limite per fonte (``inventory.timeout`` nel registry).
-    Il collector gira in un thread daemon: se scade, il runner torna subito
-    con ``outcome=timeout`` senza restare appeso alla richiesta HTTP.
-    """
-    import threading
-
-    from scripts.collectors import dispatch
-
-    started = time.monotonic()
-    box: dict[str, Any] = {}
-
-    def _call() -> None:
-        try:
-            box["result"] = dispatch(source_id, cfg, captured_at)
-        except Exception as exc:
-            box["error"] = exc
-
-    thread = threading.Thread(target=_call, daemon=True)
-    thread.start()
-    thread.join(timeout)
-    seconds = round(time.monotonic() - started, 1)
-
-    if thread.is_alive():
-        return {
-            "outcome": "timeout",
-            "rows": [],
-            "error": f"Source {source_id} timed out after {timeout}s",
-            "reason": "timeout",
-            "seconds": seconds,
-        }
-    if "error" in box:
-        exc = box["error"]
-        return {
-            "outcome": "error",
-            "rows": [],
-            "error": f"{type(exc).__name__}: {exc}",
-            "reason": stale_reason_from_exception(exc),
-            "seconds": seconds,
-        }
-
-    result = box.get("result")
-    rows = list(result.rows or []) if result is not None else []
-    user_agent = cfg.get("user_agent")
-    max_concurrency = (cfg.get("source_check") or {}).get("max_concurrency")
-    if max_concurrency is None:
-        max_concurrency = inventory_cfg(cfg).get("max_concurrency")
-    for row in rows:
-        row.setdefault("protocol", cfg.get("protocol"))
-        if isinstance(user_agent, str) and user_agent:
-            row["user_agent"] = user_agent
-        if isinstance(max_concurrency, int) and max_concurrency > 0:
-            row["max_concurrency"] = max_concurrency
-
-    if not rows:
-        return {
-            "outcome": "empty",
-            "rows": [],
-            "error": None,
-            "reason": "empty_result",
-            "seconds": seconds,
-        }
-    return {"outcome": "ok", "rows": rows, "error": None, "reason": None, "seconds": seconds}
+# ── Validate ─────────────────────────────────────────────────────────────────
 
 
 def validate_rows(
@@ -185,6 +85,28 @@ def validate_rows(
     return [r for r in results if r], total_groups
 
 
+# ── Runner ───────────────────────────────────────────────────────────────────
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _read_parquet(path: Path) -> pd.DataFrame:
+    if not path.exists():
+        return pd.DataFrame()
+    return pd.read_parquet(path)
+
+
+def _write_json(path: Path, payload: dict[str, Any]) -> None:
+    path.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False, default=str),
+        encoding="utf-8",
+    )
+
+
 def _radar_entry(source_id: str) -> dict[str, Any] | None:
     path = REPO_ROOT / "data" / "radar" / "radar_summary.json"
     if not path.exists():
@@ -201,7 +123,11 @@ def _radar_entry(source_id: str) -> dict[str, Any] | None:
     return None
 
 
-# ── Esecuzione ───────────────────────────────────────────────────────────────
+def _max_last_success(inventory: pd.DataFrame) -> str | None:
+    if inventory.empty or "last_successful_fetch" not in inventory.columns:
+        return None
+    values = [v for v in inventory["last_successful_fetch"].tolist() if isinstance(v, str) and v]
+    return max(values) if values else None
 
 
 def run_source(
@@ -290,52 +216,3 @@ def run_source(
     }
     _write_json(out_dir / "state.json", state)
     return state
-
-
-def _max_last_success(inventory: pd.DataFrame) -> str | None:
-    if inventory.empty or "last_successful_fetch" not in inventory.columns:
-        return None
-    values = [v for v in inventory["last_successful_fetch"].tolist() if isinstance(v, str) and v]
-    return max(values) if values else None
-
-
-# ── CLI ──────────────────────────────────────────────────────────────────────
-
-
-def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="E2E di una singola fonte SO.")
-    parser.add_argument("--source-id", required=True, help="source_id del registry")
-    parser.add_argument("--no-validate", action="store_true", help="Salta la validate item-level")
-    parser.add_argument("--workers", type=int, default=1, help="Worker per la validate (default 1)")
-    parser.add_argument("--max-groups", type=int, default=None, help="Limita i gruppi validati")
-    parser.add_argument("--json", action="store_true", help="Stampa solo lo state JSON")
-    return parser.parse_args(argv)
-
-
-def main(argv: list[str] | None = None) -> int:
-    args = parse_args(argv)
-    state = run_source(
-        args.source_id,
-        validate=not args.no_validate,
-        workers=args.workers,
-        max_groups=args.max_groups,
-    )
-    if args.json:
-        print(json.dumps(state, indent=2, ensure_ascii=False, default=str))
-        return 0
-    print(f"\n{state['source_id']}: {state['outcome']} → {state['verdict']}")
-    print(
-        f"  righe: {state['rows_total']} (active {state['rows_active']}, stale {state['rows_stale']})"
-    )
-    print(
-        f"  validate: {'sì' if state['validated'] else 'no'} · gruppi {state['validated_groups']}"
-    )
-    print(f"  ultimo successo: {state['last_success_at']}")
-    if state["error"]:
-        print(f"  errore: {state['error']}")
-    print(f"  artifact: data/sources/{state['source_id']}/")
-    return 0
-
-
-if __name__ == "__main__":  # pragma: no cover
-    sys.exit(main())

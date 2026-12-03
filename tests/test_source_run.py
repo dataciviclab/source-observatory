@@ -1,4 +1,4 @@
-"""Test per l'E2E di una singola fonte (scripts/source_run.py)."""
+"""Test per l'unità E2E di una singola fonte (scripts/source_run.py)."""
 
 from __future__ import annotations
 

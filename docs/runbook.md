@@ -74,9 +74,9 @@ Modello v0:
 Prima del batch settimanale, una fonte si può eseguire da sola:
 
 ```bash
-python scripts/source_run.py --source-id adm_opendata
-python scripts/source_run.py --source-id anac --no-validate
-python scripts/source_run.py --source-id mur_ustat --json
+so-source run adm_opendata
+so-source run anac --no-validate
+so-source run mur_ustat --json
 ```
 
 Scrive solo in `data/sources/<source_id>/` (gitignored): `inventory.parquet`,
