@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-03T18:13:54+00:00",
+  "generated_at": "2026-12-03T19:53:34+00:00",
   "report_version": 2,
   "total_sources": 41,
   "summary": {
     "by_verdict": {
       "UNREACHABLE": 3,
-      "INVENTORY_CHANGED": 8,
-      "HEALTH_ONLY": 12,
-      "STALE": 3,
-      "STABLE": 13,
+      "INVENTORY_CHANGED": 7,
+      "HEALTH_ONLY": 13,
+      "CATALOG_ONLY": 2,
+      "STABLE": 14,
       "NOT_PROBEABLE": 1,
-      "CATALOG_ONLY": 1
+      "STALE": 1
     },
     "by_protocol": {
-      "ckan": 20,
+      "ckan": 19,
       "html": 14,
       "sparql": 4,
-      "rest": 2,
+      "rest": 3,
       "sdmx": 1
     },
-    "tot_inventory_items": 15620,
-    "tot_scored_items": 8076,
-    "tot_reachable": 2944,
-    "tot_csv_count": 2652,
+    "tot_inventory_items": 13103,
+    "tot_scored_items": 6306,
+    "tot_reachable": 1157,
+    "tot_csv_count": 857,
     "tot_datasets_in_use": 299
   },
   "sources": [
@@ -46,9 +46,9 @@
       "datasets_in_use": 10,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "adm_opendata",
@@ -59,7 +59,7 @@
       "scored_items": 33,
       "reachable": 33,
       "csv_count": 33,
-      "avg_readiness": 9.8,
+      "avg_readiness": 9.9,
       "reachability_pct": 100.0,
       "coverage_pct": 100.0,
       "groups_total": 33,
@@ -70,9 +70,9 @@
       "datasets_in_use": 1,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "agcm",
@@ -94,9 +94,9 @@
       "datasets_in_use": 0,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "agenas",
@@ -119,7 +119,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
       "freshness_hours": null
     },
     {
@@ -128,23 +128,23 @@
       "protocol": "ckan",
       "radar": "GREEN",
       "inventory_items": 27,
-      "scored_items": 0,
+      "scored_items": 27,
       "reachable": 0,
       "csv_count": 0,
       "avg_readiness": null,
       "reachability_pct": null,
-      "coverage_pct": null,
-      "groups_total": null,
+      "coverage_pct": 0.0,
+      "groups_total": 27,
       "groups_probed": 0,
-      "coverage_probed_pct": null,
-      "coverage_status": "unknown_denominator",
+      "coverage_probed_pct": 0.0,
+      "coverage_status": "not_applicable",
       "readiness_applicable": false,
       "datasets_in_use": 9,
-      "verdict": "STALE",
-      "verdict_score": "stale",
-      "last_inventory": "2026-12-03T13:57:04+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 4.3
+      "verdict": "CATALOG_ONLY",
+      "verdict_score": "catalog_only",
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "aifa",
@@ -166,9 +166,9 @@
       "datasets_in_use": 1,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "anac",
@@ -190,9 +190,9 @@
       "datasets_in_use": 15,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "arera",
@@ -215,7 +215,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
       "freshness_hours": null
     },
     {
@@ -238,9 +238,9 @@
       "datasets_in_use": 1,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "consip_open_data",
@@ -262,9 +262,9 @@
       "datasets_in_use": 10,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "corte_costituzionale",
@@ -286,9 +286,9 @@
       "datasets_in_use": 5,
       "verdict": "NOT_PROBEABLE",
       "verdict_score": "not_probeable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "covip",
@@ -310,9 +310,9 @@
       "datasets_in_use": 0,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "dait",
@@ -335,7 +335,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
       "freshness_hours": null
     },
     {
@@ -358,9 +358,9 @@
       "datasets_in_use": 18,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "dati_senato",
@@ -382,9 +382,9 @@
       "datasets_in_use": 11,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "eligendo",
@@ -407,7 +407,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
       "freshness_hours": null
     },
     {
@@ -430,9 +430,9 @@
       "datasets_in_use": 17,
       "verdict": "CATALOG_ONLY",
       "verdict_score": "catalog_only",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "gse",
@@ -455,7 +455,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
       "freshness_hours": null
     },
     {
@@ -478,33 +478,33 @@
       "datasets_in_use": 1,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "inps",
-      "name": "INPS — Open Data",
-      "protocol": "ckan",
+      "name": "INPS — Osservatori Statistici (API)",
+      "protocol": "rest",
       "radar": "GREEN",
-      "inventory_items": 2517,
-      "scored_items": 1814,
-      "reachable": 1804,
-      "csv_count": 1812,
-      "avg_readiness": 10.0,
-      "reachability_pct": 99.6,
-      "coverage_pct": 99.9,
-      "groups_total": 1814,
-      "groups_probed": 1812,
-      "coverage_probed_pct": 99.9,
-      "coverage_status": "partial",
-      "readiness_applicable": true,
+      "inventory_items": 0,
+      "scored_items": 0,
+      "reachable": 0,
+      "csv_count": 0,
+      "avg_readiness": null,
+      "reachability_pct": null,
+      "coverage_pct": null,
+      "groups_total": null,
+      "groups_probed": 0,
+      "coverage_probed_pct": null,
+      "coverage_status": "unknown_denominator",
+      "readiness_applicable": false,
       "datasets_in_use": 21,
-      "verdict": "INVENTORY_CHANGED",
-      "verdict_score": "changed",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "verdict": "HEALTH_ONLY",
+      "verdict_score": "health_only",
+      "last_inventory": null,
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": null
     },
     {
       "source_id": "ispra_linked_data",
@@ -526,9 +526,9 @@
       "datasets_in_use": 23,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "istat_dbnomics",
@@ -551,7 +551,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
       "freshness_hours": null
     },
     {
@@ -574,9 +574,9 @@
       "datasets_in_use": 11,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "lavoro_opendata",
@@ -598,9 +598,9 @@
       "datasets_in_use": 2,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mef_dag",
@@ -623,7 +623,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
       "freshness_hours": null
     },
     {
@@ -646,9 +646,9 @@
       "datasets_in_use": 18,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mim_opendata",
@@ -670,9 +670,9 @@
       "datasets_in_use": 7,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mimit_rna",
@@ -694,9 +694,9 @@
       "datasets_in_use": 2,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "ministero_interno",
@@ -719,7 +719,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
       "freshness_hours": null
     },
     {
@@ -742,9 +742,9 @@
       "datasets_in_use": 6,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "ministero_turismo_opendata",
@@ -767,7 +767,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
       "freshness_hours": null
     },
     {
@@ -790,9 +790,9 @@
       "datasets_in_use": 3,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mur_ustat",
@@ -800,23 +800,23 @@
       "protocol": "ckan",
       "radar": "YELLOW",
       "inventory_items": 70,
-      "scored_items": 0,
-      "reachable": 0,
-      "csv_count": 0,
-      "avg_readiness": null,
-      "reachability_pct": null,
-      "coverage_pct": null,
-      "groups_total": null,
-      "groups_probed": 0,
-      "coverage_probed_pct": null,
-      "coverage_status": "unknown_denominator",
-      "readiness_applicable": false,
+      "scored_items": 17,
+      "reachable": 17,
+      "csv_count": 17,
+      "avg_readiness": 9.6,
+      "reachability_pct": 100.0,
+      "coverage_pct": 100.0,
+      "groups_total": 17,
+      "groups_probed": 17,
+      "coverage_probed_pct": 100.0,
+      "coverage_status": "full",
+      "readiness_applicable": true,
       "datasets_in_use": 18,
-      "verdict": "STALE",
-      "verdict_score": "stale",
-      "last_inventory": "2026-11-02T11:26:46+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 750.8
+      "verdict": "STABLE",
+      "verdict_score": "stable",
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "noipa_sparql",
@@ -838,9 +838,9 @@
       "datasets_in_use": 6,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "openbdap",
@@ -863,8 +863,8 @@
       "verdict": "STALE",
       "verdict_score": "stale",
       "last_inventory": "2026-11-30T13:59:49+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 76.2
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 77.9
     },
     {
       "source_id": "opencivitas",
@@ -886,9 +886,9 @@
       "datasets_in_use": 7,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "opencoesione",
@@ -910,9 +910,9 @@
       "datasets_in_use": 8,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "openga",
@@ -934,9 +934,9 @@
       "datasets_in_use": 11,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T17:56:10+00:00",
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
-      "freshness_hours": 0.3
+      "last_inventory": "2026-12-03T19:46:19+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "pagopa",
@@ -959,7 +959,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
       "freshness_hours": null
     },
     {
@@ -983,7 +983,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
       "freshness_hours": null
     },
     {
@@ -1007,7 +1007,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T17:56:10+00:00",
+      "last_inventory_run": "2026-12-03T19:46:19+00:00",
       "freshness_hours": null
     }
   ]

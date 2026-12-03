@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-03T17:56:10+00:00",
+  "captured_at": "2026-12-03T19:46:19+00:00",
   "sources_checked": 41,
   "signals": [
     {
@@ -16,7 +16,7 @@
       "protocol": "ckan",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.8",
+      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
       "metric_value": 33,
       "suggested_action": "review inventory changes"
     },
@@ -41,11 +41,11 @@
     {
       "source": "agid",
       "protocol": "ckan",
-      "signal_type": "missing_data",
-      "result": "regressione",
-      "detail": "verdict=STALE; items=27",
-      "metric_value": 0,
-      "suggested_action": "refresh inventory"
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=CATALOG_ONLY; items=27; probed=27; reachable=0.0%",
+      "metric_value": 27,
+      "suggested_action": "nessuna"
     },
     {
       "source": "aifa",
@@ -175,12 +175,12 @@
     },
     {
       "source": "inps",
-      "protocol": "ckan",
-      "signal_type": "inventory change",
-      "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=2517; probed=1814; reachable=99.4%; readiness=10.0",
-      "metric_value": 1814,
-      "suggested_action": "review inventory changes"
+      "protocol": "rest",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
     },
     {
       "source": "ispra_linked_data",
@@ -293,11 +293,11 @@
     {
       "source": "mur_ustat",
       "protocol": "ckan",
-      "signal_type": "missing_data",
-      "result": "regressione",
-      "detail": "verdict=STALE; items=70",
-      "metric_value": 0,
-      "suggested_action": "refresh inventory"
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=STABLE; items=70; probed=17; reachable=100.0%; readiness=9.6",
+      "metric_value": 17,
+      "suggested_action": "nessuna"
     },
     {
       "source": "noipa_sparql",

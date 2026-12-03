@@ -1,6 +1,6 @@
 {
   "source_id": "mur_ustat",
-  "generated_at": "2026-12-03T18:13:54+00:00",
+  "generated_at": "2026-12-03T19:53:34+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -22,77 +22,112 @@
   },
   "inventory": {
     "total_items": 70,
-    "active_items": 0,
-    "stale_items": 70,
+    "active_items": 70,
+    "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-03T17:56:10+00:00",
-    "checked_at": "2026-11-02T11:26:46+00:00",
+    "captured_at": "2026-12-03T19:46:19+00:00",
+    "checked_at": "2026-12-03T19:46:19+00:00",
     "freshness_basis": "source",
     "baseline_value": 70,
     "baseline_date": "2026-11-06",
-    "freshness_hours": 750.8,
-    "delta": null,
-    "delta_reason": "stale_rows",
-    "delta_pct": null,
+    "freshness_hours": 0.1,
+    "delta": 0,
+    "delta_reason": null,
+    "delta_pct": 0.0,
     "formats": {
-      "CSV,XLSX,PDF": 17,
-      "CSV,OP_DATPRO": 9,
-      "CSV,XLSX": 8,
-      "CSV,PDF,XLSX": 7,
+      "PDF,XLSX,CSV": 35,
+      "XLSX,CSV": 16,
+      "XLSX,PDF,CSV": 11,
       "XLSX,CSV,PDF": 6,
-      "PDF,CSV,XLSX": 5,
-      "CSV,ARC,XLSX": 2,
-      "OP_DATPRO,CSV,ARC": 1,
-      "XLSX,PDF,CSV": 1,
-      "PDF,CSV,ARC": 1,
-      "XLSX,CSV,ARC,PDF": 1,
-      "PDF,XLSX,CSV,ARC": 1,
-      "CSV,CSS,XLSX": 1,
-      "CSV,ARC,OP_DATPRO": 1,
-      "CSV,XLS,XLSX,ARC": 1,
-      "CSV,XLS": 1,
-      "DOC,XLSX,CSV": 1,
-      "PDF,CSV,XLSX,ARC": 1,
-      "XLSX,CSV": 1,
-      "XLSX,CSV,OP_DATPRO": 1,
-      "CSV,XLSX,ARC,DBASE": 1,
-      "CSV,PDF,XLSX,ARC": 1,
-      "PDF,CSV": 1
+      "CSV,PDF": 1,
+      "PDF,CSV,XLSX": 1
     }
   },
   "source_check": {
-    "last_run": null,
-    "groups_total": null,
-    "groups_checked": 0,
-    "groups_probed": 0,
-    "groups_reachable": 0,
+    "last_run": "2026-12-03T19:53:34Z",
+    "groups_total": 17,
+    "groups_checked": 17,
+    "groups_probed": 17,
+    "groups_reachable": 17,
     "groups_unreachable": 0,
     "groups_not_checked": 0,
     "groups_blocked": 0,
     "groups_skipped": 0,
-    "coverage_probed_pct": null,
-    "coverage_status": "unknown_denominator",
+    "coverage_probed_pct": 100.0,
+    "coverage_status": "full",
     "coverage_anomaly": null,
-    "coverage_pct": null,
-    "total_scored": 0,
-    "reachable": 0,
-    "csv_count": 0,
-    "with_csv_schema": 0,
-    "avg_readiness": null,
-    "readiness_applicable": false,
-    "readiness_basis": null,
-    "top_items": [],
+    "coverage_pct": 100.0,
+    "total_scored": 17,
+    "reachable": 17,
+    "csv_count": 17,
+    "with_csv_schema": 17,
+    "avg_readiness": 9.6,
+    "readiness_applicable": true,
+    "readiness_basis": "csv_schema",
+    "top_items": [
+      {
+        "name": "mur_ustat/collegi-universitari",
+        "score": 10.0,
+        "year_range": [
+          2025,
+          2025
+        ],
+        "format": "pdf,xlsx,csv",
+        "reachable": true
+      },
+      {
+        "name": "mur_ustat/contribuzione-e-interventi-afam",
+        "score": 10.0,
+        "year_range": [
+          2025,
+          2025
+        ],
+        "format": "pdf,xlsx,csv",
+        "reachable": true
+      },
+      {
+        "name": "mur_ustat/contribuzione-e-interventi-atenei",
+        "score": 10.0,
+        "year_range": [
+          2025,
+          2025
+        ],
+        "format": "pdf,xlsx,csv",
+        "reachable": true
+      },
+      {
+        "name": "mur_ustat/dati-per-bilancio-di-genere",
+        "score": 10.0,
+        "year_range": [
+          2013,
+          2013
+        ],
+        "format": "xlsx,csv",
+        "reachable": true
+      },
+      {
+        "name": "mur_ustat/diplomati-afam-serie-storica",
+        "score": 10.0,
+        "year_range": [
+          2020,
+          2025
+        ],
+        "format": "xlsx,csv",
+        "reachable": true
+      }
+    ],
     "not_checked_non_csv": 0,
     "blocked_items": 0,
     "validation_skipped": 0,
     "catalog_only": false,
-    "probeable_items": 0,
-    "reachability_pct": null,
+    "probeable_items": 17,
+    "reachability_pct": 100.0,
     "formato_aperto": {
       "score": 90.0,
       "perc_aperto": 100.0,
-      "total": 70,
-      "fonte": "inventory"
+      "perc_reachable": 100.0,
+      "total": 17,
+      "fonte": "source_check"
     }
   },
   "datasets_in_use": [
@@ -177,12 +212,11 @@
     }
   ],
   "operational_verdict": {
-    "label": "STALE",
-    "score": "stale",
+    "label": "STABLE",
+    "score": "stable",
     "triggers": [
-      "stale_rows",
-      "inventory_stale"
+      "all_green"
     ],
-    "next_action": "refresh inventory"
+    "next_action": null
   }
 }

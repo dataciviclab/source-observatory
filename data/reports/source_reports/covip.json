@@ -1,6 +1,6 @@
 {
   "source_id": "covip",
-  "generated_at": "2026-12-03T18:13:54+00:00",
+  "generated_at": "2026-12-03T19:53:34+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,12 +25,12 @@
     "active_items": 18,
     "stale_items": 0,
     "method": "csv_magnet_area_pages",
-    "captured_at": "2026-12-03T17:56:10+00:00",
-    "checked_at": "2026-12-03T17:56:10+00:00",
+    "captured_at": "2026-12-03T19:46:19+00:00",
+    "checked_at": "2026-12-03T19:46:19+00:00",
     "freshness_basis": "source",
     "baseline_value": 39,
     "baseline_date": "2026-11-09",
-    "freshness_hours": 0.3,
+    "freshness_hours": 0.1,
     "delta": -21,
     "delta_reason": null,
     "delta_pct": -53.8,
@@ -40,7 +40,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T18:13:54Z",
+    "last_run": "2026-12-03T19:53:34Z",
     "groups_total": 1,
     "groups_checked": 1,
     "groups_probed": 0,
