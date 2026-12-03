@@ -553,6 +553,29 @@ def _scan_liferay_catalog(
     return all_rows, scan_params
 
 
+def _fetch_error(url: str, result: Any) -> dict[str, Any]:
+    """Dettaglio di un fetch fallito: status, errore e URL."""
+    response = getattr(result, "response", None)
+    err = getattr(result, "err", None)
+    return {
+        "url": url,
+        "http_code": getattr(response, "status_code", None),
+        "error": str(err) if err is not None else "no response",
+    }
+
+
+def _page_stat(url: str, result: Any, links: int) -> dict[str, Any]:
+    """Dettaglio di una pagina letta: status, dimensione e link trovati."""
+    response = getattr(result, "response", None)
+    text = getattr(response, "text", "") or ""
+    return {
+        "url": url,
+        "http_code": getattr(response, "status_code", None),
+        "content_length": len(text),
+        "links": links,
+    }
+
+
 def _scan_area_pages(
     area_pages: list[str],
     topic_hint: str | None,
@@ -589,6 +612,8 @@ def _scan_area_pages(
     pages_scanned = 0
     robots_skipped = 0
     page_meta: dict[str, dict[str, str]] = {}
+    fetch_errors: list[dict[str, Any]] = []
+    page_stats: list[dict[str, Any]] = []
 
     if page_url_template:
         page = page_start
@@ -610,9 +635,11 @@ def _scan_area_pages(
                 if result.ssl_fallback_used:
                     _ssl_bypass = True
             if not result.is_ok or result.response is None:
+                fetch_errors.append(_fetch_error(area_url, result))
                 break
             page_meta[area_url] = _extract_page_meta(result.response.text)
             links = extract_data_links(area_url, result.response.text)
+            page_stats.append(_page_stat(area_url, result, len(links)))
             links_this_page = []
             for link in links:
                 if link.url not in seen_urls:
@@ -635,9 +662,11 @@ def _scan_area_pages(
             client = HttpClient(timeout=15, user_agent=user_agent)
             result = client.get(area_url)
             if not result.is_ok or result.response is None:
+                fetch_errors.append(_fetch_error(area_url, result))
                 continue
             page_meta[area_url] = _extract_page_meta(result.response.text)
             links = extract_data_links(area_url, result.response.text)
+            page_stats.append(_page_stat(area_url, result, len(links)))
             for link in links:
                 if link.url not in seen_urls:
                     seen_urls.add(link.url)
@@ -666,6 +695,10 @@ def _scan_area_pages(
     }
     if robots_skipped:
         scan_params["robots_skipped"] = robots_skipped
+    if fetch_errors:
+        scan_params["fetch_errors"] = fetch_errors
+    if page_stats:
+        scan_params["pages"] = page_stats
 
     return rows, scan_params
 
@@ -875,6 +908,10 @@ def collect(source_id: str, source_cfg: dict[str, Any], captured_at: str) -> Col
 
     if scan_params.get("robots_skipped"):
         summary["robots_skipped"] = scan_params["robots_skipped"]
+    if scan_params.get("fetch_errors"):
+        summary["fetch_errors"] = scan_params["fetch_errors"]
+    if scan_params.get("pages"):
+        summary["pages"] = scan_params["pages"]
     if robots.errors:
         summary["robots_error"] = sorted(robots.errors)
 

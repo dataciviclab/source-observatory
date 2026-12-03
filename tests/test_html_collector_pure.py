@@ -402,3 +402,77 @@ def test_scan_area_pages_passes_user_agent(monkeypatch):
 
     assert seen_uas == ["Browser/1.0"]
     assert len(rows) == 1
+
+
+def test_scan_area_pages_records_fetch_error(monkeypatch):
+    """Un 403 non deve diventare 'pagina vuota': lo status resta nel summary."""
+    from scripts.collectors.html import _scan_area_pages
+
+    class FakeResp:
+        status_code = 403
+        text = "Forbidden"
+        headers: dict = {}
+
+    class FakeResult:
+        is_ok = False
+        response = FakeResp()
+        err = None
+        ssl_fallback_used = False
+
+    class FakeClient:
+        def __init__(self, **kw):
+            pass
+
+        def get(self, url, **kw):
+            return FakeResult()
+
+    monkeypatch.setattr("scripts.collectors.html.HttpClient", FakeClient)
+    monkeypatch.setattr("scripts.collectors.html.time.sleep", lambda s: None)
+
+    rows, params = _scan_area_pages(
+        ["https://ex.it/open-data"],
+        None,
+        "demo",
+        "https://ex.it/open-data",
+    )
+
+    assert rows == []
+    assert params["fetch_errors"][0]["http_code"] == 403
+    assert params["fetch_errors"][0]["url"] == "https://ex.it/open-data"
+
+
+def test_scan_area_pages_records_page_stats(monkeypatch):
+    """Una pagina letta espone status, dimensione e numero di link."""
+    from scripts.collectors.html import _scan_area_pages
+
+    class FakeResp:
+        status_code = 200
+        text = '<html><body><a href="https://ex.it/a.csv">a.csv</a></body></html>'
+        headers: dict = {}
+
+    class FakeResult:
+        is_ok = True
+        response = FakeResp()
+        err = None
+        ssl_fallback_used = False
+
+    class FakeClient:
+        def __init__(self, **kw):
+            pass
+
+        def get(self, url, **kw):
+            return FakeResult()
+
+    monkeypatch.setattr("scripts.collectors.html.HttpClient", FakeClient)
+    monkeypatch.setattr("scripts.collectors.html.time.sleep", lambda s: None)
+
+    rows, params = _scan_area_pages(
+        ["https://ex.it/open-data"],
+        None,
+        "demo",
+        "https://ex.it/open-data",
+    )
+
+    assert len(rows) == 1
+    assert params["pages"][0]["links"] == 1
+    assert params["pages"][0]["content_length"] > 0

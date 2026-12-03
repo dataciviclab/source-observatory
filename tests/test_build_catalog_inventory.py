@@ -1258,3 +1258,76 @@ def test_main_quarantines_unattributable_rows_on_ckan_scope_error(tmp_path, monk
     df = pd.read_parquet(tmp_path / "catalog_inventory_latest.parquet")
     assert set(df["stale_reason"]) == {"unscoped_fallback"}
     assert set(df["source_status"]) == {"stale"}
+
+
+def test_main_classifies_html_fetch_error(tmp_path, monkeypatch) -> None:
+    """Un fetch HTML fallito è error/source_403, non empty_result."""
+    import json
+    import sys
+
+    from scripts.collectors.base import CollectorResult
+
+    previous = pd.DataFrame(
+        [
+            {
+                "source_id": "demo_html",
+                "item_id": "ds-1",
+                "title": "Dataset 1",
+                "format": "CSV",
+                "source_status": "active",
+                "stale_reason": None,
+                "last_successful_fetch": "2026-12-02T23:50:23+00:00",
+                "captured_at": "2026-12-02T23:50:23+00:00",
+            }
+        ]
+    )
+    previous.to_parquet(tmp_path / "catalog_inventory_latest.parquet", index=False)
+
+    monkeypatch.setattr(
+        scripts.build_catalog_inventory,
+        "load_registry",
+        lambda *a, **k: {
+            "demo_html": {
+                "protocol": "html",
+                "base_url": "https://ex.it/open-data",
+                "source_kind": "catalog",
+                "observation_mode": "catalog-watch",
+            }
+        },
+    )
+
+    def fake_dispatch(source_id, cfg, captured_at):
+        return CollectorResult(
+            rows=[],
+            summary={
+                "type": "csv_magnet",
+                "method": "csv_magnet_area_pages_direct",
+                "fetch_errors": [
+                    {"url": "https://ex.it/open-data", "http_code": 403, "error": "no response"}
+                ],
+            },
+        )
+
+    monkeypatch.setattr(scripts.build_catalog_inventory, "dispatch_source", fake_dispatch)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "build_catalog_inventory.py",
+            "--out-dir",
+            str(tmp_path),
+            "--source-ids",
+            "demo_html",
+            "--workers",
+            "1",
+        ],
+    )
+
+    scripts.build_catalog_inventory.main()
+
+    df = pd.read_parquet(tmp_path / "catalog_inventory_latest.parquet")
+    report = json.loads((tmp_path / "catalog_inventory_report.json").read_text())
+    assert set(df["stale_reason"]) == {"source_403"}
+    assert set(df["source_status"]) == {"stale"}
+    assert report["sources"]["demo_html"]["status"] == "error"
+    assert report["sources"]["demo_html"]["fetch_errors"][0]["http_code"] == 403
