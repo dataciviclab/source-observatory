@@ -148,3 +148,15 @@ class TestRegistryNames:
         registry = load_registry()
         missing = sorted(sid for sid, cfg in registry.items() if not cfg.get("publisher"))
         assert missing == [], f"fonti senza publisher: {missing}"
+
+
+def test_inps_is_api_source_with_post_probe() -> None:
+    """INPS non è più il catalogo CKAN: è l'API usata dai dataset."""
+    from scripts._constants import load_registry
+
+    cfg = load_registry()["inps"]
+    assert cfg["source_kind"] == "api"
+    assert cfg["observation_mode"] == "radar-only"
+    assert cfg["probe"]["method"] == "POST"
+    assert cfg["probe"]["path"] == "getStrutturaOsservatorio/"
+    assert cfg["datasets_in_use"]

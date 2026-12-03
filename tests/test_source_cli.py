@@ -30,7 +30,7 @@ user_agent = "Browser/1.0"
 
         calls: list[tuple[str, str | None]] = []
 
-        def fake_probe(url: str, user_agent: str | None = None):
+        def fake_probe(url: str, user_agent: str | None = None, probe=None):
             calls.append((url, user_agent))
             return ProbeResult(status="GREEN", http_code="200")
 

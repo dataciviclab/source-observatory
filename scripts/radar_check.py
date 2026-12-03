@@ -221,6 +221,7 @@ def _probe_one(
     base_url: str | None,
     user_agent: str | None = None,
     probe_timeout: int | None = None,
+    probe: dict[str, Any] | None = None,
 ) -> tuple[str, ProbeResult]:
     """Worker for ThreadPoolExecutor — probes a single portal."""
     if not base_url:
@@ -232,6 +233,8 @@ def _probe_one(
     kwargs: dict[str, Any] = {"user_agent": user_agent}
     if probe_timeout:
         kwargs["timeout"] = probe_timeout
+    if probe:
+        kwargs["probe"] = probe
     try:
         result = probe_url(base_url, **kwargs)
     except Exception as exc:
@@ -258,6 +261,7 @@ def main() -> int:
                 meta.get("base_url"),
                 meta.get("user_agent"),
                 meta.get("probe_timeout"),
+                meta.get("probe"),
             ): portal
             for portal, meta in registry.items()
         }
