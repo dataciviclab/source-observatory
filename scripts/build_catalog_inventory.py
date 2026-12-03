@@ -194,6 +194,14 @@ def _previous_rows_unattributable(
     return False
 
 
+def _fetch_error_reason(errors: list[dict[str, Any]]) -> str:
+    """Motivo canonico di un fetch HTML fallito (status/errore)."""
+    first = errors[0] if errors else {}
+    code = first.get("http_code")
+    text = str(first.get("error") or "")
+    return stale_reason_from_exception(Exception(f"HTTP {code} {text}" if code else text))
+
+
 def _has_previous_rows(existing_df: pd.DataFrame | None, source_id: str) -> bool:
     """True se l'inventory precedente aveva righe per questa fonte."""
     if existing_df is None or "source_id" not in existing_df.columns:
@@ -567,6 +575,25 @@ def main() -> None:
             all_rows.extend(_stale_rows(existing_df, source_id, "robots_disallow"))
             continue
 
+        # Fetch HTML fallito (403/WAF, timeout, challenge): non è un catalogo
+        # vuoto. Registra lo status e preserva le righe con il motivo reale.
+        fetch_errors = (summary or {}).get("fetch_errors") or []
+        if not rows and fetch_errors:
+            errors = fetch_errors
+            first = errors[0]
+            report["sources"][source_id] = {
+                "status": "error",
+                "protocol": source_cfg.get("protocol"),
+                "error": f"{source_id}: {first.get('error') or 'fetch fallito'}",
+                "method": (summary or {}).get("method")
+                or source_cfg.get("catalog_baseline", {}).get("method"),
+                "collection_status": "error",
+                "fetch_errors": errors,
+                "collect_seconds": round(max(0.0, source_timing.get(source_id, 0.0)), 1),
+            }
+            all_rows.extend(_stale_rows(existing_df, source_id, _fetch_error_reason(errors)))
+            continue
+
         # Collector senza righe ma con storico: non è un catalogo vuoto.
         # Un endpoint che cambia forma o va giù (es. SPARQL che risponde
         # errore) non deve cancellare la fonte dall'inventory in silenzio.
@@ -617,6 +644,9 @@ def main() -> None:
                 source_report["robots_skipped"] = summary["robots_skipped"]
             if summary.get("robots_error"):
                 source_report["robots_error"] = summary["robots_error"]
+        partial_errors = (summary or {}).get("fetch_errors")
+        if partial_errors:
+            source_report["fetch_errors"] = partial_errors
         report["sources"][source_id] = source_report
 
     df = pd.DataFrame(all_rows)
@@ -704,7 +734,11 @@ def main() -> None:
         else:
             status = "OK"
             note = f"{len(rows_count)} items" if rows_count else "empty"
-            if not rows_count and _robots_blocked(_summary):
+            fetch_errors = (_summary or {}).get("fetch_errors") or []
+            if not rows_count and fetch_errors:
+                status = "ERROR"
+                note = f"fetch fallito ({fetch_errors[0].get('http_code') or fetch_errors[0].get('error')})"
+            elif not rows_count and _robots_blocked(_summary):
                 status = "ROBOTS"
                 note = "robots.txt blocca tutte le pagine; righe preservate"
             elif not rows_count and _has_previous_rows(existing_df, source_id):
