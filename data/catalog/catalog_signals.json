@@ -1,23 +1,23 @@
 {
-  "captured_at": "2026-12-03T00:02:39+00:00",
+  "captured_at": "2026-12-03T10:46:42+00:00",
   "sources_checked": 41,
   "signals": [
     {
       "source": "aci",
       "protocol": "ckan",
       "signal_type": "validated_metrics",
-      "result": "unreachable",
-      "detail": "reachable=0.0%; readiness=0.4",
-      "metric_value": 5,
+      "result": "no_data",
+      "detail": "no data",
+      "metric_value": 0,
       "suggested_action": "nessuna"
     },
     {
       "source": "adm_opendata",
       "protocol": "ckan",
       "signal_type": "validated_metrics",
-      "result": "changed",
-      "detail": "reachable=100.0%; readiness=9.9",
-      "metric_value": 33,
+      "result": "no_data",
+      "detail": "no data",
+      "metric_value": 0,
       "suggested_action": "nessuna"
     },
     {
@@ -87,7 +87,7 @@
       "source": "consip_open_data",
       "protocol": "ckan",
       "signal_type": "validated_metrics",
-      "result": "changed",
+      "result": "stable",
       "detail": "reachable=100.0%; readiness=10.0",
       "metric_value": 16,
       "suggested_action": "nessuna"
@@ -132,7 +132,7 @@
       "source": "dati_senato",
       "protocol": "sparql",
       "signal_type": "validated_metrics",
-      "result": "changed",
+      "result": "stable",
       "detail": "reachable=100.0%; readiness=3.0",
       "metric_value": 100,
       "suggested_action": "nessuna"
@@ -178,7 +178,7 @@
       "protocol": "ckan",
       "signal_type": "validated_metrics",
       "result": "changed",
-      "detail": "reachable=99.7%; readiness=9.9",
+      "detail": "reachable=99.0%; readiness=9.9",
       "metric_value": 1814,
       "suggested_action": "nessuna"
     },
@@ -186,7 +186,7 @@
       "source": "ispra_linked_data",
       "protocol": "sparql",
       "signal_type": "validated_metrics",
-      "result": "changed",
+      "result": "stable",
       "detail": "reachable=100.0%; readiness=3.0",
       "metric_value": 133,
       "suggested_action": "nessuna"
@@ -294,7 +294,7 @@
       "source": "mur_ustat",
       "protocol": "ckan",
       "signal_type": "validated_metrics",
-      "result": "unreachable",
+      "result": "stale",
       "detail": "reachable=0.0%; readiness=1.0",
       "metric_value": 17,
       "suggested_action": "nessuna"
@@ -330,7 +330,7 @@
       "source": "opencoesione",
       "protocol": "html",
       "signal_type": "validated_metrics",
-      "result": "unreachable",
+      "result": "stale",
       "detail": "reachable=12.1%; readiness=1.0",
       "metric_value": 248,
       "suggested_action": "nessuna"

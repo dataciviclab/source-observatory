@@ -1,6 +1,6 @@
 {
   "source_id": "inps",
-  "generated_at": "2026-12-03T00:02:39+00:00",
+  "generated_at": "2026-12-03T10:46:42+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,13 +11,13 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Catalogo CKAN INPS — inventory via package_list + package_show_sample (current_package_list_with_resources lento a offset alti).",
-    "last_probed": "2026-12-02",
+    "last_probed": "2026-12-03",
     "name": "INPS — Open Data"
   },
   "health": {
-    "radar_status": "YELLOW",
-    "http_code": "-",
-    "note": "Retry timeout/connection: Timeout (ReadTimeout)",
+    "radar_status": "GREEN",
+    "http_code": "200",
+    "note": null,
     "ssl_fallback": false
   },
   "inventory": {
@@ -25,11 +25,14 @@
     "active_items": 2517,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-02T23:50:23+00:00",
+    "captured_at": "2026-12-03T10:28:55+00:00",
+    "checked_at": "2026-12-03T10:28:55+00:00",
+    "freshness_basis": "source",
     "baseline_value": 2499,
     "baseline_date": "2026-07-18",
-    "freshness_hours": 0.2,
+    "freshness_hours": 0.3,
     "delta": 18,
+    "delta_reason": null,
     "delta_pct": 0.7,
     "formats": {
       "CSV,JSON,XLS,XML": 942,
@@ -53,11 +56,11 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T00:02:39Z",
+    "last_run": "2026-12-03T10:46:42Z",
     "total_scored": 1814,
-    "reachable": 1809,
+    "reachable": 1795,
     "csv_count": 1812,
-    "with_csv_schema": 1799,
+    "with_csv_schema": 1788,
     "avg_readiness": 9.9,
     "top_items": [
       {
@@ -116,12 +119,12 @@
     "validation_skipped": 0,
     "catalog_only": false,
     "probeable_items": 1812,
-    "reachability_pct": 99.8,
+    "reachability_pct": 99.1,
     "coverage_pct": 100.0,
     "formato_aperto": {
       "score": 90.0,
       "perc_aperto": 100.0,
-      "perc_reachable": 99.7,
+      "perc_reachable": 99.0,
       "total": 1814,
       "fonte": "source_check"
     }

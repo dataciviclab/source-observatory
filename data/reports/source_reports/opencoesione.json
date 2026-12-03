@@ -1,6 +1,6 @@
 {
   "source_id": "opencoesione",
-  "generated_at": "2026-12-03T00:02:39+00:00",
+  "generated_at": "2026-12-03T10:46:42+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,12 +11,12 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "OpenCoesione — portale diretto, pagina /it/opendata/. Migrata dal mirror dati.gov.it il 2026-11-09. Il mirror (561 package, org pcm-opencoesione) non è più monitorato e resta solo come riferimento storico: la nota precedente segnalava l'API REST instabile (403/timeout), non la pagina di download, che è stabile e enumerabile. I file core (progetti, soggetti, pagamenti) sono qui in CSV/Parquet. Licenza CC BY 4.0.",
-    "last_probed": "2026-12-02",
+    "last_probed": "2026-12-03",
     "name": "OpenCoesione"
   },
   "health": {
-    "radar_status": "GREEN",
-    "http_code": "200",
+    "radar_status": "YELLOW",
+    "http_code": "403",
     "note": null,
     "ssl_fallback": false
   },
@@ -24,13 +24,16 @@
     "total_items": 561,
     "active_items": 0,
     "stale_items": 561,
-    "method": "csv_magnet_area_pages",
-    "captured_at": "2026-12-02T23:50:23+00:00",
+    "method": "package_search",
+    "captured_at": "2026-12-03T10:28:55+00:00",
+    "checked_at": "2026-11-09T11:49:40+00:00",
+    "freshness_basis": "source",
     "baseline_value": 427,
     "baseline_date": "2026-11-09",
-    "freshness_hours": 0.2,
-    "delta": 134,
-    "delta_pct": 31.4,
+    "freshness_hours": 575.0,
+    "delta": null,
+    "delta_reason": "stale_rows",
+    "delta_pct": null,
     "formats": {
       "CSV": 520,
       "CSV,BIN": 23,
@@ -38,7 +41,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T00:02:39Z",
+    "last_run": "2026-12-03T10:46:42Z",
     "total_scored": 248,
     "reachable": 30,
     "csv_count": 238,
@@ -144,13 +147,13 @@
     }
   ],
   "operational_verdict": {
-    "label": "UNREACHABLE",
-    "score": "unreachable",
+    "label": "STALE",
+    "score": "stale",
     "triggers": [
       "unreachable",
       "stale_rows",
-      "inventory_changed"
+      "inventory_stale"
     ],
-    "next_action": "verify used items"
+    "next_action": "refresh inventory"
   }
 }

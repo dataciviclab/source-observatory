@@ -1,15 +1,15 @@
 {
   "pipeline_version": 1,
-  "generated_at": "2026-12-03T00:02:37Z",
-  "total_groups": 8175,
-  "groups_total": 8175,
-  "reachable": 2930,
-  "unreachable": 359,
-  "not_checked": 1146,
+  "generated_at": "2026-12-03T10:46:40Z",
+  "total_groups": 8137,
+  "groups_total": 8137,
+  "reachable": 2883,
+  "unreachable": 371,
+  "not_checked": 1143,
   "blocked": 0,
   "skipped": 3740,
-  "csv_with_schema": 2460,
-  "duration_seconds": 3762.3,
+  "csv_with_schema": 2416,
+  "duration_seconds": 5357.8,
   "by_source": {
     "istat_sdmx": {
       "total": 3662,
@@ -25,15 +25,15 @@
     },
     "inps": {
       "total": 1814,
-      "reachable": 1809,
-      "csv": 1799,
-      "unreachable": 3,
+      "reachable": 1795,
+      "csv": 1788,
+      "unreachable": 17,
       "not_checked": 2,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 1957.5,
+      "duration_seconds": 2716.0,
       "groups_total": 1814,
-      "avg_seconds_per_group": 1.079
+      "avg_seconds_per_group": 1.497
     },
     "agcm": {
       "total": 1086,
@@ -43,9 +43,9 @@
       "not_checked": 1081,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 4.0,
+      "duration_seconds": 11.9,
       "groups_total": 1086,
-      "avg_seconds_per_group": 0.004
+      "avg_seconds_per_group": 0.011
     },
     "openga": {
       "total": 405,
@@ -55,9 +55,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 737.1,
+      "duration_seconds": 1165.6,
       "groups_total": 405,
-      "avg_seconds_per_group": 1.82
+      "avg_seconds_per_group": 2.878
     },
     "opencoesione": {
       "total": 248,
@@ -67,9 +67,9 @@
       "not_checked": 10,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 89.3,
+      "duration_seconds": 129.8,
       "groups_total": 248,
-      "avg_seconds_per_group": 0.36
+      "avg_seconds_per_group": 0.523
     },
     "ispra_linked_data": {
       "total": 133,
@@ -79,9 +79,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 0.7,
+      "duration_seconds": 0.9,
       "groups_total": 133,
-      "avg_seconds_per_group": 0.005
+      "avg_seconds_per_group": 0.007
     },
     "dati_senato": {
       "total": 100,
@@ -91,9 +91,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 2.1,
+      "duration_seconds": 3.9,
       "groups_total": 100,
-      "avg_seconds_per_group": 0.021
+      "avg_seconds_per_group": 0.039
     },
     "dati_camera": {
       "total": 99,
@@ -103,9 +103,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 0.8,
+      "duration_seconds": 1.2,
       "groups_total": 99,
-      "avg_seconds_per_group": 0.008
+      "avg_seconds_per_group": 0.012
     },
     "noipa_sparql": {
       "total": 99,
@@ -115,9 +115,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 1.9,
+      "duration_seconds": 3.1,
       "groups_total": 99,
-      "avg_seconds_per_group": 0.019
+      "avg_seconds_per_group": 0.031
     },
     "opencivitas": {
       "total": 85,
@@ -127,9 +127,9 @@
       "not_checked": 25,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 378.3,
+      "duration_seconds": 551.1,
       "groups_total": 85,
-      "avg_seconds_per_group": 4.451
+      "avg_seconds_per_group": 6.484
     },
     "lavoro_opendata": {
       "total": 83,
@@ -139,9 +139,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 16.5,
+      "duration_seconds": 28.6,
       "groups_total": 83,
-      "avg_seconds_per_group": 0.199
+      "avg_seconds_per_group": 0.345
     },
     "mit_opendata": {
       "total": 56,
@@ -151,9 +151,9 @@
       "not_checked": 10,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 19.1,
+      "duration_seconds": 14.9,
       "groups_total": 56,
-      "avg_seconds_per_group": 0.341
+      "avg_seconds_per_group": 0.266
     },
     "ministero_salute": {
       "total": 44,
@@ -163,9 +163,9 @@
       "not_checked": 4,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 215.4,
+      "duration_seconds": 331.8,
       "groups_total": 44,
-      "avg_seconds_per_group": 4.895
+      "avg_seconds_per_group": 7.541
     },
     "mimit_rna": {
       "total": 43,
@@ -179,18 +179,6 @@
       "groups_total": 43,
       "avg_seconds_per_group": null
     },
-    "adm_opendata": {
-      "total": 33,
-      "reachable": 33,
-      "csv": 33,
-      "unreachable": 0,
-      "not_checked": 0,
-      "blocked": 0,
-      "skipped": 0,
-      "duration_seconds": 29.9,
-      "groups_total": 33,
-      "avg_seconds_per_group": 0.906
-    },
     "art_opendata": {
       "total": 32,
       "reachable": 32,
@@ -199,9 +187,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 15.4,
+      "duration_seconds": 17.5,
       "groups_total": 32,
-      "avg_seconds_per_group": 0.481
+      "avg_seconds_per_group": 0.547
     },
     "aifa": {
       "total": 28,
@@ -211,9 +199,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 31.0,
+      "duration_seconds": 42.4,
       "groups_total": 28,
-      "avg_seconds_per_group": 1.107
+      "avg_seconds_per_group": 1.514
     },
     "mim_opendata": {
       "total": 28,
@@ -223,9 +211,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 142.2,
+      "duration_seconds": 199.4,
       "groups_total": 28,
-      "avg_seconds_per_group": 5.079
+      "avg_seconds_per_group": 7.121
     },
     "agid": {
       "total": 27,
@@ -247,9 +235,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 69.7,
+      "duration_seconds": 70.0,
       "groups_total": 17,
-      "avg_seconds_per_group": 4.1
+      "avg_seconds_per_group": 4.118
     },
     "consip_open_data": {
       "total": 16,
@@ -259,9 +247,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 16.2,
+      "duration_seconds": 21.8,
       "groups_total": 16,
-      "avg_seconds_per_group": 1.012
+      "avg_seconds_per_group": 1.363
     },
     "mef_finanze": {
       "total": 11,
@@ -271,9 +259,9 @@
       "not_checked": 2,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 10.2,
+      "duration_seconds": 14.2,
       "groups_total": 11,
-      "avg_seconds_per_group": 0.927
+      "avg_seconds_per_group": 1.291
     },
     "giustizia_statistiche": {
       "total": 8,
@@ -295,21 +283,9 @@
       "not_checked": 3,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 21.8,
+      "duration_seconds": 33.7,
       "groups_total": 7,
-      "avg_seconds_per_group": 3.114
-    },
-    "aci": {
-      "total": 5,
-      "reachable": 0,
-      "csv": 0,
-      "unreachable": 2,
-      "not_checked": 3,
-      "blocked": 0,
-      "skipped": 0,
-      "duration_seconds": 3.2,
-      "groups_total": 5,
-      "avg_seconds_per_group": 0.64
+      "avg_seconds_per_group": 4.814
     },
     "corte_costituzionale": {
       "total": 5,

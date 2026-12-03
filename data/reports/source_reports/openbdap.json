@@ -1,6 +1,6 @@
 {
   "source_id": "openbdap",
-  "generated_at": "2026-12-03T00:02:39+00:00",
+  "generated_at": "2026-12-03T10:46:42+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,13 +11,13 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Catalogo CKAN molto ricco; osservazione iniziale stretta a livello inventario senza intake o monitor diffuso. Harvest completo (package_search) in ~15 min.",
-    "last_probed": "2026-12-02",
+    "last_probed": "2026-12-03",
     "name": "OpenBDAP — Ragioneria Generale dello Stato"
   },
   "health": {
-    "radar_status": "GREEN",
-    "http_code": "200",
-    "note": null,
+    "radar_status": "YELLOW",
+    "http_code": "-",
+    "note": "Retry timeout/connection: Timeout (ReadTimeout)",
     "ssl_fallback": false
   },
   "inventory": {
@@ -25,11 +25,14 @@
     "active_items": 0,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-02T23:50:23+00:00",
+    "captured_at": "2026-12-03T10:28:55+00:00",
+    "checked_at": null,
+    "freshness_basis": null,
     "baseline_value": 3684,
     "baseline_date": "2026-11-07",
     "delta": null,
-    "delta_pct": 0.0
+    "delta_reason": "empty_result",
+    "delta_pct": null
   },
   "source_check": {
     "last_run": null,
