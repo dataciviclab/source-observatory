@@ -1,6 +1,6 @@
 {
   "source_id": "ministero_salute",
-  "generated_at": "2026-12-03T10:46:42+00:00",
+  "generated_at": "2026-12-03T12:15:48+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 51,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-03T10:28:55+00:00",
-    "checked_at": "2026-12-03T10:28:55+00:00",
+    "captured_at": "2026-12-03T12:00:15+00:00",
+    "checked_at": "2026-12-03T12:00:15+00:00",
     "freshness_basis": "source",
     "baseline_value": 51,
     "baseline_date": "2026-05-24",
@@ -41,7 +41,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T10:46:42Z",
+    "last_run": "2026-12-03T12:15:48Z",
     "total_scored": 44,
     "reachable": 40,
     "csv_count": 40,
@@ -63,16 +63,6 @@
         "reachable": true
       },
       {
-        "name": "ministero_salute/fabbricanti-dispositivi-su-misura-campo-oftalmico-lenti-a-contatto",
-        "score": 9.0,
-        "year_range": [
-          2004,
-          2004
-        ],
-        "format": "csv",
-        "reachable": true
-      },
-      {
         "name": "ministero_salute/apparecchiature-sanitarie",
         "score": 8.0,
         "year_range": null,
@@ -81,6 +71,13 @@
       },
       {
         "name": "ministero_salute/atti-di-concessione",
+        "score": 8.0,
+        "year_range": null,
+        "format": "csv",
+        "reachable": true
+      },
+      {
+        "name": "ministero_salute/aziende-sanitarie-locali",
         "score": 8.0,
         "year_range": null,
         "format": "csv",

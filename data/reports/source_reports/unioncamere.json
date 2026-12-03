@@ -1,6 +1,6 @@
 {
   "source_id": "unioncamere",
-  "generated_at": "2026-12-03T10:46:42+00:00",
+  "generated_at": "2026-12-03T12:15:48+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,7 +25,7 @@
     "active_items": 0,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-12-03T10:28:55+00:00",
+    "captured_at": "2026-12-03T12:00:15+00:00",
     "checked_at": null,
     "freshness_basis": null,
     "baseline_value": null,

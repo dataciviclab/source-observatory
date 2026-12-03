@@ -1,6 +1,6 @@
 {
   "source_id": "inps",
-  "generated_at": "2026-12-03T10:46:42+00:00",
+  "generated_at": "2026-12-03T12:15:48+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 2517,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-03T10:28:55+00:00",
-    "checked_at": "2026-12-03T10:28:55+00:00",
+    "captured_at": "2026-12-03T12:00:15+00:00",
+    "checked_at": "2026-12-03T12:00:15+00:00",
     "freshness_basis": "source",
     "baseline_value": 2499,
     "baseline_date": "2026-07-18",
@@ -56,11 +56,11 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T10:46:42Z",
+    "last_run": "2026-12-03T12:15:48Z",
     "total_scored": 1814,
-    "reachable": 1795,
+    "reachable": 1796,
     "csv_count": 1812,
-    "with_csv_schema": 1788,
+    "with_csv_schema": 1783,
     "avg_readiness": 9.9,
     "top_items": [
       {
@@ -87,8 +87,8 @@
         "name": "inps/agricoli-autonomi-aziende-per-aliquota-contributiva-e-area-geografica",
         "score": 10.0,
         "year_range": [
-          2015,
-          2015
+          2016,
+          2016
         ],
         "format": "csv,json,xls,xml",
         "reachable": true
