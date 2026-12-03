@@ -91,6 +91,8 @@ inps:
       language: it
     expect_status: 200
     expect_content_type: json
+    # L'API a volte è lenta a rispondere (SAS): 10s davano falsi YELLOW.
+    timeout: 30
   last_probed: '2026-12-03'
   verdict: go
   note: 'Accesso usato dai dataset open-inps (API osservatori SAS, non documentata
