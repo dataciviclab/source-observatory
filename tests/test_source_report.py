@@ -770,3 +770,31 @@ def test_readiness_ignores_non_csv_with_columns() -> None:
     sc = _report_with(1, results)["source_check"]
     assert sc["readiness_applicable"] is False
     assert sc["avg_readiness"] is None
+
+
+@pytest.mark.pure_unit
+def test_has_schema_with_numpy_columns() -> None:
+    """Il parquet reale passa `columns` come array: niente truthiness ambigua."""
+    import numpy as np
+
+    results = [
+        {
+            "dataset_group": "g1",
+            "reachable": True,
+            "readiness_score": 8,
+            "format": "csv",
+            "columns": np.array(["a", "b"]),
+            "num_columns": 2,
+        },
+        {
+            "dataset_group": "g2",
+            "reachable": True,
+            "readiness_score": 4,
+            "format": "csv",
+            "columns": np.array([]),
+            "num_columns": 0,
+        },
+    ]
+    sc = _report_with(2, results)["source_check"]
+    assert sc["readiness_applicable"] is True
+    assert sc["avg_readiness"] == 8.0
