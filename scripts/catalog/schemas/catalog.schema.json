@@ -83,12 +83,27 @@
       "required": ["total_items", "captured_at"],
       "properties": {
         "total_items": { "type": "integer", "minimum": 0 },
+        "active_items": { "type": "integer", "minimum": 0 },
+        "stale_items": { "type": "integer", "minimum": 0 },
         "method": { "type": ["string", "null"] },
         "captured_at": { "type": ["string", "null"] },
+        "checked_at": {
+          "type": ["string", "null"],
+          "description": "Ultimo fetch riuscito della fonte; null se non c'è inventario."
+        },
+        "freshness_basis": {
+          "type": ["string", "null"],
+          "enum": ["source", "run_time", null],
+          "description": "source: checked_at è il timestamp della fonte e freshness_hours è l'età del dato. run_time: checked_at è l'ora del run, freshness_hours è assente (freshness_unknown nel verdict)."
+        },
         "baseline_value": { "type": ["integer", "null"] },
         "baseline_date": { "type": ["string", "null"] },
         "delta": { "type": ["integer", "null"] },
         "delta_pct": { "type": ["number", "null"] },
+        "delta_reason": {
+          "type": ["string", "null"],
+          "description": "Perché delta è null (stale_rows, empty_result, method_changed, fallback, ...)."
+        },
         "freshness_hours": { "type": "number" },
         "formats": { "type": "object", "additionalProperties": { "type": "integer" } },
         "years_range": {
