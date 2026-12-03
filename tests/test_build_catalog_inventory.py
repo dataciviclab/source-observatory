@@ -497,6 +497,14 @@ class TestErrorToStaleReason:
         exc = Exception("HTTP 503 Service Unavailable")
         assert self._call(exc) == "source_503"
 
+    def test_429_rate_limit(self):
+        exc = Exception("429 Client Error: Too Many Requests for url: https://example.test")
+        assert self._call(exc) == "source_429"
+
+    def test_403_forbidden(self):
+        exc = Exception("403 Client Error: Forbidden for url: https://example.test")
+        assert self._call(exc) == "source_403"
+
     def test_timeout_connect(self):
         exc = Exception("ConnectTimeoutError: Connection timed out after 30s")
         assert self._call(exc) == "timeout"

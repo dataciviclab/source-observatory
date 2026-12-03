@@ -69,6 +69,27 @@ Modello v0:
 - **Validate**: solo righe `active`. Le righe `stale` restano in inventory e nel report, ma non vengono probe-ate finché un collect riuscito non le riporta attive.
 - **Freschezza e delta**: `inventory.checked_at` è l'ultimo fetch riuscito della fonte (`last_successful_fetch`), non l'ora del run; `freshness_basis` (`source`/`run_time`) dice quale dei due è stato usato. Con `source`, `freshness_hours` è l'età del dato; con `run_time` `freshness_hours` è assente e il verdict porta `freshness_unknown` (l'età del dato non è dichiarata). `delta` è `null` con `delta_reason` quando il confronto col baseline non è comparabile: `stale_rows`, `empty_result`, `mixed_methods`, `method_changed`, `fallback`, `no_baseline`. Vedi `docs/catalog_watch_measurement_policy.md`.
 
+### Diagnosi E2E di una fonte
+
+Prima del batch settimanale, una fonte si può eseguire da sola:
+
+```bash
+python scripts/source_run.py --source-id adm_opendata
+python scripts/source_run.py --source-id anac --no-validate
+python scripts/source_run.py --source-id mur_ustat --json
+```
+
+Scrive solo in `data/sources/<source_id>/` (gitignored): `inventory.parquet`,
+`validated.parquet` (solo se c'è stata validate), `report.json`, `state.json`.
+Non tocca inventory, validated, report e segnali del batch.
+
+- `outcome`: `ok` / `empty` / `error` / `timeout`.
+- Su `empty`/`error`/`timeout` le righe precedenti restano e diventano `stale`
+  con il motivo reale (`source_429`, `source_403`, `timeout`, `empty_result`);
+  `last_success_at` non viene sovrascritto.
+- `state.json` riporta `last_attempt_at`, `last_success_at`, righe attive/stale,
+  gruppi validati, freschezza, verdict e delta.
+
 ### Catalog per-repo e `pattern_probes`
 
 Ogni repo dati che dichiara `[tool.observatory]` nel proprio `pyproject.toml`
