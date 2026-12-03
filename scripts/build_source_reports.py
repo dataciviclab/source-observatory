@@ -278,6 +278,8 @@ SIGNAL_BY_VERDICT: dict[str, tuple[str, str, str]] = {
     "STALE": ("missing_data", "regressione", "refresh inventory"),
     "NO_DATA": ("missing_data", "regressione", "run inventory/validate"),
     "INVENTORY_CHANGED": ("inventory change", "inventory change", "review inventory changes"),
+    # Qui signal_type e result divergono di proposito: il tipo dice "serve un
+    # follow-up", il result dice che la misura è incompleta (policy 4.4).
     "PARTIALLY_SCOPED": ("follow-up candidate", "missing_data", "complete source-check"),
     "CATALOG_ONLY": ("no signal", "stabile", "nessuna"),
     "NOT_PROBEABLE": ("no signal", "stabile", "nessuna"),
@@ -301,7 +303,11 @@ def build_catalog_signals(
     source_summaries: list[dict],
     captured_at: str | None = None,
 ) -> dict:
-    """Costruisce il payload legacy di catalog_signals (senza I/O)."""
+    """Costruisce il payload legacy di catalog_signals (senza I/O).
+
+    ``captured_at`` è il timestamp del run (run-level): la freschezza della
+    singola fonte resta in ``inventory.checked_at`` del source report.
+    """
     signals = []
     for s in source_summaries:
         signal_type, result, action = _signal_for_verdict(s["source_id"], s.get("verdict"))
