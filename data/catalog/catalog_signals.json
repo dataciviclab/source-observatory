@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-11-30T14:27:43+00:00",
-  "sources_checked": 40,
+  "captured_at": "2026-12-03T00:02:39+00:00",
+  "sources_checked": 41,
   "signals": [
     {
       "source": "aci",
@@ -16,8 +16,8 @@
       "protocol": "ckan",
       "signal_type": "validated_metrics",
       "result": "changed",
-      "detail": "reachable=0.0%",
-      "metric_value": 65506,
+      "detail": "reachable=100.0%; readiness=9.9",
+      "metric_value": 33,
       "suggested_action": "nessuna"
     },
     {
@@ -60,9 +60,9 @@
       "source": "anac",
       "protocol": "ckan",
       "signal_type": "validated_metrics",
-      "result": "stale",
-      "detail": "reachable=0.0%; readiness=1.0",
-      "metric_value": 48,
+      "result": "no_data",
+      "detail": "no data",
+      "metric_value": 0,
       "suggested_action": "nessuna"
     },
     {
@@ -178,7 +178,7 @@
       "protocol": "ckan",
       "signal_type": "validated_metrics",
       "result": "changed",
-      "detail": "reachable=99.2%; readiness=9.9",
+      "detail": "reachable=99.7%; readiness=9.9",
       "metric_value": 1814,
       "suggested_action": "nessuna"
     },
@@ -189,6 +189,15 @@
       "result": "changed",
       "detail": "reachable=100.0%; readiness=3.0",
       "metric_value": 133,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "istat_dbnomics",
+      "protocol": "rest",
+      "signal_type": "validated_metrics",
+      "result": "health_only",
+      "detail": "no data",
+      "metric_value": 0,
       "suggested_action": "nessuna"
     },
     {
@@ -259,7 +268,7 @@
       "protocol": "ckan",
       "signal_type": "validated_metrics",
       "result": "stable",
-      "detail": "reachable=90.9%; readiness=7.4",
+      "detail": "reachable=90.9%; readiness=7.3",
       "metric_value": 44,
       "suggested_action": "nessuna"
     },
@@ -303,9 +312,9 @@
       "source": "openbdap",
       "protocol": "ckan",
       "signal_type": "validated_metrics",
-      "result": "changed",
-      "detail": "reachable=0.0%",
-      "metric_value": 240,
+      "result": "no_data",
+      "detail": "no data",
+      "metric_value": 0,
       "suggested_action": "nessuna"
     },
     {

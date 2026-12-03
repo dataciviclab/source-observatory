@@ -1,0 +1,121 @@
+{
+  "source_id": "istat_dbnomics",
+  "generated_at": "2026-12-03T00:02:39+00:00",
+  "report_version": 1,
+  "timing": {},
+  "identity": {
+    "source_id": "istat_dbnomics",
+    "protocol": "rest",
+    "base_url": "https://api.db.nomics.world/v22/",
+    "source_kind": "catalog",
+    "observation_mode": "radar-only",
+    "verdict": "go",
+    "note": "ISTAT via DBnomics (API v22). Accesso alternativo ai dataflow ISTAT; radar-only, inventario DBnomics non enumerato dal collector.",
+    "last_probed": "2026-12-02",
+    "name": "ISTAT — DBnomics"
+  },
+  "health": {
+    "radar_status": "GREEN",
+    "http_code": "200",
+    "note": null,
+    "ssl_fallback": false
+  },
+  "inventory": {
+    "total_items": 0,
+    "active_items": 0,
+    "stale_items": 0,
+    "method": null,
+    "captured_at": "2026-12-02T23:50:23+00:00",
+    "baseline_value": null,
+    "baseline_date": null,
+    "delta": null,
+    "delta_pct": 0.0
+  },
+  "source_check": {
+    "last_run": null,
+    "total_scored": 0,
+    "reachable": 0,
+    "csv_count": 0,
+    "with_csv_schema": 0,
+    "avg_readiness": null,
+    "top_items": [],
+    "not_checked_non_csv": 0,
+    "blocked_items": 0,
+    "validation_skipped": 0,
+    "catalog_only": false,
+    "probeable_items": 0,
+    "reachability_pct": null,
+    "coverage_pct": null,
+    "formato_aperto": {
+      "score": 0.0,
+      "perc_aperto": 0.0,
+      "total": 0,
+      "fonte": "missing"
+    }
+  },
+  "datasets_in_use": [
+    {
+      "slug": "istat_asia_imprese_addetti",
+      "status": "in_use"
+    },
+    {
+      "slug": "istat_gini_regionale",
+      "status": "in_use"
+    },
+    {
+      "slug": "istat_ipab_aree",
+      "status": "in_use"
+    },
+    {
+      "slug": "istat_migrazioni",
+      "status": "in_use"
+    },
+    {
+      "slug": "istat_nic_prezzi_consumo",
+      "status": "in_use"
+    },
+    {
+      "slug": "istat_ospiti_presidi",
+      "status": "in_use"
+    },
+    {
+      "slug": "istat_permessi",
+      "status": "in_use"
+    },
+    {
+      "slug": "istat_sbs_imprese",
+      "status": "in_use"
+    },
+    {
+      "slug": "istat_stranieri_residenti",
+      "status": "in_use"
+    },
+    {
+      "slug": "istat_trasporto_ferroviario",
+      "status": "in_use"
+    },
+    {
+      "slug": "istat_trasporto_merci_strada",
+      "status": "in_use"
+    },
+    {
+      "slug": "istat_va_branca",
+      "status": "in_use"
+    }
+  ],
+  "signals": [
+    {
+      "type": "validated_metrics",
+      "result": "stabile",
+      "detail": "Metriche da validated.parquet."
+    }
+  ],
+  "operational_verdict": {
+    "label": "HEALTH_ONLY",
+    "score": "health_only",
+    "triggers": [
+      "health_only"
+    ],
+    "next_action": null
+  }
+}
