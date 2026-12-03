@@ -412,3 +412,159 @@ def test_report_identity_includes_source_name() -> None:
 
     assert report["identity"]["source_id"] == "test_src"
     assert report["identity"]["name"] == "Fonte Test"
+
+
+# ── H4: freshness e delta comparabili ────────────────────────────────────────
+
+
+def _row(
+    fetch: str,
+    *,
+    status: str = "active",
+    method: str = "package_search",
+    fallback: bool = False,
+) -> dict:
+    return {
+        "item_id": "1",
+        "format": "CSV",
+        "organization": "Test",
+        "inventory_method": method,
+        "source_status": status,
+        "fallback_used": fallback,
+        "last_successful_fetch": fetch,
+    }
+
+
+_CFG_BASE = {
+    "source_kind": "catalog",
+    "protocol": "ckan",
+    "base_url": "https://example.com",
+    "catalog_baseline": {
+        "value": 400,
+        "method": "package_search",
+        "captured_at": "2026-11-01",
+    },
+}
+
+
+@pytest.mark.pure_unit
+def test_freshness_uses_last_successful_fetch_not_run_time() -> None:
+    """La freschezza misura l'ultimo fetch della fonte, non l'ora del run."""
+    report = build_report(
+        source_id="src",
+        cfg=_CFG_BASE,
+        radar_result={},
+        rows=[_row("2026-11-09T11:49:40+00:00", status="stale")],
+        captured_at="2026-12-02T23:50:23+00:00",
+        results=[],
+    )
+    inventory = report["inventory"]
+    assert inventory["checked_at"] == "2026-11-09T11:49:40+00:00"
+    assert inventory["freshness_basis"] == "source"
+    assert inventory["freshness_hours"] > 500
+
+
+@pytest.mark.pure_unit
+def test_freshness_falls_back_to_run_time_explicitly() -> None:
+    report = build_report(
+        source_id="src",
+        cfg=_CFG_BASE,
+        radar_result={},
+        rows=[{"item_id": "1", "format": "CSV"}],
+        captured_at="2026-12-02T23:50:23+00:00",
+        results=[],
+    )
+    assert report["inventory"]["freshness_basis"] == "run_time"
+    assert report["inventory"]["checked_at"] == "2026-12-02T23:50:23+00:00"
+
+
+@pytest.mark.pure_unit
+def test_delta_is_null_on_stale_rows_with_reason() -> None:
+    report = build_report(
+        source_id="src",
+        cfg=_CFG_BASE,
+        radar_result={},
+        rows=[
+            _row("2026-11-09T11:49:40+00:00", status="stale"),
+            _row("2026-11-09T11:49:40+00:00", status="stale"),
+        ],
+        captured_at="2026-12-02T23:50:23+00:00",
+        results=[],
+    )
+    inventory = report["inventory"]
+    assert inventory["delta"] is None
+    assert inventory["delta_reason"] == "stale_rows"
+    assert inventory["delta_pct"] is None
+
+
+@pytest.mark.pure_unit
+def test_delta_computed_when_comparable() -> None:
+    report = build_report(
+        source_id="src",
+        cfg=_CFG_BASE,
+        radar_result={},
+        rows=[_row("2026-12-02T23:50:23+00:00") for _ in range(33)],
+        captured_at="2026-12-02T23:50:23+00:00",
+        results=[],
+    )
+    inventory = report["inventory"]
+    assert inventory["delta"] == -367
+    assert inventory["delta_reason"] is None
+    assert inventory["delta_pct"] == -91.8
+
+
+@pytest.mark.pure_unit
+def test_delta_null_when_method_changed() -> None:
+    report = build_report(
+        source_id="src",
+        cfg=_CFG_BASE,
+        radar_result={},
+        rows=[_row("2026-12-02T23:50:23+00:00", method="csv_magnet_area_pages")],
+        captured_at="2026-12-02T23:50:23+00:00",
+        results=[],
+    )
+    assert report["inventory"]["delta"] is None
+    assert report["inventory"]["delta_reason"] == "method_changed"
+
+
+@pytest.mark.pure_unit
+def test_delta_null_when_fallback_used() -> None:
+    report = build_report(
+        source_id="src",
+        cfg=_CFG_BASE,
+        radar_result={},
+        rows=[_row("2026-12-02T23:50:23+00:00", fallback=True)],
+        captured_at="2026-12-02T23:50:23+00:00",
+        results=[],
+    )
+    assert report["inventory"]["delta"] is None
+    assert report["inventory"]["delta_reason"] == "fallback"
+
+
+@pytest.mark.pure_unit
+def test_delta_null_on_empty_result() -> None:
+    report = build_report(
+        source_id="src",
+        cfg=_CFG_BASE,
+        radar_result={},
+        rows=[],
+        captured_at="2026-12-02T23:50:23+00:00",
+        results=[],
+    )
+    assert report["inventory"]["delta"] is None
+    assert report["inventory"]["delta_reason"] == "empty_result"
+    assert report["inventory"]["checked_at"] is None
+    assert "freshness_hours" not in report["inventory"]
+    assert report["inventory"]["freshness_basis"] is None
+
+
+@pytest.mark.pure_unit
+def test_stale_outranks_unreachable_in_verdict() -> None:
+    """Righe vecchie: il verdict deve dire STALE, non UNREACHABLE."""
+    verdict = compute_operational_verdict(
+        {},
+        {"total_items": 10, "stale_items": 10, "freshness_hours": 564.0},
+        {"total_scored": 10, "reachable": 1, "coverage_pct": 100.0},
+    )
+    assert verdict["label"] == "STALE"
+    assert verdict["next_action"] == "refresh inventory"

@@ -19,6 +19,27 @@ import math
 import time
 from collections import Counter
 from datetime import datetime, timezone
+from typing import Any
+
+
+def _as_utc_datetime(value: Any) -> datetime | None:
+    """Normalizza timestamp eterogenei (str ISO, datetime, pandas.Timestamp)."""
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        parsed = value
+    else:
+        text = str(value).strip()
+        if not text:
+            return None
+        if text.endswith("Z"):
+            text = text[:-1] + "+00:00"
+        try:
+            parsed = datetime.fromisoformat(text)
+        except ValueError:
+            return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
 
 # ── AGGREGAZIONI ──────────────────────────────────────────────────────────────
 
@@ -286,8 +307,11 @@ def compute_operational_verdict(
 ) -> dict:
     """Verdict composito, con priorità esplicita.
 
-    Ordine: DOWN > NO_DATA/HEALTH_ONLY > UNREACHABLE > STALE >
+    Ordine: DOWN > NO_DATA/HEALTH_ONLY > STALE > UNREACHABLE >
     INVENTORY_CHANGED > PARTIALLY_SCOPED > STABLE.
+
+    ``STALE`` precede ``UNREACHABLE``: se le righe sono vecchie, la
+    raggiungibilità misurata non descrive lo stato attuale della fonte.
 
     Regola: ``STABLE`` non è il default. Se non c'è misura, il verdict è
     ``NO_DATA`` (o ``HEALTH_ONLY`` per le fonti radar-only).
@@ -340,10 +364,10 @@ def compute_operational_verdict(
         label, score, next_action = "NO_DATA", "no_data", "run inventory/validate"
     elif "health_only" in triggers:
         label, score, next_action = "HEALTH_ONLY", "health_only", None
-    elif "unreachable" in triggers:
-        label, score, next_action = "UNREACHABLE", "unreachable", "verify used items"
     elif "stale_rows" in triggers or "inventory_stale" in triggers:
         label, score, next_action = "STALE", "stale", "refresh inventory"
+    elif "unreachable" in triggers:
+        label, score, next_action = "UNREACHABLE", "unreachable", "verify used items"
     elif "inventory_changed" in triggers:
         label, score, next_action = "INVENTORY_CHANGED", "changed", "review inventory changes"
     elif "catalog_only" in triggers:
@@ -424,32 +448,62 @@ def build_report(
     # Inventory
     baseline = cfg.get("catalog_baseline") or {}
     stale_items = sum(1 for row in rows if row.get("source_status") == "stale")
+    active_items = len(rows) - stale_items
+    row_fetches = [_as_utc_datetime(row.get("last_successful_fetch")) for row in rows]
+    last_source_fetch = max((t for t in row_fetches if t is not None), default=None)
+    captured_dt = _as_utc_datetime(captured_at)
+    checked_at = last_source_fetch or captured_dt
+    row_methods = {row.get("inventory_method") for row in rows if row.get("inventory_method")}
+    current_method = next(iter(row_methods)) if len(row_methods) == 1 else None
+    has_data = bool(rows)
     inventory: dict = {
         "total_items": len(rows),
-        "active_items": len(rows) - stale_items,
+        "active_items": active_items,
         "stale_items": stale_items,
-        "method": baseline.get("method"),
+        "method": current_method or baseline.get("method"),
         "captured_at": captured_at,
+        "checked_at": checked_at.isoformat() if checked_at and has_data else None,
+        "freshness_basis": (
+            "source"
+            if has_data and last_source_fetch
+            else ("run_time" if has_data and captured_dt else None)
+        ),
         "baseline_value": baseline.get("value"),
         "baseline_date": baseline.get("captured_at"),
     }
 
-    if captured_at and len(rows) > 0:
-        try:
-            cap = datetime.fromisoformat(captured_at)
-            inventory["freshness_hours"] = round(
-                (datetime.now(timezone.utc) - cap).total_seconds() / 3600, 1
-            )
-        except (ValueError, TypeError):
-            pass
+    if has_data and checked_at:
+        inventory["freshness_hours"] = round(
+            (datetime.now(timezone.utc) - checked_at).total_seconds() / 3600, 1
+        )
 
+    # Delta: solo su misure comparabili. Righe stale, collection fallita,
+    # metodo cambiato o fallback rendono il confronto col baseline privo di senso.
     delta = None
-    bv = baseline.get("value")
-    if bv is not None and len(rows) > 0:
-        delta = len(rows) - bv
+    delta_reason = None
+    baseline_value = baseline.get("value")
+    baseline_method = baseline.get("method")
+    if baseline_value is None:
+        delta_reason = "no_baseline"
+    elif not rows:
+        delta_reason = "empty_result"
+    elif stale_items:
+        delta_reason = "stale_rows"
+    elif active_items == 0:
+        delta_reason = "no_active_items"
+    elif baseline_method and current_method and baseline_method != current_method:
+        delta_reason = "method_changed"
+    elif any(row.get("fallback_used") for row in rows):
+        delta_reason = "fallback"
+    elif baseline_value <= 0:
+        delta_reason = "no_baseline"
+    else:
+        delta = active_items - baseline_value
+
     inventory["delta"] = delta
+    inventory["delta_reason"] = delta_reason
     inventory["delta_pct"] = (
-        round(delta / bv * 100, 1) if bv and bv > 0 and delta is not None else 0.0
+        round(delta / baseline_value * 100, 1) if delta is not None and baseline_value else None
     )
 
     inv_agg = aggregate_inventory_rows(rows)

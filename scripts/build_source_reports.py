@@ -231,7 +231,9 @@ def main() -> int:
                 "datasets_in_use": len(cfg.get("datasets_in_use") or []),
                 "verdict": verdict.get("label"),
                 "verdict_score": verdict.get("score"),
-                "last_inventory": captured_at,
+                "last_inventory": report.get("inventory", {}).get("checked_at"),
+                "last_inventory_run": captured_at,
+                "freshness_hours": report.get("inventory", {}).get("freshness_hours"),
             }
         )
 

@@ -64,7 +64,8 @@ Modello v0:
 - gli output canonici sono i source report in `data/reports/` e `sources_dashboard.json`; `catalog_signals.json` resta un contratto legacy per ACB
 - problemi di connessione/HTTP vanno letti in `radar_summary.json`, non in `catalog_signals.json`
 - **Issue automatiche**: in caso di variazioni rilevanti nel catalogo, `observatory.yml` crea o aggiorna una issue `catalog-alert` su GitHub
-- **Verdict**: `DOWN` > `NO_DATA`/`HEALTH_ONLY` > `UNREACHABLE` > `STALE` > `INVENTORY_CHANGED` > `CATALOG_ONLY`/`NOT_PROBEABLE` > `PARTIALLY_SCOPED` > `STABLE`. `STABLE` non è il default: se non c'è misura, il verdict è `NO_DATA` (o `HEALTH_ONLY` per `radar-only`).
+- **Verdict**: `DOWN` > `NO_DATA`/`HEALTH_ONLY` > `STALE` > `UNREACHABLE` > `INVENTORY_CHANGED` > `CATALOG_ONLY`/`NOT_PROBEABLE` > `PARTIALLY_SCOPED` > `STABLE`. `STABLE` non è il default: se non c'è misura, il verdict è `NO_DATA` (o `HEALTH_ONLY` per `radar-only`). `STALE` precede `UNREACHABLE`: su righe vecchie la raggiungibilità misurata non descrive lo stato attuale della fonte.
+- **Freschezza e delta**: `inventory.checked_at` è l'ultimo fetch riuscito della fonte (`last_successful_fetch`), non l'ora del run; `freshness_basis` (`source`/`run_time`) dice quale dei due è stato usato, e `freshness_hours` manca se non c'è inventario. `delta` è `null` con `delta_reason` quando il confronto col baseline non è comparabile: `stale_rows`, `empty_result`, `method_changed`, `fallback`, `no_baseline`. Vedi `docs/catalog_watch_measurement_policy.md`.
 
 ### Catalog per-repo e `pattern_probes`
 
