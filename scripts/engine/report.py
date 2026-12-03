@@ -338,8 +338,13 @@ def compute_operational_verdict(
     skipped = int(source_check_data.get("validation_skipped") or 0)
     probeable = max(0, scored - not_checked - blocked - skipped)
     reachability = round(reachable / probeable * 100, 1) if probeable else None
-    if scored == 0:
+    stale_items = int(inventory_data.get("stale_items") or 0)
+    if scored == 0 and stale_items == 0:
         triggers.append("health_only" if observation_mode == "radar-only" else "no_data")
+    elif scored == 0:
+        # Righe preservate ma non validate in questo run: il dato esiste ed è
+        # vecchio, quindi decide stale_rows, non no_data.
+        pass
     elif skipped and skipped == scored:
         triggers.append("catalog_only")
     elif probeable == 0 and blocked:
@@ -349,7 +354,6 @@ def compute_operational_verdict(
     elif reachability is not None and reachability < 50:
         triggers.append("unreachable")
 
-    stale_items = int(inventory_data.get("stale_items") or 0)
     if stale_items:
         triggers.append("stale_rows")
     freshness = inventory_data.get("freshness_hours")

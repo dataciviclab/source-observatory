@@ -46,3 +46,23 @@ def test_prune_orphan_reports_noop_when_all_known(tmp_path: Path) -> None:
     (tmp_path / "aci.json").write_text("{}")
     assert _prune_orphan_reports(tmp_path, {"aci"}) == []
     assert (tmp_path / "aci.json").exists()
+
+
+@pytest.mark.parametrize(
+    "info, expected",
+    [
+        ({"status": "ok"}, ("ok", None, None)),
+        ({"status": "empty_result"}, ("empty", None, "empty_result")),
+        (
+            {"status": "error", "error": "429 Too Many Requests"},
+            ("error", "429 Too Many Requests", "source_429"),
+        ),
+        ({"status": "non_inventariabile"}, ("not_run", None, None)),
+        ({}, ("not_run", None, None)),
+    ],
+)
+def test_inventory_outcome(info, expected) -> None:
+    """L'esito del collect per la dashboard deriva dalla entry del report."""
+    from scripts.build_source_reports import _inventory_outcome
+
+    assert _inventory_outcome(info) == expected

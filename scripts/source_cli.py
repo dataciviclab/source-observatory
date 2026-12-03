@@ -100,12 +100,20 @@ def cmd_inventory(args: argparse.Namespace) -> int:
 
     from datetime import datetime, timezone
 
-    from scripts.collectors import dispatch
+    from scripts.collectors.base import inventory_cfg
+    from scripts.engine.source_collect import collect_one
 
     captured_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    timeout = int(inventory_cfg(cfg).get("timeout", 120))
     print(f"📦 inventory {args.source_id} ({cfg['protocol']})...")
-    result = dispatch(args.source_id, cfg, captured_at)
-    rows = result.rows
+    collect = collect_one(args.source_id, cfg, captured_at, timeout=timeout)
+    rows = collect["rows"]
+
+    if collect["outcome"] != "ok":
+        print(f"  esito:  {collect['outcome']} ({collect['reason']})")
+        if collect["error"]:
+            print(f"  errore: {collect['error']}")
+        return 1 if collect["outcome"] in {"error", "timeout"} else 0
 
     # Riepilogo
     formats: dict[str, int] = {}
@@ -115,8 +123,6 @@ def cmd_inventory(args: argparse.Namespace) -> int:
 
     print(f"  items:  {len(rows)}")
     print(f"  formati: {dict(sorted(formats.items(), key=lambda x: -x[1]))}")
-    if result.warning:
-        print(f"  warning: {result.warning}")
 
     if args.json:
         print(
@@ -162,6 +168,43 @@ def cmd_report(args: argparse.Namespace) -> int:
         file=sys.stderr,
     )
     return 2
+
+
+# ── so-run ───────────────────────────────────────────────────────────────────
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    """E2E di una fonte: collect → validate → report → state."""
+    from scripts.source_run import run_source
+
+    try:
+        state = run_source(
+            args.source_id,
+            validate=not args.no_validate,
+            workers=args.workers,
+            max_groups=args.max_groups,
+        )
+    except ValueError as exc:
+        print(f"❌ {exc}", file=sys.stderr)
+        return 2
+
+    if args.json:
+        print(json.dumps(state, indent=2, ensure_ascii=False, default=str))
+        return 0
+
+    print(f"\n{state['source_id']}: {state['outcome']} → {state['verdict']}")
+    print(
+        f"  righe: {state['rows_total']} "
+        f"(active {state['rows_active']}, stale {state['rows_stale']})"
+    )
+    print(
+        f"  validate: {'sì' if state['validated'] else 'no'} · gruppi {state['validated_groups']}"
+    )
+    print(f"  ultimo successo: {state['last_success_at']}")
+    if state["error"]:
+        print(f"  errore: {state['error']}")
+    print(f"  artifact: data/sources/{state['source_id']}/")
+    return 0
 
 
 # ── so-status ────────────────────────────────────────────────────────────────
@@ -231,6 +274,14 @@ def main(argv: list[str] | None = None) -> int:
     p_rep.add_argument("source_id")
     p_rep.add_argument("--repo-root", type=Path, default=None)
     p_rep.set_defaults(func=cmd_report)
+
+    p_run = sub.add_parser("run", help="E2E: collect → validate → report → state")
+    p_run.add_argument("source_id")
+    p_run.add_argument("--no-validate", action="store_true", help="Salta la validate item-level")
+    p_run.add_argument("--workers", type=int, default=1, help="Worker per la validate (default 1)")
+    p_run.add_argument("--max-groups", type=int, default=None, help="Limita i gruppi validati")
+    p_run.add_argument("--json", action="store_true", help="Stampa solo lo state JSON")
+    p_run.set_defaults(func=cmd_run)
 
     p_status = sub.add_parser("status", help="Riepilogo stato")
     p_status.set_defaults(func=cmd_status)

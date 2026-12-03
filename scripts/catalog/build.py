@@ -4,7 +4,7 @@ Flusso (per un repo dati con ``[tool.observatory]``):
 
   1. Config: ``pyproject.toml`` → dict fonte (compatibile collectors)
   2. Probe: ``engine.probe.probe_url`` sul ``base_url`` + streak dal catalog precedente
-  3. Inventory: ``collectors.dispatch`` → righe (+ parquet locale ``out/so/``)
+  3. Inventory: ``engine.source_collect.dispatch_source`` → righe (+ parquet ``out/so/``)
   4. Validate (opzionale): merge + probe item-level (``run_pipeline``) →
      ``out/so/validated.parquet``. Richiede lo stack item-level
      (``pandas``/``pyarrow``/``duckdb``, extra ``validate``): senza, questa
@@ -37,9 +37,9 @@ from scripts.catalog.pattern_probes import (
     run_pattern_probes,
 )
 from scripts.catalog.upstream import load_upstream_map
-from scripts.collectors import dispatch
 from scripts.engine.probe import ProbeResult, probe_url
 from scripts.engine.report import build_report
+from scripts.engine.source_collect import dispatch_source
 
 SCHEMA_PATH = Path(__file__).resolve().parent / "schemas" / "catalog.schema.json"
 CATALOG_SCHEMA_VERSION = 1
@@ -283,7 +283,7 @@ def build_catalog(
         print("  ⏭️  inventory skipped (radar-only)")
     else:
         print("  → inventory")
-        inv = dispatch(source_id, cfg, captured_at)
+        inv = dispatch_source(source_id, cfg, captured_at)
         rows = inv.rows
         if inv.warning:
             print(f"  ⚠️  inventory warning: {inv.warning}")

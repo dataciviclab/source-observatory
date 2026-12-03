@@ -22,8 +22,7 @@ def test_collect_source_carries_user_agent(monkeypatch) -> None:
         summary = None
 
     monkeypatch.setattr(
-        scripts.build_catalog_inventory,
-        "dispatch",
+        "scripts.collectors.dispatch",
         lambda source_id, source_cfg, captured_at: _Result(),
     )
 
@@ -497,6 +496,14 @@ class TestErrorToStaleReason:
         exc = Exception("HTTP 503 Service Unavailable")
         assert self._call(exc) == "source_503"
 
+    def test_429_rate_limit(self):
+        exc = Exception("429 Client Error: Too Many Requests for url: https://example.test")
+        assert self._call(exc) == "source_429"
+
+    def test_403_forbidden(self):
+        exc = Exception("403 Client Error: Forbidden for url: https://example.test")
+        assert self._call(exc) == "source_403"
+
     def test_timeout_connect(self):
         exc = Exception("ConnectTimeoutError: Connection timed out after 30s")
         assert self._call(exc) == "timeout"
@@ -941,8 +948,7 @@ def test_collect_source_falls_back_to_inventory_max_concurrency(monkeypatch) -> 
         summary = None
 
     monkeypatch.setattr(
-        scripts.build_catalog_inventory,
-        "dispatch",
+        "scripts.collectors.dispatch",
         lambda source_id, source_cfg, captured_at: _Result(),
     )
 
@@ -965,8 +971,7 @@ def test_collect_source_carries_skip_item_validation(monkeypatch) -> None:
         summary = None
 
     monkeypatch.setattr(
-        scripts.build_catalog_inventory,
-        "dispatch",
+        "scripts.collectors.dispatch",
         lambda source_id, source_cfg, captured_at: _Result(),
     )
 
@@ -1097,3 +1102,159 @@ class TestDemotedAndEmptySources:
         assert scripts.build_catalog_inventory._has_previous_rows(existing, "noipa_sparql") is True
         assert scripts.build_catalog_inventory._has_previous_rows(existing, "altro") is False
         assert scripts.build_catalog_inventory._has_previous_rows(None, "x") is False
+
+
+def test_main_preserves_explicit_rows_with_real_reason(tmp_path, monkeypatch) -> None:
+    """Un errore che scrive un motivo di quarantena non deve perdere righe attribuibili.
+
+    Riproduce ADM/ACI del 2026-12-03: 429 su package_search, righe precedenti
+    esplicite. Devono restare stale con `source_429`, non `unscoped_fallback`.
+    """
+    import sys
+
+    previous = pd.DataFrame(
+        [
+            {
+                "source_id": "demo_ckan",
+                "item_id": f"ds-{i}",
+                "title": f"Dataset {i}",
+                "format": "CSV",
+                "source_status": "active",
+                "stale_reason": None,
+                "scope_status": "explicit",
+                "fallback_used": False,
+                "inventory_method": "package_search",
+                "last_successful_fetch": "2026-12-02T23:50:23+00:00",
+                "captured_at": "2026-12-02T23:50:23+00:00",
+            }
+            for i in range(2)
+        ]
+    )
+    previous.to_parquet(tmp_path / "catalog_inventory_latest.parquet", index=False)
+
+    monkeypatch.setattr(
+        scripts.build_catalog_inventory,
+        "load_registry",
+        lambda *a, **k: {
+            "demo_ckan": {
+                "protocol": "ckan",
+                "base_url": "https://example.test/api",
+                "source_kind": "catalog",
+                "observation_mode": "catalog-watch",
+                "inventory": {},
+            }
+        },
+    )
+
+    def boom(source_id, cfg, captured_at):
+        raise RuntimeError("429 Client Error: Too Many Requests")
+
+    monkeypatch.setattr(scripts.build_catalog_inventory, "dispatch_source", boom)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "build_catalog_inventory.py",
+            "--out-dir",
+            str(tmp_path),
+            "--source-ids",
+            "demo_ckan",
+            "--workers",
+            "1",
+        ],
+    )
+
+    scripts.build_catalog_inventory.main()
+
+    df = pd.read_parquet(tmp_path / "catalog_inventory_latest.parquet")
+    assert len(df) == 2
+    assert set(df["source_status"]) == {"stale"}
+    assert set(df["stale_reason"]) == {"source_429"}
+    assert set(df["scope_status"]) == {"explicit"}
+
+
+@pytest.mark.parametrize(
+    "scope, fallback, fq, expected",
+    [
+        ("explicit", False, "organization:demo", False),
+        ("unscoped", True, None, True),
+        ("unscoped", False, None, False),
+        (None, None, "organization:demo", True),
+        (None, None, None, False),
+    ],
+)
+def test_previous_rows_unattributable(scope, fallback, fq, expected) -> None:
+    """Solo le righe non attribuibili tornano in quarantena su CkanScopeError."""
+    row = {"source_id": "demo_ckan"}
+    if scope is not None:
+        row["scope_status"] = scope
+        row["fallback_used"] = fallback
+    cfg = {"inventory": {"fq": fq}} if fq else {"inventory": {}}
+    result = scripts.build_catalog_inventory._previous_rows_unattributable(
+        pd.DataFrame([row]), "demo_ckan", cfg
+    )
+    assert result is expected
+
+
+def test_main_quarantines_unattributable_rows_on_ckan_scope_error(tmp_path, monkeypatch) -> None:
+    """Fallback non verificato + CkanScopeError → quarantena, non stale visibile."""
+    import sys
+
+    from scripts.collectors.ckan import CkanScopeError
+
+    previous = pd.DataFrame(
+        [
+            {
+                "source_id": "demo_ckan",
+                "item_id": "ds-1",
+                "title": "Dataset 1",
+                "format": "CSV",
+                "source_status": "active",
+                "stale_reason": None,
+                "scope_status": "unscoped",
+                "fallback_used": True,
+                "inventory_method": "package_list",
+                "last_successful_fetch": "2026-12-02T23:50:23+00:00",
+                "captured_at": "2026-12-02T23:50:23+00:00",
+            }
+        ]
+    )
+    previous.to_parquet(tmp_path / "catalog_inventory_latest.parquet", index=False)
+
+    monkeypatch.setattr(
+        scripts.build_catalog_inventory,
+        "load_registry",
+        lambda *a, **k: {
+            "demo_ckan": {
+                "protocol": "ckan",
+                "base_url": "https://example.test/api",
+                "source_kind": "catalog",
+                "observation_mode": "catalog-watch",
+                "inventory": {"fq": "organization:demo"},
+            }
+        },
+    )
+
+    def boom(source_id, cfg, captured_at):
+        raise CkanScopeError("CKAN demo_ckan: package_search failed")
+
+    monkeypatch.setattr(scripts.build_catalog_inventory, "dispatch_source", boom)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "build_catalog_inventory.py",
+            "--out-dir",
+            str(tmp_path),
+            "--source-ids",
+            "demo_ckan",
+            "--workers",
+            "1",
+        ],
+    )
+
+    scripts.build_catalog_inventory.main()
+
+    df = pd.read_parquet(tmp_path / "catalog_inventory_latest.parquet")
+    assert set(df["stale_reason"]) == {"unscoped_fallback"}
+    assert set(df["source_status"]) == {"stale"}

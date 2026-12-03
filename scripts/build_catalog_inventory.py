@@ -23,7 +23,7 @@ from scripts._constants import (
     load_registry,
     stale_reason_from_exception,
 )
-from scripts.collectors import dispatch, supported_protocols
+from scripts.collectors import supported_protocols
 from scripts.collectors.base import inventory_cfg, now_utc_iso
 from scripts.collectors.ckan import (
     CkanScopeError,
@@ -36,6 +36,8 @@ from scripts.collectors.ckan import (
 )
 from scripts.collectors.sdmx import collect as _collect_sdmx_inventory
 from scripts.collectors.sparql import collect as _collect_sparql_inventory
+from scripts.engine.source_collect import dispatch_source
+from scripts.source_run import preserve_previous
 
 # Backwards-compatible alias for tests
 _error_to_stale_reason = stale_reason_from_exception
@@ -102,19 +104,7 @@ def _collect_source(
     _SOURCE_STARTED[source_id] = time.time()
     collect_start = time.monotonic()
     try:
-        res = dispatch(source_id, source_cfg, captured_at)
-        # L'UA della fonte viaggia con le righe: il validate usa un client
-        # per-UA e non può dipendere dal registry centrale (confine del motore).
-        user_agent = source_cfg.get("user_agent")
-        if isinstance(user_agent, str) and user_agent:
-            for row in res.rows:
-                row["user_agent"] = user_agent
-        max_concurrency = (source_cfg.get("source_check") or {}).get("max_concurrency")
-        if max_concurrency is None:
-            max_concurrency = (source_cfg.get("inventory") or {}).get("max_concurrency")
-        if isinstance(max_concurrency, int) and max_concurrency > 0:
-            for row in res.rows:
-                row["max_concurrency"] = max_concurrency
+        res = dispatch_source(source_id, source_cfg, captured_at)
         skip_validation = bool(
             (source_cfg.get("source_check") or {}).get("skip_item_validation")
             or (source_cfg.get("inventory") or {}).get("skip_item_validation")
@@ -170,14 +160,38 @@ def _stale_rows(
     reason: str,
 ) -> list[dict[str, Any]]:
     """Righe inventory di una fonte da preservare come stale."""
-    if existing_df is None:
-        return []
-    stale = existing_df[existing_df["source_id"] == source_id].copy()
-    if stale.empty:
-        return []
-    stale["source_status"] = "stale"
-    stale["stale_reason"] = reason
-    return cast(list[dict[str, Any]], stale.to_dict(orient="records"))
+    return cast(
+        list[dict[str, Any]],
+        preserve_previous(existing_df, source_id, reason).to_dict(orient="records"),
+    )
+
+
+def _previous_rows_unattributable(
+    existing_df: pd.DataFrame | None,
+    source_id: str,
+    source_cfg: dict[str, Any],
+) -> bool:
+    """True se le righe precedenti non sono attribuibili alla fonte.
+
+    Su ``CkanScopeError`` lo scope non è verificabile: restano in quarantena
+    le righe raccolte con un fallback non verificato, o legacy senza scope su
+    un endpoint che richiede ``fq`` (aggregatore). Le righe esplicite restano
+    visibili come stale: è il caso ADM.
+    """
+    if existing_df is None or "source_id" not in existing_df.columns:
+        return False
+    rows = existing_df[existing_df["source_id"] == source_id]
+    if rows.empty:
+        return False
+    scope = rows["scope_status"] if "scope_status" in rows.columns else None
+    fallback = rows["fallback_used"] if "fallback_used" in rows.columns else None
+    if scope is not None and fallback is not None:
+        unverified = (scope.fillna("") != "explicit") & (fallback.fillna(False).astype(bool))
+        if bool(unverified.any()):
+            return True
+    if scope is None or bool(scope.fillna("").eq("").all()):
+        return bool((source_cfg.get("inventory") or {}).get("fq"))
+    return False
 
 
 def _has_previous_rows(existing_df: pd.DataFrame | None, source_id: str) -> bool:
@@ -502,11 +516,13 @@ def main() -> None:
                 "collection_status": "error",
                 "collect_seconds": round(max(0.0, source_timing.get(source_id, 0.0)), 1),
             }
-            stale_reason = (
-                STALE_REASON_UNSCOPED_FALLBACK
-                if isinstance(err, CkanScopeError)
-                else stale_reason_from_exception(err)
-            )
+            if isinstance(err, CkanScopeError) and _previous_rows_unattributable(
+                existing_df, source_id, source_cfg
+            ):
+                # Scope non verificabile su righe non attribuibili: quarantena H1.
+                stale_reason = STALE_REASON_UNSCOPED_FALLBACK
+            else:
+                stale_reason = stale_reason_from_exception(err)
             all_rows.extend(_stale_rows(existing_df, source_id, stale_reason))
             continue
 

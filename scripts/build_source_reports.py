@@ -25,12 +25,10 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from scripts._constants import (
-    STALE_REASON_NOT_CATALOG_WATCH,
-    STALE_REASON_UNSCOPED_FALLBACK,
-    load_registry,
-)
+from scripts._constants import load_registry, stale_reason_from_exception
+from scripts.engine.quarantine import QUARANTINE_REASONS
 from scripts.engine.report import build_report
+from scripts.source_run import build_state
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -62,10 +60,7 @@ def _load_inventory_rows() -> dict[str, list[dict]]:
         sid = r.get("source_id")
         if not sid:
             continue
-        if r.get("stale_reason") in {
-            STALE_REASON_NOT_CATALOG_WATCH,
-            STALE_REASON_UNSCOPED_FALLBACK,
-        }:
+        if r.get("stale_reason") in QUARANTINE_REASONS:
             continue
         result.setdefault(sid, []).append(r)
     return result
@@ -150,6 +145,19 @@ def _make_radar_result(entry: dict | None) -> dict | None:
     }
 
 
+def _inventory_outcome(info: dict) -> tuple[str, str | None, str | None]:
+    """Esito del collect per una fonte, dalla entry di catalog_inventory_report."""
+    status = info.get("status")
+    if status == "ok":
+        return "ok", None, None
+    if status == "empty_result":
+        return "empty", None, "empty_result"
+    if status in {"error", "timeout"}:
+        error = info.get("error") or f"inventory {status}"
+        return "error", error, stale_reason_from_exception(Exception(error))
+    return "not_run", None, None
+
+
 def main() -> int:
     t_start = datetime.now()
 
@@ -213,7 +221,18 @@ def main() -> int:
         )
         ok += 1
 
-        # Riga per dashboard
+        # Riga per dashboard: stesso stato del runner, niente totali ricalcolati.
+        inventory_info = (inventory_report.get("sources") or {}).get(source_id) or {}
+        outcome, error, stale_reason = _inventory_outcome(inventory_info)
+        state = build_state(
+            source_id,
+            report,
+            outcome=outcome,
+            error=error,
+            stale_reason=stale_reason,
+            last_success_at=report.get("inventory", {}).get("checked_at"),
+            timings=report.get("timing") or {},
+        )
         verdict = report.get("operational_verdict", {})
         source_summaries.append(
             {
@@ -221,19 +240,19 @@ def main() -> int:
                 "name": cfg.get("name"),
                 "protocol": cfg.get("protocol"),
                 "radar": (radar_result or {}).get("status"),
-                "inventory_items": len(rows),
-                "scored_items": report.get("source_check", {}).get("total_scored", 0),
-                "reachable": report.get("source_check", {}).get("reachable", 0),
+                "inventory_items": state["rows_total"],
+                "scored_items": state["validated_groups"],
+                "reachable": state["reachable"],
                 "csv_count": report.get("source_check", {}).get("csv_count", 0),
                 "avg_readiness": report.get("source_check", {}).get("avg_readiness"),
                 "reachability_pct": report.get("source_check", {}).get("reachability_pct"),
                 "coverage_pct": report.get("source_check", {}).get("coverage_pct"),
                 "datasets_in_use": len(cfg.get("datasets_in_use") or []),
-                "verdict": verdict.get("label"),
+                "verdict": state["verdict"],
                 "verdict_score": verdict.get("score"),
                 "last_inventory": report.get("inventory", {}).get("checked_at"),
                 "last_inventory_run": captured_at,
-                "freshness_hours": report.get("inventory", {}).get("freshness_hours"),
+                "freshness_hours": state["freshness_hours"],
             }
         )
 

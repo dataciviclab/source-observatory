@@ -616,3 +616,15 @@ def test_missing_method_nan_is_not_a_method() -> None:
     assert inventory["method"] == "package_search"  # dal baseline
     assert inventory["delta"] == -390
     assert inventory["delta_reason"] is None
+
+
+@pytest.mark.pure_unit
+def test_stale_rows_without_validation_is_stale_not_no_data() -> None:
+    """Righe preservate ma non validate: il dato esiste ed è vecchio, non manca."""
+    verdict = compute_operational_verdict(
+        {},
+        {"total_items": 10, "stale_items": 10, "freshness_hours": 575.0},
+        {"total_scored": 0, "reachable": 0},
+    )
+    assert verdict["label"] == "STALE"
+    assert "no_data" not in verdict["triggers"]

@@ -115,3 +115,38 @@ class TestReport:
         rc = main(["report", "fonte-inesistente"])
         assert rc == 2
         assert "Nessun report" in capsys.readouterr().err
+
+
+class TestRun:
+    @pytest.mark.pure_unit
+    def test_run_output(self, monkeypatch, capsys):
+        monkeypatch.setattr(
+            "scripts.source_run.run_source",
+            lambda sid, **kw: {
+                "source_id": sid,
+                "outcome": "ok",
+                "verdict": "STABLE",
+                "rows_total": 10,
+                "rows_active": 10,
+                "rows_stale": 0,
+                "validated": True,
+                "validated_groups": 5,
+                "last_success_at": "2026-12-03T10:00:00+00:00",
+                "error": None,
+            },
+        )
+        rc = main(["run", "demo"])
+        out = capsys.readouterr().out
+        assert rc == 0
+        assert "demo: ok" in out
+        assert "gruppi 5" in out
+
+    @pytest.mark.pure_unit
+    def test_run_unknown_source(self, monkeypatch, capsys):
+        def boom(*args, **kwargs):
+            raise ValueError("source_id 'nope' non presente nel registry")
+
+        monkeypatch.setattr("scripts.source_run.run_source", boom)
+        rc = main(["run", "nope"])
+        assert rc == 2
+        assert "non presente nel registry" in capsys.readouterr().err

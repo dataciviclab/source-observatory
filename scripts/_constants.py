@@ -21,6 +21,12 @@ from scripts.collectors.base import (  # noqa: F401
 from scripts.collectors.base import (  # noqa: F401
     STALE_REASON_UNSCOPED_FALLBACK as STALE_REASON_UNSCOPED_FALLBACK,
 )
+from scripts.engine.errors import (  # noqa: F401
+    STALE_REASON_TAGS as STALE_REASON_TAGS,
+)
+from scripts.engine.errors import (  # noqa: F401
+    stale_reason_from_exception as stale_reason_from_exception,
+)
 from scripts.engine.formats import (  # noqa: F401
     FORMAT_CSV_KEYWORDS as FORMAT_CSV_KEYWORDS,
 )
@@ -84,42 +90,6 @@ def validate_schema(instance: dict, schema_name: str) -> None:
 
 # ── Format priority ranking ──────────────────────────────────────────────────
 # Definizione unica nel motore: ``scripts.engine.formats`` (re-export in testa).
-
-
-# Canonical stale_reason taxonomy for catalog-inventory error classification.
-# Used by build_catalog_inventory.py to tag stale rows.
-STALE_REASON_TAGS = {
-    "source_500": "HTTP 500 — Internal Server Error",
-    "source_503": "HTTP 503 — Service Unavailable",
-    "timeout": "Connection or application timeout",
-    "ssl_error": "SSL/TLS handshake failure",
-    "connection_error": "TCP connection failed",
-    "dns_error": "DNS resolution failed",
-    "unknown": "Unclassified error",
-}
-
-
-def stale_reason_from_exception(exc: Exception) -> str:
-    """Map an exception to a canonical stale_reason tag."""
-    msg = str(exc).lower()
-    if "500" in msg or "internal server error" in msg:
-        return "source_500"
-    if "503" in msg or "service unavailable" in msg:
-        return "source_503"
-    if "connecttimeout" in msg or "connection timed out" in msg or "timed out" in msg:
-        return "timeout"
-    if "ssl_error" in msg or "sslv3" in msg or "tls" in msg or "ssl" in msg:
-        return "ssl_error"
-    if "connection error" in msg or "connectionerror" in msg or "connect" in msg:
-        return "connection_error"
-    if (
-        "resolution error" in msg
-        or "resolutionerror" in msg
-        or "name or service not known" in msg
-        or "getaddrinfo" in msg
-    ):
-        return "dns_error"
-    return "unknown"
 
 
 def load_radar_history(path: Path | None = None) -> dict:

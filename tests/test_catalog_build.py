@@ -156,7 +156,7 @@ def _patch_engine(monkeypatch: pytest.MonkeyPatch) -> None:
         return [dict(r) for r in _VALIDATED]
 
     monkeypatch.setattr("scripts.catalog.build.probe_url", fake_probe)
-    monkeypatch.setattr("scripts.catalog.build.dispatch", fake_dispatch)
+    monkeypatch.setattr("scripts.catalog.build.dispatch_source", fake_dispatch)
     # Lo stadio item-level è caricato lazy: si inietta dal suo unico punto
     # di ingresso (`_validate_stage`) invece che dai simboli pandas-based.
     monkeypatch.setattr(
@@ -321,7 +321,7 @@ class TestBuildCatalog:
         _patch_engine(monkeypatch)
         # Se il config e' radar-only, dispatch NON deve essere chiamato.
         monkeypatch.setattr(
-            "scripts.catalog.build.dispatch",
+            "scripts.catalog.build.dispatch_source",
             lambda *a, **k: (_ for _ in ()).throw(AssertionError("dispatch must not run")),
         )
         text = (repo / "pyproject.toml").read_text()
