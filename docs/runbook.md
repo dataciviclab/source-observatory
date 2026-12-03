@@ -62,6 +62,7 @@ Modello v0:
 - il follow-up resta `human-run`: il report non sostituisce la review umana sui cambi rilevanti
 - il run manuale va usato quando serve un check metodologicamente difendibile fuori schedule
 - gli output canonici sono i source report in `data/reports/` e `sources_dashboard.json`; `catalog_signals.json` resta un contratto legacy per ACB
+- `catalog_signals.json` è derivato dal `verdict` operativo (`SIGNAL_BY_VERDICT` in `build_source_reports.py`) e validato contro lo schema prima della scrittura: un verdict nuovo senza mapping fa fallire la build invece di produrre zero alert. Il suo `captured_at` è run-level: la freschezza della singola fonte è `inventory.checked_at` nel source report
 - problemi di connessione/HTTP vanno letti in `radar_summary.json`, non in `catalog_signals.json`
 - **Issue automatiche**: in caso di variazioni rilevanti nel catalogo, `observatory.yml` crea o aggiorna una issue `catalog-alert` su GitHub
 - **Verdict**: `DOWN` > `NO_DATA`/`HEALTH_ONLY` > `STALE` > `UNREACHABLE` > `INVENTORY_CHANGED` > `CATALOG_ONLY`/`NOT_PROBEABLE` > `PARTIALLY_SCOPED` > `STABLE`. `STABLE` non è il default: se non c'è misura, il verdict è `NO_DATA` (o `HEALTH_ONLY` per `radar-only`). `STALE` precede `UNREACHABLE`: su righe vecchie la raggiungibilità misurata non descrive lo stato attuale della fonte.

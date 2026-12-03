@@ -272,36 +272,88 @@ def main() -> int:
     return 0 if skip == 0 else 1
 
 
-def _write_catalog_signals(source_summaries: list[dict], captured_at: str | None) -> None:
-    """Genera catalog_signals.json per agent-context-builder (formato legacy compatibile)."""
+SIGNAL_BY_VERDICT: dict[str, tuple[str, str, str]] = {
+    "DOWN": ("missing_data", "regressione", "investigate downtime"),
+    "UNREACHABLE": ("missing_data", "regressione", "verify used items"),
+    "STALE": ("missing_data", "regressione", "refresh inventory"),
+    "NO_DATA": ("missing_data", "regressione", "run inventory/validate"),
+    "INVENTORY_CHANGED": ("inventory change", "inventory change", "review inventory changes"),
+    # Qui signal_type e result divergono di proposito: il tipo dice "serve un
+    # follow-up", il result dice che la misura è incompleta (policy 4.4).
+    "PARTIALLY_SCOPED": ("follow-up candidate", "missing_data", "complete source-check"),
+    "CATALOG_ONLY": ("no signal", "stabile", "nessuna"),
+    "NOT_PROBEABLE": ("no signal", "stabile", "nessuna"),
+    "HEALTH_ONLY": ("no signal", "stabile", "nessuna"),
+    "STABLE": ("no signal", "stabile", "nessuna"),
+}
+
+
+def _signal_for_verdict(source_id: str, verdict: str | None) -> tuple[str, str, str]:
+    """Mappa il verdict operativo sul segnale legacy di ACB.
+
+    Un verdict nuovo non mappato è un cambio di contratto: fallisce invece di
+    produrre zero alert in silenzio.
+    """
+    if verdict not in SIGNAL_BY_VERDICT:
+        raise ValueError(f"{source_id}: verdict {verdict!r} senza mapping segnale")
+    return SIGNAL_BY_VERDICT[verdict]
+
+
+def build_catalog_signals(
+    source_summaries: list[dict],
+    captured_at: str | None = None,
+) -> dict:
+    """Costruisce il payload legacy di catalog_signals (senza I/O).
+
+    ``captured_at`` è il timestamp del run (run-level): la freschezza della
+    singola fonte resta in ``inventory.checked_at`` del source report.
+    """
     signals = []
     for s in source_summaries:
-        metrics = []
-        scored = s.get("scored_items", 0)
-        reachable = s.get("reachable", 0)
-        if scored > 0:
-            reach_pct = round(reachable / scored * 100, 1)
-            metrics.append(f"reachable={reach_pct}%")
+        signal_type, result, action = _signal_for_verdict(s["source_id"], s.get("verdict"))
+        items = int(s.get("inventory_items") or 0)
+        scored = int(s.get("scored_items") or 0)
+        reachable = int(s.get("reachable") or 0)
+        detail = [f"verdict={s.get('verdict')}"]
+        if items:
+            detail.append(f"items={items}")
+        if scored:
+            detail.append(f"probed={scored}")
+            detail.append(f"reachable={round(reachable / scored * 100, 1)}%")
         if s.get("avg_readiness"):
-            metrics.append(f"readiness={s['avg_readiness']}")
+            detail.append(f"readiness={s['avg_readiness']}")
 
         signals.append(
             {
                 "source": s["source_id"],
                 "protocol": s.get("protocol", ""),
-                "signal_type": "validated_metrics",
-                "result": s.get("verdict_score", "stable"),
-                "detail": "; ".join(metrics) if metrics else "no data",
+                "signal_type": signal_type,
+                "result": result,
+                "detail": "; ".join(detail),
                 "metric_value": scored,
-                "suggested_action": "nessuna",
+                "suggested_action": action,
             }
         )
 
-    catalog_signals = {
-        "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    return {
+        "captured_at": captured_at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "sources_checked": len(signals),
         "signals": signals,
     }
+
+
+def _write_catalog_signals(source_summaries: list[dict], captured_at: str | None) -> None:
+    """Genera catalog_signals.json per agent-context-builder (formato legacy).
+
+    Il payload viene validato contro lo schema prima della scrittura: un
+    segnale invalido non deve arrivare ad ACB.
+    """
+    import jsonschema
+
+    catalog_signals = build_catalog_signals(source_summaries, captured_at)
+    schema_path = REPO_ROOT / "schemas" / "catalog_signals.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    jsonschema.validate(instance=catalog_signals, schema=schema)
 
     signals_path = REPO_ROOT / "data" / "catalog" / "catalog_signals.json"
     signals_path.parent.mkdir(parents=True, exist_ok=True)
