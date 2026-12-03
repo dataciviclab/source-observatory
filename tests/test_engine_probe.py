@@ -180,3 +180,46 @@ class TestProbe:
         assert result.http_code == "200"
         assert captured.get("timeout") == probe.SDMX_TIMEOUT_SECONDS
         assert captured.get("timeout") != probe.TIMEOUT_SECONDS
+
+
+def test_probe_post_config(monkeypatch):
+    """`probe` con method POST, path, json e expect_content_type."""
+    from scripts.engine import probe as probe_module
+
+    calls: list[tuple[str, dict]] = []
+
+    class FakeResp:
+        status_code = 200
+        headers = {"content-type": "application/json; charset=utf-8"}
+        url = "https://api.test/x/"
+
+    class FakeResult:
+        is_ok = True
+        response = FakeResp()
+        err = None
+        ssl_fallback_used = None
+
+    class FakeClient:
+        def __init__(self, **kw):
+            pass
+
+        def post(self, url, **kw):
+            calls.append((url, kw))
+            return FakeResult()
+
+    monkeypatch.setattr(probe_module, "HttpClient", FakeClient)
+
+    result = probe_module.probe_url(
+        "https://api.test/",
+        probe={
+            "method": "POST",
+            "path": "x/",
+            "json": {"id": 1},
+            "expect_status": 200,
+            "expect_content_type": "json",
+        },
+    )
+
+    assert result.status == "GREEN"
+    assert calls[0][0] == "https://api.test/x/"
+    assert calls[0][1]["json"] == {"id": 1}

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Literal
 
 import requests
 from lab_connectors.discovery.classify import is_sdmx_url
@@ -133,6 +133,54 @@ def _build_probe_result(
     )
 
 
+def _error_result(err: Exception | None) -> ProbeResult:
+    """HttpResult con errore → ProbeResult RED con nota diagnostica."""
+    if err is None:
+        return ProbeResult(
+            status="RED",
+            http_code="-",
+            note="Unexpected: response=None without exception from HttpClient",
+        )
+    ssl_failure_err: requests.exceptions.SSLError | None = None
+    error_exc: Exception
+    if isinstance(err, HttpFallbackError):
+        ssl_failure_err = (
+            err.primary_error
+            if isinstance(err.primary_error, requests.exceptions.SSLError)
+            else None
+        )
+        error_exc = err.fallback_error
+    elif isinstance(err, requests.exceptions.SSLError):
+        ssl_failure_err = err
+        error_exc = err
+    elif isinstance(err, requests.exceptions.RequestException):
+        error_exc = err
+    else:
+        return ProbeResult(
+            status="RED",
+            http_code="-",
+            note=f"Unexpected exception type: {type(err).__name__}: {err}",
+        )
+    return _make_error_result(
+        error_exc,
+        ssl_fallback_used=ssl_failure_err is not None,
+        ssl_failure=ssl_failure_err,
+    )
+
+
+def _probe_from_http_result(url: str, result: object) -> ProbeResult:
+    """Converte un HttpResult di lab-connectors in ProbeResult."""
+    response = getattr(result, "response", None)
+    if getattr(result, "is_ok", False) and response is not None:
+        ssl_failure = getattr(result, "ssl_fallback_used", None)
+        return _build_probe_result(
+            url,
+            response,
+            ssl_failure=ssl_failure if ssl_failure else None,
+        )
+    return _error_result(getattr(result, "err", None))
+
+
 def _probe_once(
     base_url: str, timeout: int = TIMEOUT_SECONDS, user_agent: str | None = None
 ) -> ProbeResult:
@@ -143,56 +191,75 @@ def _probe_once(
         allow_redirects=True,
         stream=True,
     )
-    # ssl_fallback_used=True → primary SSL failed, fallback succeeded → GREEN
-    # ssl_fallback_used=False → both failed
-    # ssl_fallback_used=None → primary succeeded (no fallback needed)
-    if result.is_ok and result.response is not None:
-        return _build_probe_result(
-            base_url,
-            result.response,
-            ssl_failure=result.ssl_fallback_used if result.ssl_fallback_used else None,
+    return _probe_from_http_result(base_url, result)
+
+
+def _probe_request(
+    base_url: str,
+    probe: dict[str, Any],
+    timeout: int = TIMEOUT_SECONDS,
+    user_agent: str | None = None,
+) -> ProbeResult:
+    """Probe configurato per fonte (method/path/json/expect) via HttpClient.
+
+    Serve alle API che non rispondono a un GET (es. INPS ``getStrutturaOsservatorio``).
+    """
+    method = str(probe.get("method") or "GET").upper()
+    path = str(probe.get("path") or "")
+    url = str(probe.get("url") or (base_url.rstrip("/") + "/" + path.lstrip("/")))
+    effective_timeout = int(probe.get("timeout") or timeout)
+    headers = dict(probe.get("headers") or {})
+    json_body = probe.get("json")
+    data = probe.get("data")
+    retries = int(probe.get("retries") or 0)
+
+    client = HttpClient(timeout=effective_timeout, user_agent=user_agent or USER_AGENT)
+    if method == "POST":
+        result = client.post(
+            url,
+            json=json_body,
+            data=data,
+            retries=retries,
+            headers=headers,
+            allow_redirects=True,
         )
-    # Both failed — result.err carries the final error
-    if result.err is None:
-        # response=None with no exception — should not happen, treat as hard error
-        return ProbeResult(
-            status="RED",
-            http_code="-",
-            note="Unexpected: response=None without exception from HttpClient.get",
-        )
-    ssl_failure_err: requests.exceptions.SSLError | None = None
-    error_exc: Exception
-    if isinstance(result.err, HttpFallbackError):
-        ssl_failure_err = (
-            result.err.primary_error
-            if isinstance(result.err.primary_error, requests.exceptions.SSLError)
-            else None
-        )
-        if isinstance(result.err.fallback_error, requests.exceptions.RequestException):
-            error_exc = result.err.fallback_error
-        else:
-            error_exc = result.err.fallback_error
-    elif isinstance(result.err, requests.exceptions.SSLError):
-        ssl_failure_err = result.err
-        error_exc = result.err
-    elif isinstance(result.err, requests.exceptions.RequestException):
-        error_exc = result.err
     else:
-        # Non-RequestException escaped HttpClient.get — treat as RED
-        return ProbeResult(
-            status="RED",
-            http_code="-",
-            note=f"Unexpected exception type in _probe_once: {type(result.err).__name__}: {result.err}",
+        result = client.get(url, headers=headers, allow_redirects=True)
+
+    response = getattr(result, "response", None)
+    if getattr(result, "is_ok", False) and response is not None:
+        expected_status = probe.get("expect_status")
+        if expected_status is not None and int(response.status_code) != int(expected_status):
+            return ProbeResult(
+                status="RED",
+                http_code=str(response.status_code),
+                note=f"Expected HTTP {expected_status}",
+                content_type=response.headers.get("content-type"),
+                final_url=str(response.url),
+            )
+        expected_type = probe.get("expect_content_type")
+        content_type = (response.headers.get("content-type") or "").lower()
+        if expected_type and str(expected_type).lower() not in content_type:
+            return ProbeResult(
+                status="YELLOW",
+                http_code=str(response.status_code),
+                note=f"Unexpected content-type: {content_type or 'unknown'}",
+                content_type=response.headers.get("content-type"),
+                final_url=str(response.url),
+            )
+        return _build_probe_result(
+            url,
+            response,
+            ssl_failure=getattr(result, "ssl_fallback_used", None) or None,
         )
-    return _make_error_result(
-        error_exc,
-        ssl_fallback_used=ssl_failure_err is not None,
-        ssl_failure=ssl_failure_err,
-    )
+    return _error_result(getattr(result, "err", None))
 
 
 def probe_url(
-    base_url: str, user_agent: str | None = None, timeout: int | None = None
+    base_url: str,
+    user_agent: str | None = None,
+    timeout: int | None = None,
+    probe: dict[str, Any] | None = None,
 ) -> ProbeResult:
     """Probe URL with retry/backoff for SDMX endpoints known to be intermittent.
 
@@ -200,6 +267,8 @@ def probe_url(
     ``SDMX_TIMEOUT_SECONDS`` e ignora il parametro.
     """
     effective_timeout = timeout or TIMEOUT_SECONDS
+    if probe:
+        return _probe_request(base_url, probe, effective_timeout, user_agent)
     if not is_sdmx_url(base_url):
         result = _probe_once(base_url, timeout=effective_timeout, user_agent=user_agent)
         # Retry once with shorter timeout on transient failures (timeout / connection error)

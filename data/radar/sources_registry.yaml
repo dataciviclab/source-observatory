@@ -77,25 +77,25 @@ anac:
   user_agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko)
     Chrome/120.0.0.0 Safari/537.36
 inps:
-  name: INPS — Open Data
+  name: INPS — Osservatori Statistici (API)
   publisher: inps
-  source_kind: catalog
-  protocol: ckan
-  observation_mode: catalog-watch
-  base_url: https://opendata.inps.it/opendata/api/3/action/package_list?limit=1
-  inventory:
-    timeout: 180
+  source_kind: api
+  protocol: rest
+  observation_mode: radar-only
+  base_url: https://servizi2.inps.it/servizi/osservatoristatistici/api/
+  probe:
+    method: POST
+    path: getStrutturaOsservatorio/
+    json:
+      id_osservatorio: 498
+      language: it
+    expect_status: 200
+    expect_content_type: json
   last_probed: '2026-12-03'
-  catalog_baseline:
-    captured_at: '2026-07-18'
-    metric: package_count
-    value: 2499
-    method: package_search
-    reliability: high
-    note: NUOVO portale opendata.inps.it. Sostituisce il vecchio serviziweb2.inps.it/odapi/
   verdict: go
-  note: Catalogo CKAN INPS — inventory via package_list + package_show_sample (current_package_list_with_resources
-    lento a offset alti).
+  note: 'Accesso usato dai dataset open-inps (API osservatori SAS, non documentata
+    come open data). Il catalogo CKAN legacy non e'' monitorato: 1.814 gruppi storici,
+    90% <= 2020, non usati. Il futuro catalogo SDMX non e'' ancora documentato.'
   datasets_in_use:
     - inps_assegno_unico
     - inps_bilancio_ce

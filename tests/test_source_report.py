@@ -835,3 +835,25 @@ def test_build_report_reads_columns_from_parquet(tmp_path) -> None:
 
     assert report["source_check"]["readiness_applicable"] is True
     assert report["source_check"]["avg_readiness"] == 8.0
+
+
+@pytest.mark.pure_unit
+def test_api_source_health_only_without_inventory() -> None:
+    """Una fonte API (radar-only) non ha inventory: verdict HEALTH_ONLY."""
+    report = build_report(
+        source_id="inps",
+        cfg={
+            "source_kind": "api",
+            "protocol": "rest",
+            "observation_mode": "radar-only",
+            "base_url": "https://api.example/",
+            "datasets_in_use": ["a", "b"],
+        },
+        radar_result={"status": "GREEN", "http_code": "200"},
+        rows=[],
+        captured_at="2026-12-03T19:00:00+00:00",
+        results=[],
+    )
+    assert report["inventory"]["total_items"] == 0
+    assert report["operational_verdict"]["label"] == "HEALTH_ONLY"
+    assert len(report["datasets_in_use"]) == 2

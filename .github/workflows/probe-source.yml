@@ -14,6 +14,14 @@ on:
         description: "source_id del registry (es. mur_ustat)"
         required: true
         type: string
+      action:
+        description: "run = collect+validate; probe = solo health (API/radar-only)"
+        required: true
+        type: choice
+        options:
+          - run
+          - probe
+        default: run
 
 permissions:
   contents: read
@@ -37,4 +45,4 @@ jobs:
           install-extras: "central"
 
       - name: Run source
-        run: python -m scripts.source_cli run "${{ inputs.source_id }}"
+        run: python -m scripts.source_cli "${{ inputs.action }}" "${{ inputs.source_id }}"
