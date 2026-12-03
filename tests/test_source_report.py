@@ -474,8 +474,12 @@ def test_freshness_falls_back_to_run_time_explicitly() -> None:
         captured_at="2026-12-02T23:50:23+00:00",
         results=[],
     )
-    assert report["inventory"]["freshness_basis"] == "run_time"
-    assert report["inventory"]["checked_at"] == "2026-12-02T23:50:23+00:00"
+    inventory = report["inventory"]
+    assert inventory["freshness_basis"] == "run_time"
+    assert inventory["checked_at"] == "2026-12-02T23:50:23+00:00"
+    # Senza timestamp della fonte non si dichiara un'età del dato.
+    assert "freshness_hours" not in inventory
+    assert "freshness_unknown" in report["operational_verdict"]["triggers"]
 
 
 @pytest.mark.pure_unit
@@ -542,6 +546,24 @@ def test_delta_null_when_fallback_used() -> None:
 
 
 @pytest.mark.pure_unit
+def test_delta_null_when_methods_are_mixed() -> None:
+    """Un inventario con metodi misti non è confrontabile con un baseline unico."""
+    report = build_report(
+        source_id="src",
+        cfg=_CFG_BASE,
+        radar_result={},
+        rows=[
+            _row("2026-12-02T23:50:23+00:00", method="package_search"),
+            _row("2026-12-02T23:50:23+00:00", method="package_show_sample"),
+        ],
+        captured_at="2026-12-02T23:50:23+00:00",
+        results=[],
+    )
+    assert report["inventory"]["delta"] is None
+    assert report["inventory"]["delta_reason"] == "mixed_methods"
+
+
+@pytest.mark.pure_unit
 def test_delta_null_on_empty_result() -> None:
     report = build_report(
         source_id="src",
@@ -568,3 +590,29 @@ def test_stale_outranks_unreachable_in_verdict() -> None:
     )
     assert verdict["label"] == "STALE"
     assert verdict["next_action"] == "refresh inventory"
+
+
+@pytest.mark.pure_unit
+def test_missing_method_nan_is_not_a_method() -> None:
+    """NaN di pandas non è un metodo: non deve scattare method_changed."""
+    report = build_report(
+        source_id="src",
+        cfg=_CFG_BASE,
+        radar_result={},
+        rows=[
+            {
+                "item_id": "1",
+                "format": "CSV",
+                "inventory_method": float("nan"),
+                "source_status": "active",
+                "last_successful_fetch": "2026-12-02T23:50:23+00:00",
+            }
+            for _ in range(10)
+        ],
+        captured_at="2026-12-02T23:50:23+00:00",
+        results=[],
+    )
+    inventory = report["inventory"]
+    assert inventory["method"] == "package_search"  # dal baseline
+    assert inventory["delta"] == -390
+    assert inventory["delta_reason"] is None

@@ -94,7 +94,7 @@
         "freshness_basis": {
           "type": ["string", "null"],
           "enum": ["source", "run_time", null],
-          "description": "Fonte del timestamp di checked_at: dato della fonte o ora del run."
+          "description": "source: checked_at è il timestamp della fonte e freshness_hours è l'età del dato. run_time: checked_at è l'ora del run, freshness_hours è assente (freshness_unknown nel verdict)."
         },
         "baseline_value": { "type": ["integer", "null"] },
         "baseline_date": { "type": ["string", "null"] },

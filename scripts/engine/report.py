@@ -22,6 +22,15 @@ from datetime import datetime, timezone
 from typing import Any
 
 
+def _is_missing(value: Any) -> bool:
+    """True per None, stringa vuota e NaN (pandas usa NaN per i campi assenti)."""
+    if value is None:
+        return True
+    if isinstance(value, float) and math.isnan(value):
+        return True
+    return not str(value).strip()
+
+
 def _as_utc_datetime(value: Any) -> datetime | None:
     """Normalizza timestamp eterogenei (str ISO, datetime, pandas.Timestamp)."""
     if value is None:
@@ -346,6 +355,8 @@ def compute_operational_verdict(
     freshness = inventory_data.get("freshness_hours")
     if freshness is not None and freshness > 168:
         triggers.append("inventory_stale")
+    if inventory_data.get("freshness_basis") == "run_time":
+        triggers.append("freshness_unknown")
 
     delta = inventory_data.get("delta")
     if delta is not None and delta != 0:
@@ -453,7 +464,9 @@ def build_report(
     last_source_fetch = max((t for t in row_fetches if t is not None), default=None)
     captured_dt = _as_utc_datetime(captured_at)
     checked_at = last_source_fetch or captured_dt
-    row_methods = {row.get("inventory_method") for row in rows if row.get("inventory_method")}
+    row_methods = {
+        str(row["inventory_method"]) for row in rows if not _is_missing(row.get("inventory_method"))
+    }
     current_method = next(iter(row_methods)) if len(row_methods) == 1 else None
     has_data = bool(rows)
     inventory: dict = {
@@ -472,7 +485,7 @@ def build_report(
         "baseline_date": baseline.get("captured_at"),
     }
 
-    if has_data and checked_at:
+    if has_data and last_source_fetch and checked_at:
         inventory["freshness_hours"] = round(
             (datetime.now(timezone.utc) - checked_at).total_seconds() / 3600, 1
         )
@@ -489,8 +502,10 @@ def build_report(
         delta_reason = "empty_result"
     elif stale_items:
         delta_reason = "stale_rows"
-    elif active_items == 0:
-        delta_reason = "no_active_items"
+    elif len(row_methods) > 1:
+        # Metodi misti nello stesso inventario: il conteggio non è confrontabile
+        # con un baseline a metodo unico.
+        delta_reason = "mixed_methods"
     elif baseline_method and current_method and baseline_method != current_method:
         delta_reason = "method_changed"
     elif any(row.get("fallback_used") for row in rows):
