@@ -1,6 +1,6 @@
 {
   "source_id": "ministero_salute",
-  "generated_at": "2026-12-03T14:14:52+00:00",
+  "generated_at": "2026-12-03T18:13:54+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 51,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-03T13:57:04+00:00",
-    "checked_at": "2026-12-03T13:57:04+00:00",
+    "captured_at": "2026-12-03T17:56:10+00:00",
+    "checked_at": "2026-12-03T17:56:10+00:00",
     "freshness_basis": "source",
     "baseline_value": 51,
     "baseline_date": "2026-05-24",
@@ -41,12 +41,26 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T14:14:52Z",
+    "last_run": "2026-12-03T18:13:54Z",
+    "groups_total": 44,
+    "groups_checked": 44,
+    "groups_probed": 40,
+    "groups_reachable": 40,
+    "groups_unreachable": 0,
+    "groups_not_checked": 4,
+    "groups_blocked": 0,
+    "groups_skipped": 0,
+    "coverage_probed_pct": 90.9,
+    "coverage_status": "partial",
+    "coverage_anomaly": null,
+    "coverage_pct": 90.9,
     "total_scored": 44,
     "reachable": 40,
     "csv_count": 40,
     "with_csv_schema": 40,
-    "avg_readiness": 7.3,
+    "avg_readiness": 8.1,
+    "readiness_applicable": true,
+    "readiness_basis": "csv_schema",
     "top_items": [
       {
         "name": "ministero_salute/dgc-acquisiti",
@@ -63,21 +77,27 @@
         "reachable": true
       },
       {
+        "name": "ministero_salute/elenco-nazionale-direttori",
+        "score": 9.0,
+        "year_range": [
+          2025,
+          2025
+        ],
+        "format": "csv",
+        "reachable": true
+      },
+      {
+        "name": "ministero_salute/fabbricanti-dispositivi-su-misura-campo-oftalmico-protesi-oculari",
+        "score": 9.0,
+        "year_range": [
+          2025,
+          2025
+        ],
+        "format": "csv",
+        "reachable": true
+      },
+      {
         "name": "ministero_salute/apparecchiature-sanitarie",
-        "score": 8.0,
-        "year_range": null,
-        "format": "csv",
-        "reachable": true
-      },
-      {
-        "name": "ministero_salute/atti-di-concessione",
-        "score": 8.0,
-        "year_range": null,
-        "format": "csv",
-        "reachable": true
-      },
-      {
-        "name": "ministero_salute/aziende-sanitarie-locali",
         "score": 8.0,
         "year_range": null,
         "format": "csv",
@@ -90,7 +110,6 @@
     "catalog_only": false,
     "probeable_items": 40,
     "reachability_pct": 100.0,
-    "coverage_pct": 100.0,
     "formato_aperto": {
       "score": 75.0,
       "perc_aperto": 90.9,

@@ -1,6 +1,6 @@
 {
   "source_id": "mef_finanze",
-  "generated_at": "2026-12-03T14:14:52+00:00",
+  "generated_at": "2026-12-03T18:13:54+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 147,
     "stale_items": 0,
     "method": "csv_magnet_homepage_direct",
-    "captured_at": "2026-12-03T13:57:04+00:00",
-    "checked_at": "2026-12-03T13:57:04+00:00",
+    "captured_at": "2026-12-03T17:56:10+00:00",
+    "checked_at": "2026-12-03T17:56:10+00:00",
     "freshness_basis": "source",
     "baseline_value": 147,
     "baseline_date": "2026-05-03",
@@ -44,12 +44,26 @@
     ]
   },
   "source_check": {
-    "last_run": "2026-12-03T14:14:52Z",
+    "last_run": "2026-12-03T18:13:54Z",
+    "groups_total": 11,
+    "groups_checked": 11,
+    "groups_probed": 9,
+    "groups_reachable": 9,
+    "groups_unreachable": 0,
+    "groups_not_checked": 2,
+    "groups_blocked": 0,
+    "groups_skipped": 0,
+    "coverage_probed_pct": 81.8,
+    "coverage_status": "partial",
+    "coverage_anomaly": null,
+    "coverage_pct": 81.8,
     "total_scored": 11,
     "reachable": 9,
     "csv_count": 9,
     "with_csv_schema": 9,
-    "avg_readiness": 8.2,
+    "avg_readiness": 10.0,
+    "readiness_applicable": true,
+    "readiness_basis": "csv_schema",
     "top_items": [
       {
         "name": "mef_finanze/dipartimento-delle-finanze-statistiche-sulle-dichiarazioni/cla-anno-bonus-irpef",
@@ -108,7 +122,6 @@
     "catalog_only": false,
     "probeable_items": 9,
     "reachability_pct": 100.0,
-    "coverage_pct": 100.0,
     "formato_aperto": {
       "score": 75.0,
       "perc_aperto": 81.8,

@@ -1,6 +1,6 @@
 {
   "source_id": "agcm",
-  "generated_at": "2026-12-03T14:14:52+00:00",
+  "generated_at": "2026-12-03T18:13:54+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 1141,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-03T13:57:04+00:00",
-    "checked_at": "2026-12-03T13:57:04+00:00",
+    "captured_at": "2026-12-03T17:56:10+00:00",
+    "checked_at": "2026-12-03T17:56:10+00:00",
     "freshness_basis": "source",
     "baseline_value": 756,
     "baseline_date": "2026-11-09",
@@ -40,12 +40,26 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T14:14:52Z",
+    "last_run": "2026-12-03T18:13:54Z",
+    "groups_total": 1086,
+    "groups_checked": 1086,
+    "groups_probed": 5,
+    "groups_reachable": 5,
+    "groups_unreachable": 0,
+    "groups_not_checked": 1081,
+    "groups_blocked": 0,
+    "groups_skipped": 0,
+    "coverage_probed_pct": 0.5,
+    "coverage_status": "partial",
+    "coverage_anomaly": null,
+    "coverage_pct": 0.5,
     "total_scored": 1086,
     "reachable": 5,
     "csv_count": 5,
     "with_csv_schema": 4,
-    "avg_readiness": 1.0,
+    "avg_readiness": 9.8,
+    "readiness_applicable": true,
+    "readiness_basis": "csv_schema",
     "top_items": [
       {
         "name": "agcm/istruttorie-tutela-del-consumatore",
@@ -98,7 +112,6 @@
     "catalog_only": false,
     "probeable_items": 5,
     "reachability_pct": 100.0,
-    "coverage_pct": 100.0,
     "formato_aperto": {
       "score": 10.0,
       "perc_aperto": 100.0,
@@ -119,7 +132,8 @@
     "label": "INVENTORY_CHANGED",
     "score": "changed",
     "triggers": [
-      "inventory_changed"
+      "inventory_changed",
+      "source_check_partial"
     ],
     "next_action": "review inventory changes"
   }

@@ -1,6 +1,6 @@
 {
   "source_id": "inps",
-  "generated_at": "2026-12-03T14:14:52+00:00",
+  "generated_at": "2026-12-03T18:13:54+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 2517,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-03T13:57:04+00:00",
-    "checked_at": "2026-12-03T13:57:04+00:00",
+    "captured_at": "2026-12-03T17:56:10+00:00",
+    "checked_at": "2026-12-03T17:56:10+00:00",
     "freshness_basis": "source",
     "baseline_value": 2499,
     "baseline_date": "2026-07-18",
@@ -56,12 +56,26 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T14:14:52Z",
+    "last_run": "2026-12-03T18:13:54Z",
+    "groups_total": 1814,
+    "groups_checked": 1814,
+    "groups_probed": 1812,
+    "groups_reachable": 1804,
+    "groups_unreachable": 8,
+    "groups_not_checked": 2,
+    "groups_blocked": 0,
+    "groups_skipped": 0,
+    "coverage_probed_pct": 99.9,
+    "coverage_status": "partial",
+    "coverage_anomaly": null,
+    "coverage_pct": 99.9,
     "total_scored": 1814,
-    "reachable": 1805,
+    "reachable": 1804,
     "csv_count": 1812,
-    "with_csv_schema": 1797,
-    "avg_readiness": 9.9,
+    "with_csv_schema": 1800,
+    "avg_readiness": 10.0,
+    "readiness_applicable": true,
+    "readiness_basis": "csv_schema",
     "top_items": [
       {
         "name": "inps/accertato-lordo-programmato-e-consuntivo",
@@ -77,8 +91,8 @@
         "name": "inps/agricoli-autonomi-aziende-per-aliquota-contributiva-categoria-e-reddito",
         "score": 10.0,
         "year_range": [
-          2016,
-          2016
+          2015,
+          2015
         ],
         "format": "csv,json,xls,xml",
         "reachable": true
@@ -87,8 +101,8 @@
         "name": "inps/agricoli-autonomi-aziende-per-aliquota-contributiva-e-area-geografica",
         "score": 10.0,
         "year_range": [
-          2015,
-          2015
+          2016,
+          2016
         ],
         "format": "csv,json,xls,xml",
         "reachable": true
@@ -120,11 +134,10 @@
     "catalog_only": false,
     "probeable_items": 1812,
     "reachability_pct": 99.6,
-    "coverage_pct": 100.0,
     "formato_aperto": {
       "score": 90.0,
       "perc_aperto": 100.0,
-      "perc_reachable": 99.5,
+      "perc_reachable": 99.4,
       "total": 1814,
       "fonte": "source_check"
     }

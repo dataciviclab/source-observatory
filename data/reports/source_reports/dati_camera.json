@@ -1,6 +1,6 @@
 {
   "source_id": "dati_camera",
-  "generated_at": "2026-12-03T14:14:52+00:00",
+  "generated_at": "2026-12-03T18:13:54+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 104,
     "stale_items": 0,
     "method": "sparql_named_graphs",
-    "captured_at": "2026-12-03T13:57:04+00:00",
-    "checked_at": "2026-12-03T13:57:04+00:00",
+    "captured_at": "2026-12-03T17:56:10+00:00",
+    "checked_at": "2026-12-03T17:56:10+00:00",
     "freshness_basis": "source",
     "baseline_value": 104,
     "baseline_date": "2026-04-11",
@@ -39,12 +39,26 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T14:14:52Z",
+    "last_run": "2026-12-03T18:13:54Z",
+    "groups_total": 99,
+    "groups_checked": 99,
+    "groups_probed": 99,
+    "groups_reachable": 99,
+    "groups_unreachable": 0,
+    "groups_not_checked": 0,
+    "groups_blocked": 0,
+    "groups_skipped": 0,
+    "coverage_probed_pct": 100.0,
+    "coverage_status": "full",
+    "coverage_anomaly": null,
+    "coverage_pct": 100.0,
     "total_scored": 99,
     "reachable": 99,
     "csv_count": 0,
     "with_csv_schema": 0,
-    "avg_readiness": 3.0,
+    "avg_readiness": null,
+    "readiness_applicable": false,
+    "readiness_basis": null,
     "top_items": [
       {
         "name": "dati_camera/allegati-discussioni-della-xix-legislatura",
@@ -88,7 +102,6 @@
     "catalog_only": false,
     "probeable_items": 99,
     "reachability_pct": 100.0,
-    "coverage_pct": 100.0,
     "formato_aperto": {
       "score": 90.0,
       "perc_aperto": 100.0,

@@ -1,6 +1,6 @@
 {
   "source_id": "anac",
-  "generated_at": "2026-12-03T14:14:52+00:00",
+  "generated_at": "2026-12-03T18:13:54+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 70,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-03T13:57:04+00:00",
-    "checked_at": "2026-12-03T13:57:04+00:00",
+    "captured_at": "2026-12-03T17:56:10+00:00",
+    "checked_at": "2026-12-03T17:56:10+00:00",
     "freshness_basis": "source",
     "baseline_value": 70,
     "baseline_date": "2026-11-06",
@@ -45,12 +45,26 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T14:14:52Z",
+    "last_run": "2026-12-03T18:13:54Z",
+    "groups_total": 48,
+    "groups_checked": 48,
+    "groups_probed": 47,
+    "groups_reachable": 47,
+    "groups_unreachable": 0,
+    "groups_not_checked": 1,
+    "groups_blocked": 0,
+    "groups_skipped": 0,
+    "coverage_probed_pct": 97.9,
+    "coverage_status": "partial",
+    "coverage_anomaly": null,
+    "coverage_pct": 97.9,
     "total_scored": 48,
     "reachable": 47,
     "csv_count": 47,
     "with_csv_schema": 47,
-    "avg_readiness": 8.3,
+    "avg_readiness": 8.4,
+    "readiness_applicable": true,
+    "readiness_basis": "csv_schema",
     "top_items": [
       {
         "name": "anac/010d0429-7112-4b66-9c76-f43c7b26a1db",
@@ -109,7 +123,6 @@
     "catalog_only": false,
     "probeable_items": 47,
     "reachability_pct": 100.0,
-    "coverage_pct": 100.0,
     "formato_aperto": {
       "score": 90.0,
       "perc_aperto": 100.0,

@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-03T13:57:04+00:00",
+  "captured_at": "2026-12-03T17:56:10+00:00",
   "sources_checked": 41,
   "signals": [
     {
@@ -7,7 +7,7 @@
       "protocol": "ckan",
       "signal_type": "missing_data",
       "result": "regressione",
-      "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%; readiness=0.4",
+      "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
       "metric_value": 5,
       "suggested_action": "verify used items"
     },
@@ -16,7 +16,7 @@
       "protocol": "ckan",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
+      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.8",
       "metric_value": 33,
       "suggested_action": "review inventory changes"
     },
@@ -25,7 +25,7 @@
       "protocol": "ckan",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=1141; probed=1086; reachable=0.5%; readiness=1.0",
+      "detail": "verdict=INVENTORY_CHANGED; items=1141; probed=1086; reachable=0.5%; readiness=9.8",
       "metric_value": 1086,
       "suggested_action": "review inventory changes"
     },
@@ -41,11 +41,11 @@
     {
       "source": "agid",
       "protocol": "ckan",
-      "signal_type": "no signal",
-      "result": "stabile",
-      "detail": "verdict=CATALOG_ONLY; items=27; probed=27; reachable=0.0%",
-      "metric_value": 27,
-      "suggested_action": "nessuna"
+      "signal_type": "missing_data",
+      "result": "regressione",
+      "detail": "verdict=STALE; items=27",
+      "metric_value": 0,
+      "suggested_action": "refresh inventory"
     },
     {
       "source": "aifa",
@@ -61,7 +61,7 @@
       "protocol": "ckan",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=STABLE; items=70; probed=48; reachable=97.9%; readiness=8.3",
+      "detail": "verdict=STABLE; items=70; probed=48; reachable=97.9%; readiness=8.4",
       "metric_value": 48,
       "suggested_action": "nessuna"
     },
@@ -106,7 +106,7 @@
       "protocol": "html",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=18; probed=1; reachable=0.0%; readiness=1.0",
+      "detail": "verdict=INVENTORY_CHANGED; items=18; probed=1; reachable=0.0%",
       "metric_value": 1,
       "suggested_action": "review inventory changes"
     },
@@ -124,7 +124,7 @@
       "protocol": "sparql",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=STABLE; items=104; probed=99; reachable=100.0%; readiness=3.0",
+      "detail": "verdict=STABLE; items=104; probed=99; reachable=100.0%",
       "metric_value": 99,
       "suggested_action": "nessuna"
     },
@@ -133,7 +133,7 @@
       "protocol": "sparql",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=STABLE; items=100; probed=100; reachable=100.0%; readiness=3.0",
+      "detail": "verdict=STABLE; items=100; probed=100; reachable=100.0%",
       "metric_value": 100,
       "suggested_action": "nessuna"
     },
@@ -169,7 +169,7 @@
       "protocol": "ckan",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=STABLE; items=102; probed=7; reachable=57.1%; readiness=5.1",
+      "detail": "verdict=STABLE; items=102; probed=7; reachable=57.1%; readiness=9.0",
       "metric_value": 7,
       "suggested_action": "nessuna"
     },
@@ -178,7 +178,7 @@
       "protocol": "ckan",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=2517; probed=1814; reachable=99.5%; readiness=9.9",
+      "detail": "verdict=INVENTORY_CHANGED; items=2517; probed=1814; reachable=99.4%; readiness=10.0",
       "metric_value": 1814,
       "suggested_action": "review inventory changes"
     },
@@ -187,7 +187,7 @@
       "protocol": "sparql",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=STABLE; items=136; probed=133; reachable=100.0%; readiness=3.0",
+      "detail": "verdict=STABLE; items=136; probed=133; reachable=100.0%",
       "metric_value": 133,
       "suggested_action": "nessuna"
     },
@@ -214,7 +214,7 @@
       "protocol": "ckan",
       "signal_type": "missing_data",
       "result": "regressione",
-      "detail": "verdict=UNREACHABLE; items=83; probed=83; reachable=0.0%; readiness=1.0",
+      "detail": "verdict=UNREACHABLE; items=83; probed=83; reachable=0.0%",
       "metric_value": 83,
       "suggested_action": "verify used items"
     },
@@ -232,7 +232,7 @@
       "protocol": "html",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=STABLE; items=147; probed=11; reachable=81.8%; readiness=8.2",
+      "detail": "verdict=STABLE; items=147; probed=11; reachable=81.8%; readiness=10.0",
       "metric_value": 11,
       "suggested_action": "nessuna"
     },
@@ -268,7 +268,7 @@
       "protocol": "ckan",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=STABLE; items=51; probed=44; reachable=90.9%; readiness=7.3",
+      "detail": "verdict=STABLE; items=51; probed=44; reachable=90.9%; readiness=8.1",
       "metric_value": 44,
       "suggested_action": "nessuna"
     },
@@ -286,7 +286,7 @@
       "protocol": "ckan",
       "signal_type": "missing_data",
       "result": "regressione",
-      "detail": "verdict=UNREACHABLE; items=71; probed=56; reachable=0.0%; readiness=0.9",
+      "detail": "verdict=UNREACHABLE; items=71; probed=56; reachable=0.0%",
       "metric_value": 56,
       "suggested_action": "verify used items"
     },
@@ -304,7 +304,7 @@
       "protocol": "sparql",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=STABLE; items=100; probed=99; reachable=100.0%; readiness=3.0",
+      "detail": "verdict=STABLE; items=100; probed=99; reachable=100.0%",
       "metric_value": 99,
       "suggested_action": "nessuna"
     },
@@ -322,7 +322,7 @@
       "protocol": "html",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=STABLE; items=334; probed=85; reachable=70.6%; readiness=7.1",
+      "detail": "verdict=STABLE; items=334; probed=85; reachable=70.6%; readiness=10.0",
       "metric_value": 85,
       "suggested_action": "nessuna"
     },
@@ -331,7 +331,7 @@
       "protocol": "html",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=402; probed=145; reachable=1.4%; readiness=0.1",
+      "detail": "verdict=INVENTORY_CHANGED; items=402; probed=145; reachable=1.4%; readiness=9.0",
       "metric_value": 145,
       "suggested_action": "review inventory changes"
     },

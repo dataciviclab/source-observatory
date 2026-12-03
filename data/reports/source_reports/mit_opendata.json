@@ -1,6 +1,6 @@
 {
   "source_id": "mit_opendata",
-  "generated_at": "2026-12-03T14:14:52+00:00",
+  "generated_at": "2026-12-03T18:13:54+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 71,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-03T13:57:04+00:00",
-    "checked_at": "2026-12-03T13:57:04+00:00",
+    "captured_at": "2026-12-03T17:56:10+00:00",
+    "checked_at": "2026-12-03T17:56:10+00:00",
     "freshness_basis": "source",
     "baseline_value": 70,
     "baseline_date": "2026-06-22",
@@ -56,12 +56,26 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T14:14:52Z",
+    "last_run": "2026-12-03T18:13:54Z",
+    "groups_total": 56,
+    "groups_checked": 56,
+    "groups_probed": 46,
+    "groups_reachable": 0,
+    "groups_unreachable": 46,
+    "groups_not_checked": 10,
+    "groups_blocked": 0,
+    "groups_skipped": 0,
+    "coverage_probed_pct": 82.1,
+    "coverage_status": "partial",
+    "coverage_anomaly": null,
+    "coverage_pct": 82.1,
     "total_scored": 56,
     "reachable": 0,
     "csv_count": 46,
     "with_csv_schema": 0,
-    "avg_readiness": 0.9,
+    "avg_readiness": null,
+    "readiness_applicable": false,
+    "readiness_basis": null,
     "top_items": [
       {
         "name": "mit_opendata/72d632e5-56d9-4d00-810e-89c24002943f",
@@ -105,7 +119,6 @@
     "catalog_only": false,
     "probeable_items": 46,
     "reachability_pct": 0.0,
-    "coverage_pct": 100.0,
     "formato_aperto": {
       "score": 10.0,
       "perc_aperto": 87.5,
