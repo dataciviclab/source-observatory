@@ -76,7 +76,7 @@ def test_ci_egress_probe(name: str, kind: str, url: str) -> None:
         except (ValueError, KeyError, TypeError):
             extra = " count=n/a"
     if kind == "html" and status == 200:
-        from toolkit.scout.link_extractor import extract_data_links
+        from lab_connectors.discovery.links import extract_data_links
 
         extra = f" links={len(extract_data_links(url, text))}"
 
