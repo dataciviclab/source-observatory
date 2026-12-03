@@ -584,7 +584,7 @@ def main() -> None:
             report["sources"][source_id] = {
                 "status": "error",
                 "protocol": source_cfg.get("protocol"),
-                "error": f"{source_id}: fetch fallito ({first.get('http_code') or 'no status'})",
+                "error": f"{source_id}: {first.get('error') or 'fetch fallito'}",
                 "method": (summary or {}).get("method")
                 or source_cfg.get("catalog_baseline", {}).get("method"),
                 "collection_status": "error",
@@ -734,7 +734,11 @@ def main() -> None:
         else:
             status = "OK"
             note = f"{len(rows_count)} items" if rows_count else "empty"
-            if not rows_count and _robots_blocked(_summary):
+            fetch_errors = (_summary or {}).get("fetch_errors") or []
+            if not rows_count and fetch_errors:
+                status = "ERROR"
+                note = f"fetch fallito ({fetch_errors[0].get('http_code') or fetch_errors[0].get('error')})"
+            elif not rows_count and _robots_blocked(_summary):
                 status = "ROBOTS"
                 note = "robots.txt blocca tutte le pagine; righe preservate"
             elif not rows_count and _has_previous_rows(existing_df, source_id):

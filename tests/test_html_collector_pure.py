@@ -476,3 +476,36 @@ def test_scan_area_pages_records_page_stats(monkeypatch):
     assert len(rows) == 1
     assert params["pages"][0]["links"] == 1
     assert params["pages"][0]["content_length"] > 0
+
+
+def test_scan_area_pages_records_http_403_response(monkeypatch):
+    """Un 403 reale (response presente, err=None) è un fetch fallito, non una pagina vuota."""
+    from lab_connectors.http.types import HttpResult
+
+    from scripts.collectors.html import _scan_area_pages
+
+    class FakeResp:
+        status_code = 403
+        text = "Forbidden"
+        headers: dict = {}
+
+    class FakeClient:
+        def __init__(self, **kw):
+            pass
+
+        def get(self, url, **kw):
+            return HttpResult(response=FakeResp(), err=None)
+
+    monkeypatch.setattr("scripts.collectors.html.HttpClient", FakeClient)
+    monkeypatch.setattr("scripts.collectors.html.time.sleep", lambda s: None)
+
+    rows, params = _scan_area_pages(
+        ["https://ex.it/open-data"],
+        None,
+        "demo",
+        "https://ex.it/open-data",
+    )
+
+    assert rows == []
+    assert params["fetch_errors"][0]["http_code"] == 403
+    assert params["fetch_errors"][0]["error"] == "HTTP 403"

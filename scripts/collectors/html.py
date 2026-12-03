@@ -557,11 +557,14 @@ def _fetch_error(url: str, result: Any) -> dict[str, Any]:
     """Dettaglio di un fetch fallito: status, errore e URL."""
     response = getattr(result, "response", None)
     err = getattr(result, "err", None)
-    return {
-        "url": url,
-        "http_code": getattr(response, "status_code", None),
-        "error": str(err) if err is not None else "no response",
-    }
+    status = getattr(response, "status_code", None)
+    if err is not None:
+        error = str(err)
+    elif response is not None:
+        error = f"HTTP {status}"
+    else:
+        error = "no response"
+    return {"url": url, "http_code": status, "error": error}
 
 
 def _page_stat(url: str, result: Any, links: int) -> dict[str, Any]:
@@ -637,6 +640,10 @@ def _scan_area_pages(
             if not result.is_ok or result.response is None:
                 fetch_errors.append(_fetch_error(area_url, result))
                 break
+            status = getattr(result.response, "status_code", None)
+            if status in {401, 403, 407, 429} or (status is not None and status >= 500):
+                fetch_errors.append(_fetch_error(area_url, result))
+                break
             page_meta[area_url] = _extract_page_meta(result.response.text)
             links = extract_data_links(area_url, result.response.text)
             page_stats.append(_page_stat(area_url, result, len(links)))
@@ -662,6 +669,10 @@ def _scan_area_pages(
             client = HttpClient(timeout=15, user_agent=user_agent)
             result = client.get(area_url)
             if not result.is_ok or result.response is None:
+                fetch_errors.append(_fetch_error(area_url, result))
+                continue
+            status = getattr(result.response, "status_code", None)
+            if status is not None and status >= 400:
                 fetch_errors.append(_fetch_error(area_url, result))
                 continue
             page_meta[area_url] = _extract_page_meta(result.response.text)
