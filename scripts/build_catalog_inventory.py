@@ -26,12 +26,13 @@ from scripts._constants import (
 from scripts.collectors import supported_protocols
 from scripts.collectors.base import inventory_cfg, now_utc_iso
 from scripts.collectors.ckan import (
-    collect as _collect_ckan_inventory,
-)
-from scripts.collectors.ckan import (
+    CkanScopeError,
     collect_ckan_inventory_via_package_list,
     collect_ckan_inventory_via_package_show_sample,
     collect_ckan_inventory_via_search,
+)
+from scripts.collectors.ckan import (
+    collect as _collect_ckan_inventory,
 )
 from scripts.collectors.sdmx import collect as _collect_sdmx_inventory
 from scripts.collectors.sparql import collect as _collect_sparql_inventory
@@ -163,6 +164,34 @@ def _stale_rows(
         list[dict[str, Any]],
         preserve_previous(existing_df, source_id, reason).to_dict(orient="records"),
     )
+
+
+def _previous_rows_unattributable(
+    existing_df: pd.DataFrame | None,
+    source_id: str,
+    source_cfg: dict[str, Any],
+) -> bool:
+    """True se le righe precedenti non sono attribuibili alla fonte.
+
+    Su ``CkanScopeError`` lo scope non è verificabile: restano in quarantena
+    le righe raccolte con un fallback non verificato, o legacy senza scope su
+    un endpoint che richiede ``fq`` (aggregatore). Le righe esplicite restano
+    visibili come stale: è il caso ADM.
+    """
+    if existing_df is None or "source_id" not in existing_df.columns:
+        return False
+    rows = existing_df[existing_df["source_id"] == source_id]
+    if rows.empty:
+        return False
+    scope = rows["scope_status"] if "scope_status" in rows.columns else None
+    fallback = rows["fallback_used"] if "fallback_used" in rows.columns else None
+    if scope is not None and fallback is not None:
+        unverified = (scope.fillna("") != "explicit") & (fallback.fillna(False).astype(bool))
+        if bool(unverified.any()):
+            return True
+    if scope is None or bool(scope.fillna("").eq("").all()):
+        return bool((source_cfg.get("inventory") or {}).get("fq"))
+    return False
 
 
 def _has_previous_rows(existing_df: pd.DataFrame | None, source_id: str) -> bool:
@@ -487,7 +516,13 @@ def main() -> None:
                 "collection_status": "error",
                 "collect_seconds": round(max(0.0, source_timing.get(source_id, 0.0)), 1),
             }
-            stale_reason = stale_reason_from_exception(err)
+            if isinstance(err, CkanScopeError) and _previous_rows_unattributable(
+                existing_df, source_id, source_cfg
+            ):
+                # Scope non verificabile su righe non attribuibili: quarantena H1.
+                stale_reason = STALE_REASON_UNSCOPED_FALLBACK
+            else:
+                stale_reason = stale_reason_from_exception(err)
             all_rows.extend(_stale_rows(existing_df, source_id, stale_reason))
             continue
 
