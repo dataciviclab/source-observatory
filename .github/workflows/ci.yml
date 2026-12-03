@@ -27,6 +27,9 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
+    env:
+      # Il probe egress deve usare lo stesso fallback dell'observatory.
+      BLOCKED_SOURCE_PROXY: ${{ vars.BLOCKED_SOURCE_PROXY }}
 
     steps:
       - uses: actions/checkout@v7
