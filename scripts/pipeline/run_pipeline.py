@@ -69,8 +69,16 @@ def load_inventory(path: Path, source_ids: list[str] | None = None) -> pd.DataFr
             .isin({STALE_REASON_NOT_CATALOG_WATCH, STALE_REASON_UNSCOPED_FALLBACK})
         )
         if excluded.any():
-            print(f"   Escluse {int(excluded.sum())} righe stale/quarantinate")
+            print(f"   Escluse {int(excluded.sum())} righe quarantinate")
             df = df[~excluded]
+
+    # Le righe stale descrivono l'ultimo dato buono, non lo stato attuale:
+    # non si validano finché un collect riuscito non le riporta active.
+    if "source_status" in df.columns:
+        stale = df["source_status"].fillna("").eq("stale")
+        if stale.any():
+            print(f"   Escluse {int(stale.sum())} righe stale (non validate)")
+            df = df[~stale]
 
     if source_ids:
         df = df[df["source_id"].isin(source_ids)]

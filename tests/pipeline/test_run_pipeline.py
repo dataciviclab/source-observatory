@@ -364,6 +364,22 @@ def test_load_inventory_drops_not_catalog_watch_rows(tmp_path):
     assert sorted(df["source_id"]) == ["aci", "anac"]
 
 
+def test_load_inventory_drops_stale_rows(tmp_path):
+    """Le righe stale non si validano: descrivono l'ultimo dato buono."""
+    from scripts.pipeline.run_pipeline import load_inventory
+
+    inventory = tmp_path / "inv.parquet"
+    pd.DataFrame(
+        [
+            {"source_id": "aci", "dataset_group": "a", "source_status": "active"},
+            {"source_id": "opencoesione", "dataset_group": "b", "source_status": "stale"},
+        ]
+    ).to_parquet(inventory, index=False)
+
+    df = load_inventory(inventory)
+    assert df["source_id"].tolist() == ["aci"]
+
+
 def test_write_output_nan_blocked_not_counted(tmp_path):
     """NaN su `blocked` (righe senza probe) non deve contare come bloccato."""
     from scripts.pipeline.run_pipeline import write_output
