@@ -122,15 +122,37 @@
         "last_run": { "type": ["string", "null"] },
         "total_scored": { "type": "integer", "minimum": 0 },
         "reachable": { "type": "integer", "minimum": 0 },
+        "groups_total": { "type": "integer", "minimum": 0 },
+        "groups_checked": { "type": "integer", "minimum": 0 },
+        "groups_probed": { "type": "integer", "minimum": 0 },
+        "groups_reachable": { "type": "integer", "minimum": 0 },
+        "groups_unreachable": { "type": "integer", "minimum": 0 },
+        "groups_not_checked": { "type": "integer", "minimum": 0 },
+        "groups_blocked": { "type": "integer", "minimum": 0 },
+        "groups_skipped": { "type": "integer", "minimum": 0 },
         "csv_count": { "type": "integer", "minimum": 0 },
         "with_csv_schema": { "type": "integer", "minimum": 0 },
         "avg_readiness": { "type": ["number", "null"] },
+        "readiness_applicable": { "type": "boolean" },
+        "readiness_basis": {
+          "type": ["string", "null"],
+          "enum": ["csv_schema", null]
+        },
         "not_checked_non_csv": { "type": "integer", "minimum": 0 },
         "validation_skipped": { "type": "integer", "minimum": 0 },
         "catalog_only": { "type": "boolean" },
         "probeable_items": { "type": "integer", "minimum": 0 },
         "reachability_pct": { "type": ["number", "null"] },
-        "coverage_pct": { "type": ["number", "null"] },
+        "coverage_probed_pct": { "type": ["number", "null"] },
+        "coverage_items_pct": { "type": ["number", "null"] },
+        "coverage_status": {
+          "type": "string",
+          "enum": ["full", "partial", "none", "not_applicable", "unknown_denominator"]
+        },
+        "coverage_pct": {
+          "type": ["number", "null"],
+          "description": "Alias legacy di coverage_probed_pct (un ciclo)."
+        },
         "top_items": {
           "type": "array",
           "items": {
