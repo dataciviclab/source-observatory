@@ -24,7 +24,7 @@ from typing import Any
 
 def _coverage_status(
     *,
-    groups_total: int,
+    groups_total: int | None,
     groups_checked: int,
     groups_probed: int,
     catalog_only: bool,
@@ -151,7 +151,12 @@ def aggregate_source_check(results: list[dict]) -> dict:
 
     formats = Counter(r.get("format") or "?" for r in active)
     csv_count = sum(1 for r in active if r.get("format") and "csv" in r.get("format", "").lower())
-    with_schema = [r for r in active if r.get("columns") or (r.get("num_columns") or 0) > 0]
+    with_schema = [
+        r
+        for r in active
+        if "csv" in str(r.get("format") or "").lower()
+        and (r.get("columns") or (r.get("num_columns") or 0) > 0)
+    ]
     readiness_applicable = bool(with_schema)
 
     # Readiness solo su righe con schema CSV: gli altri formati non sono
@@ -565,14 +570,16 @@ def build_report(
     groups_blocked = sc_agg["blocked_items"]
     groups_skipped = sc_agg["validation_skipped"]
     groups_probed = max(0, groups_checked - groups_not_checked - groups_blocked - groups_skipped)
-    groups_total = total_groups or groups_checked
+    groups_total = total_groups if total_groups is not None else None
     groups_reachable = sc_agg["reachable"]
-    items_total = len(rows)
-    items_covered = sum(
-        int(r.get("dataset_group_size") or 0) for r in results if not r.get("validation_skipped")
-    )
-    coverage_probed_pct = round(groups_probed / groups_total * 100, 1) if groups_total else None
-    coverage_items_pct = round(items_covered / items_total * 100, 1) if items_total else None
+    coverage_anomaly = None
+    if not groups_total:
+        coverage_probed_pct = None
+    else:
+        coverage_probed_pct = round(groups_probed / groups_total * 100, 1)
+        if coverage_probed_pct > 100:
+            coverage_anomaly = "probed_gt_total"
+            coverage_probed_pct = 100.0
     coverage_status = _coverage_status(
         groups_total=groups_total,
         groups_checked=groups_checked,
@@ -591,8 +598,8 @@ def build_report(
         "groups_blocked": groups_blocked,
         "groups_skipped": groups_skipped,
         "coverage_probed_pct": coverage_probed_pct,
-        "coverage_items_pct": coverage_items_pct,
         "coverage_status": coverage_status,
+        "coverage_anomaly": coverage_anomaly,
         # Alias legacy per un ciclo: ora è la copertura probed, non checked.
         "coverage_pct": coverage_probed_pct,
         "total_scored": groups_checked,

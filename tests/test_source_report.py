@@ -736,3 +736,37 @@ def test_coverage_exclusions() -> None:
     assert sc["groups_probed"] == 5
     assert sc["coverage_probed_pct"] == 50.0
     assert sc["reachability_pct"] == 100.0
+
+
+@pytest.mark.pure_unit
+def test_coverage_unknown_denominator_with_results() -> None:
+    """Senza groups_total non si inventa il denominatore dal numeratore."""
+    sc = _report_with(None, _results(5))["source_check"]
+    assert sc["coverage_probed_pct"] is None
+    assert sc["coverage_status"] == "unknown_denominator"
+
+
+@pytest.mark.pure_unit
+def test_coverage_clamped_when_probed_exceeds_total() -> None:
+    sc = _report_with(3, _results(5))["source_check"]
+    assert sc["coverage_probed_pct"] == 100.0
+    assert sc["coverage_anomaly"] == "probed_gt_total"
+    assert sc["coverage_status"] == "full"
+
+
+@pytest.mark.pure_unit
+def test_readiness_ignores_non_csv_with_columns() -> None:
+    """Un formato non CSV con columns non deve entrare nella media readiness."""
+    results = [
+        {
+            "dataset_group": "g1",
+            "reachable": True,
+            "readiness_score": 9,
+            "format": "SPARQL",
+            "columns": ["s", "p"],
+            "num_columns": 2,
+        }
+    ]
+    sc = _report_with(1, results)["source_check"]
+    assert sc["readiness_applicable"] is False
+    assert sc["avg_readiness"] is None
