@@ -772,3 +772,46 @@ class TestCkanScopeSafety:
         assert result == rows
         assert warning is not None
         assert warning["type"] == "package_list_primary"
+
+
+def test_force_proxy_forwarded_to_package_search(monkeypatch):
+    """`inventory.force_proxy` instrada package_search su BLOCKED_SOURCE_PROXY."""
+    from scripts.collectors import ckan as ckan_module
+
+    captured: list[dict | None] = []
+
+    def fake_ckan_get_json(url, **kw):
+        captured.append(kw.get("proxies"))
+        return {
+            "success": True,
+            "result": {
+                "results": [
+                    {
+                        "id": "x",
+                        "name": "x",
+                        "title": "X",
+                        "organization": {"title": "Org"},
+                        "tags": [],
+                        "notes": "",
+                        "resources": [],
+                        "metadata_modified": "2026-01-01",
+                        "license_id": "cc-by",
+                    }
+                ]
+            },
+        }
+
+    monkeypatch.setenv("BLOCKED_SOURCE_PROXY", "http://proxy.test:8888")
+    monkeypatch.setattr(ckan_module, "ckan_get_json", fake_ckan_get_json)
+
+    rows = ckan_module.collect_ckan_inventory_via_search(
+        source_id="mur",
+        source_cfg={
+            "base_url": "https://x/api/3/action/package_list",
+            "inventory": {"force_proxy": True, "package_search_page_size": 10},
+        },
+        captured_at="2026-12-03T00:00:00+00:00",
+    )
+
+    assert len(rows) == 1
+    assert captured[0] == {"http": "http://proxy.test:8888", "https": "http://proxy.test:8888"}

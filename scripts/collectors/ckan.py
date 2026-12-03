@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any
 
@@ -77,6 +78,19 @@ def ckan_action_endpoint(base_url: str, action: str) -> str:
         return f"{root}/{action}"
     # Nessun path API rilevato — aggiunge il path standard CKAN
     return f"{endpoint}/api/3/action/{action}"
+
+
+def _source_proxies(inv: dict[str, Any]) -> dict[str, str] | None:
+    """Proxy esplicito per una fonte con ``inventory.force_proxy``.
+
+    Il fallback standard di HttpClient scatta solo su 403/407. Alcune fonti
+    (MUR) sono irraggiungibili dall'egress CI per timeout di connessione:
+    ``force_proxy`` le instrada sempre su ``BLOCKED_SOURCE_PROXY``.
+    """
+    if not inv.get("force_proxy"):
+        return None
+    url = os.environ.get("BLOCKED_SOURCE_PROXY")
+    return {"http": url, "https": url} if url else None
 
 
 def ckan_get_json(url: str, **kwargs: Any) -> dict[str, Any]:
@@ -479,6 +493,7 @@ def collect_ckan_inventory_via_search(
     page_size = int(inv.get("package_search_page_size", DEFAULT_SEARCH_PAGE_SIZE))
     timeout = int(inv.get("package_search_timeout", DEFAULT_SEARCH_TIMEOUT))
     min_page_size = inv.get("package_search_min_page_size", DEFAULT_SEARCH_MIN_PAGE_SIZE)
+    proxies = _source_proxies(inv)
 
     if client is None or getattr(client, "timeout", timeout) != timeout:
         # Un client condiviso con timeout diverso verrebbe sostituito a ogni
@@ -504,6 +519,7 @@ def collect_ckan_inventory_via_search(
                 client=client,
                 params=_ckan_search_params(source_cfg, page_size=used, start=start),
                 timeout=timeout,
+                proxies=proxies,
             )
         except Exception as exc:  # noqa: BLE001 — classificato subito sotto
             if _is_transient_error(exc) and sizer.on_transient_failure():
