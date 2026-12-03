@@ -457,8 +457,11 @@ mur_ustat:
   inventory:
     # L'host è lento dall'egress CI: il timeout HTTP è 60s di default e il
     # batch lo uccideva a 45s. 120s HTTP, 180s per la fonte.
+    # force_proxy: dall'egress del runner la connessione diretta va in timeout;
+    # il proxy raggiunge MUR in <1s.
     timeout: 180
     package_search_timeout: 120
+    force_proxy: true
   last_probed: '2026-12-03'
   catalog_baseline:
     captured_at: '2026-11-06'
