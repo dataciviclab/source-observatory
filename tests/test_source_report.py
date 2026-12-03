@@ -798,3 +798,40 @@ def test_has_schema_with_numpy_columns() -> None:
     sc = _report_with(2, results)["source_check"]
     assert sc["readiness_applicable"] is True
     assert sc["avg_readiness"] == 8.0
+
+
+@pytest.mark.contract
+def test_build_report_reads_columns_from_parquet(tmp_path) -> None:
+    """Il giro reale parquet→pandas→build_report deve gestire columns ndarray."""
+    import pandas as pd
+
+    path = tmp_path / "validated.parquet"
+    pd.DataFrame(
+        [
+            {
+                "dataset_group": "src/g1",
+                "source_id": "src",
+                "reachable": True,
+                "readiness_score": 8,
+                "format": "csv",
+                "columns": ["a", "b"],
+                "num_columns": 2,
+            }
+        ]
+    ).to_parquet(path, index=False)
+
+    results = pd.read_parquet(path).to_dict("records")
+    assert type(results[0]["columns"]).__name__ == "ndarray"
+
+    report = build_report(
+        source_id="src",
+        cfg={"source_kind": "catalog", "protocol": "ckan", "base_url": "https://ex.it"},
+        radar_result={},
+        rows=[{"item_id": "1", "format": "CSV"}],
+        captured_at="2026-12-03T11:00:00+00:00",
+        results=results,
+        total_groups=1,
+    )
+
+    assert report["source_check"]["readiness_applicable"] is True
+    assert report["source_check"]["avg_readiness"] == 8.0
