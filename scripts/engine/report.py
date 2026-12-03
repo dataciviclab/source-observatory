@@ -19,7 +19,7 @@ import math
 import time
 from collections import Counter
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, cast
 
 
 def _coverage_status(
@@ -40,6 +40,27 @@ def _coverage_status(
     if groups_probed >= groups_total:
         return "full"
     return "partial"
+
+
+def _has_schema(row: dict) -> bool:
+    """True se la riga ha uno schema tabellare, senza truthiness su array NumPy.
+
+    ``columns`` nel parquet reale è un array (pandas/NumPy): ``value or ...``
+    solleva "truth value of an array is ambiguous". Si usa la lunghezza.
+    """
+    num = row.get("num_columns")
+    if not _is_missing(num):
+        try:
+            return int(cast(Any, num)) > 0
+        except (TypeError, ValueError):
+            pass
+    cols = row.get("columns")
+    if _is_missing(cols):
+        return False
+    try:
+        return len(cast(Any, cols)) > 0
+    except TypeError:
+        return False
 
 
 def _is_missing(value: Any) -> bool:
@@ -152,10 +173,7 @@ def aggregate_source_check(results: list[dict]) -> dict:
     formats = Counter(r.get("format") or "?" for r in active)
     csv_count = sum(1 for r in active if r.get("format") and "csv" in r.get("format", "").lower())
     with_schema = [
-        r
-        for r in active
-        if "csv" in str(r.get("format") or "").lower()
-        and (r.get("columns") or (r.get("num_columns") or 0) > 0)
+        r for r in active if "csv" in str(r.get("format") or "").lower() and _has_schema(r)
     ]
     readiness_applicable = bool(with_schema)
 
