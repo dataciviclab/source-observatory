@@ -1,6 +1,6 @@
 {
   "source_id": "ispra_linked_data",
-  "generated_at": "2026-12-03T12:15:48+00:00",
+  "generated_at": "2026-12-03T14:14:52+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 136,
     "stale_items": 0,
     "method": "sparql_named_graphs",
-    "captured_at": "2026-12-03T12:00:15+00:00",
-    "checked_at": "2026-12-03T12:00:15+00:00",
+    "captured_at": "2026-12-03T13:57:04+00:00",
+    "checked_at": "2026-12-03T13:57:04+00:00",
     "freshness_basis": "source",
     "baseline_value": 66,
     "baseline_date": "2026-04-11",
@@ -39,7 +39,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T12:15:48Z",
+    "last_run": "2026-12-03T14:14:52Z",
     "total_scored": 133,
     "reachable": 133,
     "csv_count": 0,

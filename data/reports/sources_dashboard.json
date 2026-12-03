@@ -1,15 +1,14 @@
 {
-  "generated_at": "2026-12-03T12:15:48+00:00",
+  "generated_at": "2026-12-03T14:14:52+00:00",
   "report_version": 2,
   "total_sources": 41,
   "summary": {
     "by_verdict": {
       "UNREACHABLE": 3,
-      "NO_DATA": 3,
-      "INVENTORY_CHANGED": 6,
+      "INVENTORY_CHANGED": 8,
       "HEALTH_ONLY": 12,
       "CATALOG_ONLY": 2,
-      "STABLE": 12,
+      "STABLE": 13,
       "NOT_PROBEABLE": 1,
       "STALE": 2
     },
@@ -20,10 +19,10 @@
       "rest": 2,
       "sdmx": 1
     },
-    "tot_inventory_items": 11988,
-    "tot_scored_items": 8142,
-    "tot_reachable": 2884,
-    "tot_csv_count": 2825,
+    "tot_inventory_items": 15620,
+    "tot_scored_items": 8103,
+    "tot_reachable": 2945,
+    "tot_csv_count": 2652,
     "tot_datasets_in_use": 299
   },
   "sources": [
@@ -42,8 +41,8 @@
       "datasets_in_use": 10,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -51,19 +50,19 @@
       "name": "ADM — Open Data",
       "protocol": "ckan",
       "radar": "GREEN",
-      "inventory_items": 0,
-      "scored_items": 0,
-      "reachable": 0,
-      "csv_count": 0,
-      "avg_readiness": null,
-      "reachability_pct": null,
-      "coverage_pct": null,
+      "inventory_items": 33,
+      "scored_items": 33,
+      "reachable": 33,
+      "csv_count": 33,
+      "avg_readiness": 9.9,
+      "reachability_pct": 100.0,
+      "coverage_pct": 100.0,
       "datasets_in_use": 1,
-      "verdict": "NO_DATA",
-      "verdict_score": "no_data",
-      "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
-      "freshness_hours": null
+      "verdict": "INVENTORY_CHANGED",
+      "verdict_score": "changed",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
+      "freshness_hours": 0.3
     },
     {
       "source_id": "agcm",
@@ -80,8 +79,8 @@
       "datasets_in_use": 0,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -100,7 +99,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": null
     },
     {
@@ -118,8 +117,8 @@
       "datasets_in_use": 9,
       "verdict": "CATALOG_ONLY",
       "verdict_score": "catalog_only",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -137,8 +136,8 @@
       "datasets_in_use": 1,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -146,19 +145,19 @@
       "name": "ANAC — Open Data",
       "protocol": "ckan",
       "radar": "YELLOW",
-      "inventory_items": 0,
-      "scored_items": 0,
-      "reachable": 0,
-      "csv_count": 0,
-      "avg_readiness": null,
-      "reachability_pct": null,
-      "coverage_pct": null,
+      "inventory_items": 70,
+      "scored_items": 48,
+      "reachable": 47,
+      "csv_count": 47,
+      "avg_readiness": 8.3,
+      "reachability_pct": 100.0,
+      "coverage_pct": 100.0,
       "datasets_in_use": 15,
-      "verdict": "NO_DATA",
-      "verdict_score": "no_data",
-      "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
-      "freshness_hours": null
+      "verdict": "STABLE",
+      "verdict_score": "stable",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
+      "freshness_hours": 0.3
     },
     {
       "source_id": "arera",
@@ -176,7 +175,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": null
     },
     {
@@ -194,8 +193,8 @@
       "datasets_in_use": 1,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -213,8 +212,8 @@
       "datasets_in_use": 10,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -232,8 +231,8 @@
       "datasets_in_use": 5,
       "verdict": "NOT_PROBEABLE",
       "verdict_score": "not_probeable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -251,8 +250,8 @@
       "datasets_in_use": 0,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -271,7 +270,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": null
     },
     {
@@ -289,8 +288,8 @@
       "datasets_in_use": 18,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -308,8 +307,8 @@
       "datasets_in_use": 11,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -328,7 +327,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": null
     },
     {
@@ -346,8 +345,8 @@
       "datasets_in_use": 17,
       "verdict": "CATALOG_ONLY",
       "verdict_score": "catalog_only",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -366,7 +365,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": null
     },
     {
@@ -384,8 +383,8 @@
       "datasets_in_use": 1,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -395,16 +394,16 @@
       "radar": "GREEN",
       "inventory_items": 2517,
       "scored_items": 1814,
-      "reachable": 1796,
+      "reachable": 1805,
       "csv_count": 1812,
       "avg_readiness": 9.9,
-      "reachability_pct": 99.1,
+      "reachability_pct": 99.6,
       "coverage_pct": 100.0,
       "datasets_in_use": 21,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -422,8 +421,8 @@
       "datasets_in_use": 23,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -442,7 +441,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": null
     },
     {
@@ -460,8 +459,8 @@
       "datasets_in_use": 11,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -479,8 +478,8 @@
       "datasets_in_use": 2,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -499,7 +498,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": null
     },
     {
@@ -517,8 +516,8 @@
       "datasets_in_use": 18,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -536,8 +535,8 @@
       "datasets_in_use": 7,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -555,8 +554,8 @@
       "datasets_in_use": 2,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -575,7 +574,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": null
     },
     {
@@ -593,8 +592,8 @@
       "datasets_in_use": 6,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -613,7 +612,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": null
     },
     {
@@ -631,8 +630,8 @@
       "datasets_in_use": 3,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -641,18 +640,18 @@
       "protocol": "ckan",
       "radar": "YELLOW",
       "inventory_items": 70,
-      "scored_items": 17,
+      "scored_items": 0,
       "reachable": 0,
-      "csv_count": 17,
-      "avg_readiness": 1.0,
-      "reachability_pct": 0.0,
-      "coverage_pct": 100.0,
+      "csv_count": 0,
+      "avg_readiness": null,
+      "reachability_pct": null,
+      "coverage_pct": null,
       "datasets_in_use": 18,
       "verdict": "STALE",
       "verdict_score": "stale",
       "last_inventory": "2026-11-02T11:26:46+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
-      "freshness_hours": 744.8
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
+      "freshness_hours": 746.8
     },
     {
       "source_id": "noipa_sparql",
@@ -669,8 +668,8 @@
       "datasets_in_use": 6,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -678,7 +677,7 @@
       "name": "OpenBDAP — Ragioneria Generale dello Stato",
       "protocol": "ckan",
       "radar": "YELLOW",
-      "inventory_items": 0,
+      "inventory_items": 3688,
       "scored_items": 0,
       "reachable": 0,
       "csv_count": 0,
@@ -686,11 +685,11 @@
       "reachability_pct": null,
       "coverage_pct": null,
       "datasets_in_use": 25,
-      "verdict": "NO_DATA",
-      "verdict_score": "no_data",
-      "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
-      "freshness_hours": null
+      "verdict": "STALE",
+      "verdict_score": "stale",
+      "last_inventory": "2026-11-30T13:59:49+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
+      "freshness_hours": 72.3
     },
     {
       "source_id": "opencivitas",
@@ -707,8 +706,8 @@
       "datasets_in_use": 7,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -716,19 +715,19 @@
       "name": "OpenCoesione",
       "protocol": "html",
       "radar": "YELLOW",
-      "inventory_items": 561,
-      "scored_items": 248,
-      "reachable": 30,
-      "csv_count": 238,
-      "avg_readiness": 1.0,
-      "reachability_pct": 12.6,
+      "inventory_items": 402,
+      "scored_items": 145,
+      "reachable": 2,
+      "csv_count": 2,
+      "avg_readiness": 0.1,
+      "reachability_pct": 100.0,
       "coverage_pct": 100.0,
       "datasets_in_use": 8,
-      "verdict": "STALE",
-      "verdict_score": "stale",
-      "last_inventory": "2026-11-09T11:49:40+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
-      "freshness_hours": 576.4
+      "verdict": "INVENTORY_CHANGED",
+      "verdict_score": "changed",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
+      "freshness_hours": 0.3
     },
     {
       "source_id": "openga",
@@ -745,8 +744,8 @@
       "datasets_in_use": 11,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-03T12:00:15+00:00",
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory": "2026-12-03T13:57:04+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": 0.3
     },
     {
@@ -765,7 +764,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": null
     },
     {
@@ -784,7 +783,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": null
     },
     {
@@ -803,7 +802,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-03T12:00:15+00:00",
+      "last_inventory_run": "2026-12-03T13:57:04+00:00",
       "freshness_hours": null
     }
   ]

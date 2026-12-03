@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-03T12:00:15+00:00",
+  "captured_at": "2026-12-03T13:57:04+00:00",
   "sources_checked": 41,
   "signals": [
     {
@@ -14,11 +14,11 @@
     {
       "source": "adm_opendata",
       "protocol": "ckan",
-      "signal_type": "missing_data",
-      "result": "regressione",
-      "detail": "verdict=NO_DATA",
-      "metric_value": 0,
-      "suggested_action": "run inventory/validate"
+      "signal_type": "inventory change",
+      "result": "inventory change",
+      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
+      "metric_value": 33,
+      "suggested_action": "review inventory changes"
     },
     {
       "source": "agcm",
@@ -59,11 +59,11 @@
     {
       "source": "anac",
       "protocol": "ckan",
-      "signal_type": "missing_data",
-      "result": "regressione",
-      "detail": "verdict=NO_DATA",
-      "metric_value": 0,
-      "suggested_action": "run inventory/validate"
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=STABLE; items=70; probed=48; reachable=97.9%; readiness=8.3",
+      "metric_value": 48,
+      "suggested_action": "nessuna"
     },
     {
       "source": "arera",
@@ -178,7 +178,7 @@
       "protocol": "ckan",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=2517; probed=1814; reachable=99.0%; readiness=9.9",
+      "detail": "verdict=INVENTORY_CHANGED; items=2517; probed=1814; reachable=99.5%; readiness=9.9",
       "metric_value": 1814,
       "suggested_action": "review inventory changes"
     },
@@ -295,8 +295,8 @@
       "protocol": "ckan",
       "signal_type": "missing_data",
       "result": "regressione",
-      "detail": "verdict=STALE; items=70; probed=17; reachable=0.0%; readiness=1.0",
-      "metric_value": 17,
+      "detail": "verdict=STALE; items=70",
+      "metric_value": 0,
       "suggested_action": "refresh inventory"
     },
     {
@@ -313,9 +313,9 @@
       "protocol": "ckan",
       "signal_type": "missing_data",
       "result": "regressione",
-      "detail": "verdict=NO_DATA",
+      "detail": "verdict=STALE; items=3688",
       "metric_value": 0,
-      "suggested_action": "run inventory/validate"
+      "suggested_action": "refresh inventory"
     },
     {
       "source": "opencivitas",
@@ -329,11 +329,11 @@
     {
       "source": "opencoesione",
       "protocol": "html",
-      "signal_type": "missing_data",
-      "result": "regressione",
-      "detail": "verdict=STALE; items=561; probed=248; reachable=12.1%; readiness=1.0",
-      "metric_value": 248,
-      "suggested_action": "refresh inventory"
+      "signal_type": "inventory change",
+      "result": "inventory change",
+      "detail": "verdict=INVENTORY_CHANGED; items=402; probed=145; reachable=1.4%; readiness=0.1",
+      "metric_value": 145,
+      "suggested_action": "review inventory changes"
     },
     {
       "source": "openga",

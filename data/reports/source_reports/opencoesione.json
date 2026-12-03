@@ -1,6 +1,6 @@
 {
   "source_id": "opencoesione",
-  "generated_at": "2026-12-03T12:15:48+00:00",
+  "generated_at": "2026-12-03T14:14:52+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -21,87 +21,101 @@
     "ssl_fallback": false
   },
   "inventory": {
-    "total_items": 561,
-    "active_items": 0,
-    "stale_items": 561,
-    "method": "package_search",
-    "captured_at": "2026-12-03T12:00:15+00:00",
-    "checked_at": "2026-11-09T11:49:40+00:00",
+    "total_items": 402,
+    "active_items": 402,
+    "stale_items": 0,
+    "method": "csv_magnet_area_pages",
+    "captured_at": "2026-12-03T13:57:04+00:00",
+    "checked_at": "2026-12-03T13:57:04+00:00",
     "freshness_basis": "source",
     "baseline_value": 427,
     "baseline_date": "2026-11-09",
-    "freshness_hours": 576.4,
-    "delta": null,
-    "delta_reason": "stale_rows",
-    "delta_pct": null,
+    "freshness_hours": 0.3,
+    "delta": -25,
+    "delta_reason": null,
+    "delta_pct": -5.9,
     "formats": {
-      "CSV": 520,
-      "CSV,BIN": 23,
-      "XLSX": 18
-    }
+      "ZIP": 348,
+      "XLSX": 27,
+      "XLS": 22,
+      "CSV": 5
+    },
+    "years_range": [
+      2007,
+      2026
+    ]
   },
   "source_check": {
-    "last_run": "2026-12-03T12:15:48Z",
-    "total_scored": 248,
-    "reachable": 30,
-    "csv_count": 238,
+    "last_run": "2026-12-03T14:14:52Z",
+    "total_scored": 145,
+    "reachable": 2,
+    "csv_count": 2,
     "with_csv_schema": 2,
-    "avg_readiness": 1.0,
+    "avg_readiness": 0.1,
     "top_items": [
       {
-        "name": "opencoesione/elenco-dei-processi-valutativi",
+        "name": "opencoesione/opencoesione-scarica-gli-open-data",
         "score": 9.0,
         "year_range": [
-          2014,
-          2021
+          2007,
+          2026
         ],
-        "format": "csv",
+        "format": "CSV",
         "reachable": true
       },
       {
-        "name": "opencoesione/opportunita-di-finanziamento",
+        "name": "opencoesione/opencoesione-scarica-gli-open-data/opportunita",
         "score": 9.0,
         "year_range": [
           2014,
-          2020
+          2014
         ],
-        "format": "csv",
+        "format": "CSV",
         "reachable": true
       },
       {
-        "name": "opencoesione/bc467d34-9576-4cf9-b3e3-e77e804b6185",
-        "score": 1.0,
-        "year_range": null,
-        "format": "csv,bin",
+        "name": "opencoesione/opencoesione-scarica-gli-open-data/3-metadati-flussi",
+        "score": 0,
+        "year_range": [
+          2026,
+          2026
+        ],
+        "format": "XLSX",
         "reachable": false
       },
       {
-        "name": "opencoesione/beneficiari-dei-programmi",
-        "score": 1.0,
-        "year_range": null,
-        "format": "csv",
-        "reachable": true
+        "name": "opencoesione/opencoesione-scarica-gli-open-data/beneficiari-2007",
+        "score": 0,
+        "year_range": [
+          2007,
+          2007
+        ],
+        "format": "ZIP",
+        "reachable": false
       },
       {
-        "name": "opencoesione/beneficiari-del-pon-fesr-cultura-e-turismo",
-        "score": 1.0,
-        "year_range": null,
-        "format": "csv",
-        "reachable": true
+        "name": "opencoesione/opencoesione-scarica-gli-open-data/beneficiari-2014",
+        "score": 0,
+        "year_range": [
+          2014,
+          2014
+        ],
+        "format": "ZIP",
+        "reachable": false
       }
     ],
-    "not_checked_non_csv": 10,
+    "not_checked_non_csv": 143,
     "blocked_items": 0,
     "validation_skipped": 0,
     "catalog_only": false,
-    "probeable_items": 238,
-    "reachability_pct": 12.6,
+    "probeable_items": 2,
+    "reachability_pct": 100.0,
     "coverage_pct": 100.0,
     "formato_aperto": {
       "score": 10.0,
-      "perc_aperto": 96.0,
-      "perc_reachable": 12.1,
-      "total": 248,
+      "perc_aperto": 1.4,
+      "perc_reachable": 1.4,
+      "total": 145,
       "fonte": "source_check"
     }
   },
@@ -147,13 +161,11 @@
     }
   ],
   "operational_verdict": {
-    "label": "STALE",
-    "score": "stale",
+    "label": "INVENTORY_CHANGED",
+    "score": "changed",
     "triggers": [
-      "unreachable",
-      "stale_rows",
-      "inventory_stale"
+      "inventory_changed"
     ],
-    "next_action": "refresh inventory"
+    "next_action": "review inventory changes"
   }
 }

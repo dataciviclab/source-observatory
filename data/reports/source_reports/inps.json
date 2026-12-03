@@ -1,6 +1,6 @@
 {
   "source_id": "inps",
-  "generated_at": "2026-12-03T12:15:48+00:00",
+  "generated_at": "2026-12-03T14:14:52+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 2517,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-03T12:00:15+00:00",
-    "checked_at": "2026-12-03T12:00:15+00:00",
+    "captured_at": "2026-12-03T13:57:04+00:00",
+    "checked_at": "2026-12-03T13:57:04+00:00",
     "freshness_basis": "source",
     "baseline_value": 2499,
     "baseline_date": "2026-07-18",
@@ -56,11 +56,11 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T12:15:48Z",
+    "last_run": "2026-12-03T14:14:52Z",
     "total_scored": 1814,
-    "reachable": 1796,
+    "reachable": 1805,
     "csv_count": 1812,
-    "with_csv_schema": 1783,
+    "with_csv_schema": 1797,
     "avg_readiness": 9.9,
     "top_items": [
       {
@@ -77,8 +77,8 @@
         "name": "inps/agricoli-autonomi-aziende-per-aliquota-contributiva-categoria-e-reddito",
         "score": 10.0,
         "year_range": [
-          2015,
-          2015
+          2016,
+          2016
         ],
         "format": "csv,json,xls,xml",
         "reachable": true
@@ -87,8 +87,8 @@
         "name": "inps/agricoli-autonomi-aziende-per-aliquota-contributiva-e-area-geografica",
         "score": 10.0,
         "year_range": [
-          2016,
-          2016
+          2015,
+          2015
         ],
         "format": "csv,json,xls,xml",
         "reachable": true
@@ -119,12 +119,12 @@
     "validation_skipped": 0,
     "catalog_only": false,
     "probeable_items": 1812,
-    "reachability_pct": 99.1,
+    "reachability_pct": 99.6,
     "coverage_pct": 100.0,
     "formato_aperto": {
       "score": 90.0,
       "perc_aperto": 100.0,
-      "perc_reachable": 99.0,
+      "perc_reachable": 99.5,
       "total": 1814,
       "fonte": "source_check"
     }
