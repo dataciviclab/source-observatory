@@ -190,29 +190,52 @@ def run_source(
         pd.DataFrame(results).to_parquet(out_dir / "validated.parquet", index=False)
     _write_json(out_dir / "report.json", report)
 
-    rows_active = int((inventory["source_status"] == "active").sum()) if not inventory.empty else 0
-    rows_stale = int((inventory["source_status"] == "stale").sum()) if not inventory.empty else 0
-    state = {
-        "source_id": source_id,
-        "generated_at": captured_at,
-        "outcome": collect["outcome"],
-        "last_attempt_at": captured_at,
-        "last_success_at": last_success_at,
-        "error": collect["error"],
-        "stale_reason": collect["reason"],
-        "rows_total": int(len(inventory)),
-        "rows_active": rows_active,
-        "rows_stale": rows_stale,
-        "validated": bool(results),
-        "validated_groups": len(results),
-        "reachable": sum(1 for r in results if r.get("reachable") is True),
-        "generated": report["generated_at"],
-        "verdict": report["operational_verdict"]["label"],
-        "triggers": report["operational_verdict"]["triggers"],
-        "freshness_hours": report["inventory"].get("freshness_hours"),
-        "delta": report["inventory"].get("delta"),
-        "delta_reason": report["inventory"].get("delta_reason"),
-        "timings": timings,
-    }
+    state = build_state(
+        source_id,
+        report,
+        outcome=collect["outcome"],
+        error=collect["error"],
+        stale_reason=collect["reason"],
+        last_success_at=last_success_at,
+        timings=timings,
+    )
     _write_json(out_dir / "state.json", state)
     return state
+
+
+def build_state(
+    source_id: str,
+    report: dict[str, Any],
+    *,
+    outcome: str,
+    error: str | None = None,
+    stale_reason: str | None = None,
+    last_success_at: str | None = None,
+    timings: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Stato di una fonte derivato dal report: unica forma per runner e batch."""
+    inventory = report.get("inventory") or {}
+    source_check = report.get("source_check") or {}
+    verdict = report.get("operational_verdict") or {}
+    validated_groups = int(source_check.get("total_scored") or 0)
+    return {
+        "source_id": source_id,
+        "generated_at": report.get("generated_at"),
+        "outcome": outcome,
+        "last_attempt_at": report.get("generated_at"),
+        "last_success_at": last_success_at or inventory.get("checked_at"),
+        "error": error,
+        "stale_reason": stale_reason,
+        "rows_total": int(inventory.get("total_items") or 0),
+        "rows_active": int(inventory.get("active_items") or 0),
+        "rows_stale": int(inventory.get("stale_items") or 0),
+        "validated": validated_groups > 0,
+        "validated_groups": validated_groups,
+        "reachable": int(source_check.get("reachable") or 0),
+        "verdict": verdict.get("label"),
+        "triggers": verdict.get("triggers") or [],
+        "freshness_hours": inventory.get("freshness_hours"),
+        "delta": inventory.get("delta"),
+        "delta_reason": inventory.get("delta_reason"),
+        "timings": timings or report.get("timing") or {},
+    }
