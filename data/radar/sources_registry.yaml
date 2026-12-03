@@ -455,7 +455,10 @@ mur_ustat:
   observation_mode: catalog-watch
   base_url: https://dati-ustat.mur.gov.it/api/3/action/package_list?limit=1
   inventory:
-    timeout: 45
+    # L'host è lento dall'egress CI: il timeout HTTP è 60s di default e il
+    # batch lo uccideva a 45s. 120s HTTP, 180s per la fonte.
+    timeout: 180
+    package_search_timeout: 120
   last_probed: '2026-12-03'
   catalog_baseline:
     captured_at: '2026-11-06'
