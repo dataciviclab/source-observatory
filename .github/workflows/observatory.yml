@@ -17,6 +17,9 @@ concurrency:
 env:
   GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
   GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+  # Proxy di fallback su 403/407 (lab-connectors HttpClient). Variabile org-wide.
+  # Senza, una fonte che blocca l'IP del runner resta 403 (es. ANAC/OpenCoesione).
+  BLOCKED_SOURCE_PROXY: ${{ vars.BLOCKED_SOURCE_PROXY }}
 
 jobs:
   scan:

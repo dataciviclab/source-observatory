@@ -16,10 +16,9 @@ from lab_connectors.http import HttpClient
 
 pytestmark = [
     pytest.mark.smoke,
-    pytest.mark.timeout(60),
     pytest.mark.skipif(
-        os.environ.get("CI") != "true",
-        reason="probe egress: gira solo in CI (CI=true)",
+        os.environ.get("SO_EGRESS_PROBE") != "1",
+        reason="probe egress: opt-in con SO_EGRESS_PROBE=1 (workflow dedicato)",
     ),
 ]
 
@@ -64,7 +63,7 @@ def _write_summary(line: str) -> None:
 
 @pytest.mark.parametrize("name, kind, url", _TARGETS)
 def test_ci_egress_probe(name: str, kind: str, url: str) -> None:
-    client = HttpClient(timeout=20, user_agent=_UA)
+    client = HttpClient(timeout=10, max_retries=1, user_agent=_UA)
     result = client.get(url)
     status = getattr(result.response, "status_code", None)
     text = getattr(result.response, "text", "") or ""

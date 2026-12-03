@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 20
     env:
       PYTHONUNBUFFERED: "1"
+      # Proxy di fallback su 403/407 (lab-connectors HttpClient). Variabile org-wide.
+      BLOCKED_SOURCE_PROXY: ${{ vars.BLOCKED_SOURCE_PROXY }}
     defaults:
       run:
         shell: bash
