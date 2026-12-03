@@ -1,0 +1,40 @@
+# Probe di una singola fonte — workflow_dispatch
+#
+# Esegue `so-source run <id>` da GitHub Actions senza il batch completo:
+# collect → validate → report → state in data/sources/<id>/ (gitignored).
+# Serve a testare una fonte lenta o bloccata dall'egress CI senza martellare
+# tutte le altre.
+
+name: probe-source
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_id:
+        description: "source_id del registry (es. mur_ustat)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: probe-source-${{ inputs.source_id }}
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: "1"
+      BLOCKED_SOURCE_PROXY: ${{ vars.BLOCKED_SOURCE_PROXY }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dataciviclab/.github/actions/python-setup@main
+        with:
+          install-extras: "central"
+
+      - name: Run source
+        run: python -m scripts.source_cli run "${{ inputs.source_id }}"
