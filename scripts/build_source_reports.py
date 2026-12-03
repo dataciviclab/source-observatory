@@ -25,11 +25,8 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from scripts._constants import (
-    STALE_REASON_NOT_CATALOG_WATCH,
-    STALE_REASON_UNSCOPED_FALLBACK,
-    load_registry,
-)
+from scripts._constants import load_registry
+from scripts.engine.quarantine import QUARANTINE_REASONS
 from scripts.engine.report import build_report
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -62,10 +59,7 @@ def _load_inventory_rows() -> dict[str, list[dict]]:
         sid = r.get("source_id")
         if not sid:
             continue
-        if r.get("stale_reason") in {
-            STALE_REASON_NOT_CATALOG_WATCH,
-            STALE_REASON_UNSCOPED_FALLBACK,
-        }:
+        if r.get("stale_reason") in QUARANTINE_REASONS:
             continue
         result.setdefault(sid, []).append(r)
     return result

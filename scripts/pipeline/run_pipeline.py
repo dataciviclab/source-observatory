@@ -33,10 +33,7 @@ import pandas as pd
 
 from scripts.collectors import dispatch_validate
 from scripts.collectors._validate_base import pick_best_url
-from scripts.collectors.base import (
-    STALE_REASON_NOT_CATALOG_WATCH,
-    STALE_REASON_UNSCOPED_FALLBACK,
-)
+from scripts.engine.quarantine import QUARANTINE_REASONS
 from scripts.pipeline._merge_utils import add_dataset_group_columns
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -63,11 +60,7 @@ def load_inventory(path: Path, source_ids: list[str] | None = None) -> pd.DataFr
     # Le righe delle fonti demote restano nello storico ma non si validano:
     # radar-only non produce inventory, quindi non deve costare probe.
     if "stale_reason" in df.columns:
-        excluded = (
-            df["stale_reason"]
-            .fillna("")
-            .isin({STALE_REASON_NOT_CATALOG_WATCH, STALE_REASON_UNSCOPED_FALLBACK})
-        )
+        excluded = df["stale_reason"].fillna("").isin(QUARANTINE_REASONS)
         if excluded.any():
             print(f"   Escluse {int(excluded.sum())} righe quarantinate")
             df = df[~excluded]
