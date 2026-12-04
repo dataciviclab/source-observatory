@@ -1,6 +1,6 @@
 {
   "source_id": "istat_dbnomics",
-  "generated_at": "2026-12-04T11:13:17+00:00",
+  "generated_at": "2026-12-04T22:32:23+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,7 +25,7 @@
     "active_items": 0,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-12-04T11:04:46+00:00",
+    "captured_at": "2026-12-04T22:23:03+00:00",
     "checked_at": null,
     "freshness_basis": null,
     "baseline_value": null,

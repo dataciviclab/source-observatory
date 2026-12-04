@@ -1,6 +1,6 @@
 {
   "source_id": "mef_finanze",
-  "generated_at": "2026-12-04T11:13:17+00:00",
+  "generated_at": "2026-12-04T22:32:23+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,12 +25,12 @@
     "active_items": 147,
     "stale_items": 0,
     "method": "csv_magnet_homepage_direct",
-    "captured_at": "2026-12-04T11:04:46+00:00",
-    "checked_at": "2026-12-04T11:04:46+00:00",
+    "captured_at": "2026-12-04T22:23:03+00:00",
+    "checked_at": "2026-12-04T22:23:03+00:00",
     "freshness_basis": "source",
     "baseline_value": 147,
     "baseline_date": "2026-05-03",
-    "freshness_hours": 0.1,
+    "freshness_hours": 0.2,
     "delta": 0,
     "delta_reason": null,
     "delta_pct": 0.0,
@@ -44,7 +44,7 @@
     ]
   },
   "source_check": {
-    "last_run": "2026-12-04T11:13:17Z",
+    "last_run": "2026-12-04T22:32:23Z",
     "groups_total": 11,
     "groups_checked": 11,
     "groups_probed": 9,

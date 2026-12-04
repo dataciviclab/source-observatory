@@ -1,6 +1,6 @@
 {
   "source_id": "giustizia_statistiche",
-  "generated_at": "2026-12-04T11:13:17+00:00",
+  "generated_at": "2026-12-04T22:32:23+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,12 +25,12 @@
     "active_items": 9,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-12-04T11:04:46+00:00",
-    "checked_at": "2026-12-04T11:04:46+00:00",
+    "captured_at": "2026-12-04T22:23:03+00:00",
+    "checked_at": "2026-12-04T22:23:03+00:00",
     "freshness_basis": "source",
     "baseline_value": null,
     "baseline_date": null,
-    "freshness_hours": 0.1,
+    "freshness_hours": 0.2,
     "delta": null,
     "delta_reason": "no_baseline",
     "delta_pct": null,
@@ -43,7 +43,7 @@
     ]
   },
   "source_check": {
-    "last_run": "2026-12-04T11:13:17Z",
+    "last_run": "2026-12-04T22:32:23Z",
     "groups_total": 8,
     "groups_checked": 8,
     "groups_probed": 0,

@@ -1,6 +1,6 @@
 {
   "source_id": "aci",
-  "generated_at": "2026-12-04T11:13:17+00:00",
+  "generated_at": "2026-12-04T22:32:22+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -22,18 +22,18 @@
   },
   "inventory": {
     "total_items": 39,
-    "active_items": 0,
-    "stale_items": 39,
+    "active_items": 39,
+    "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-04T11:04:46+00:00",
-    "checked_at": "2026-12-03T19:46:19+00:00",
+    "captured_at": "2026-12-04T22:23:03+00:00",
+    "checked_at": "2026-12-04T22:23:03+00:00",
     "freshness_basis": "source",
     "baseline_value": 35,
     "baseline_date": "2026-06-11",
-    "freshness_hours": 15.4,
-    "delta": null,
-    "delta_reason": "stale_rows",
-    "delta_pct": null,
+    "freshness_hours": 0.2,
+    "delta": 4,
+    "delta_reason": null,
+    "delta_pct": 11.4,
     "formats": {
       "CSV,ZIP": 33,
       "ZIP,CSV": 3,
@@ -41,38 +41,75 @@
     }
   },
   "source_check": {
-    "last_run": null,
-    "groups_total": null,
-    "groups_checked": 0,
-    "groups_probed": 0,
+    "last_run": "2026-12-04T22:32:22Z",
+    "groups_total": 5,
+    "groups_checked": 5,
+    "groups_probed": 2,
     "groups_reachable": 0,
-    "groups_unreachable": 0,
-    "groups_not_checked": 0,
+    "groups_unreachable": 2,
+    "groups_not_checked": 3,
     "groups_blocked": 0,
     "groups_skipped": 0,
-    "coverage_probed_pct": null,
-    "coverage_status": "unknown_denominator",
+    "coverage_probed_pct": 40.0,
+    "coverage_status": "partial",
     "coverage_anomaly": null,
-    "coverage_pct": null,
-    "total_scored": 0,
+    "coverage_pct": 40.0,
+    "total_scored": 5,
     "reachable": 0,
-    "csv_count": 0,
+    "csv_count": 2,
     "with_csv_schema": 0,
     "avg_readiness": null,
     "readiness_applicable": false,
     "readiness_basis": null,
-    "top_items": [],
-    "not_checked_non_csv": 0,
+    "top_items": [
+      {
+        "name": "aci/prime-iscrizioni-veicoli-nuovi-autovetture-per-ente-territoriale",
+        "score": 1.0,
+        "year_range": null,
+        "format": "csv,zip",
+        "reachable": false
+      },
+      {
+        "name": "aci/radiazioni-per-demolizione-autovetture-per-ente-territoriale",
+        "score": 1.0,
+        "year_range": null,
+        "format": "csv,zip",
+        "reachable": false
+      },
+      {
+        "name": "aci/dataset-alimentazioni",
+        "score": 0,
+        "year_range": null,
+        "format": "zip",
+        "reachable": false
+      },
+      {
+        "name": "aci/dataset-classe-euro",
+        "score": 0,
+        "year_range": null,
+        "format": "zip",
+        "reachable": false
+      },
+      {
+        "name": "aci/dataset-territorio",
+        "score": 0,
+        "year_range": null,
+        "format": "zip",
+        "reachable": false
+      }
+    ],
+    "not_checked_non_csv": 3,
     "blocked_items": 0,
     "validation_skipped": 0,
     "catalog_only": false,
-    "probeable_items": 0,
-    "reachability_pct": null,
+    "probeable_items": 2,
+    "reachability_pct": 0.0,
     "formato_aperto": {
-      "score": 75.0,
-      "perc_aperto": 92.3,
-      "total": 39,
-      "fonte": "inventory"
+      "score": 10.0,
+      "perc_aperto": 40.0,
+      "perc_reachable": 0.0,
+      "total": 5,
+      "fonte": "source_check"
     }
   },
   "datasets_in_use": [
@@ -125,11 +162,13 @@
     }
   ],
   "operational_verdict": {
-    "label": "STALE",
-    "score": "stale",
+    "label": "UNREACHABLE",
+    "score": "unreachable",
     "triggers": [
-      "stale_rows"
+      "unreachable",
+      "inventory_changed",
+      "source_check_partial"
     ],
-    "next_action": "refresh inventory"
+    "next_action": "verify used items"
   }
 }
