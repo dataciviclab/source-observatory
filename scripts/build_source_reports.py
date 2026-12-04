@@ -24,6 +24,7 @@ import json
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from scripts._constants import load_registry, stale_reason_from_exception
 from scripts.engine.quarantine import QUARANTINE_REASONS
@@ -158,6 +159,87 @@ def _inventory_outcome(info: dict) -> tuple[str, str | None, str | None]:
     return "not_run", None, None
 
 
+def _human_url(url: str) -> str:
+    """Riporta un URL a una pagina umana: via endpoint API e query string.
+
+    ``https://host/api/3/action/package_list?limit=1`` → ``https://host``;
+    ``https://host/opendata/api/`` → ``https://host``;
+    ``https://host/catalogo/?area=X`` → ``https://host``.
+    """
+    idx = url.find("/api/3/action/")
+    if idx != -1:
+        return url[:idx]
+    parts = urlsplit(url)
+    if "/api/" in parts.path or parts.query:
+        if parts.scheme and parts.netloc:
+            return f"{parts.scheme}://{parts.netloc}"
+    return url
+
+
+def _portal_url(cfg: dict) -> str | None:
+    """URL umano della fonte (la pagina che aprirebbe un cittadino).
+
+    ``base_url`` è l'endpoint usato dal collector e non è un link da mostrare:
+    per le fonti CKAN è ``.../api/3/action/package_list?limit=1``, per altre è
+    un path ``/api/`` o un endpoint con query string. In quei casi si risale
+    all'origine del sito: meglio la home di un link che scarica JSON.
+
+    Ordine: ``html_portal.area_pages[0]`` → ``base_url``, normalizzati da
+    ``_human_url``.
+    """
+    pages = (cfg.get("html_portal") or {}).get("area_pages") or []
+    if pages:
+        return _human_url(str(pages[0]))
+    base = cfg.get("base_url")
+    if not base:
+        return None
+    return _human_url(base)
+
+
+def _dashboard_row(
+    source_id: str,
+    cfg: dict,
+    report: dict,
+    state: dict,
+    radar_result: dict | None,
+    captured_at: str | None,
+) -> dict:
+    """Riga di ``sources_dashboard.json`` per una fonte.
+
+    Stesso stato del runner, niente totali ricalcolati. Espone anche i campi
+    identitari che servono alla scheda fonte (``base_url``, ``license``).
+    """
+    verdict = report.get("operational_verdict", {})
+    return {
+        "source_id": source_id,
+        "name": cfg.get("name"),
+        "protocol": cfg.get("protocol"),
+        "base_url": cfg.get("base_url"),
+        "portal_url": _portal_url(cfg),
+        "license": cfg.get("license"),
+        "license_status": "declared" if cfg.get("license") else "unknown",
+        "radar": (radar_result or {}).get("status"),
+        "inventory_items": state["rows_total"],
+        "scored_items": state["validated_groups"],
+        "reachable": state["reachable"],
+        "csv_count": report.get("source_check", {}).get("csv_count", 0),
+        "avg_readiness": report.get("source_check", {}).get("avg_readiness"),
+        "reachability_pct": report.get("source_check", {}).get("reachability_pct"),
+        "coverage_pct": report.get("source_check", {}).get("coverage_pct"),
+        "groups_total": report.get("source_check", {}).get("groups_total"),
+        "groups_probed": report.get("source_check", {}).get("groups_probed"),
+        "coverage_probed_pct": report.get("source_check", {}).get("coverage_probed_pct"),
+        "coverage_status": report.get("source_check", {}).get("coverage_status"),
+        "readiness_applicable": report.get("source_check", {}).get("readiness_applicable"),
+        "datasets_in_use": len(cfg.get("datasets_in_use") or []),
+        "verdict": state["verdict"],
+        "verdict_score": verdict.get("score"),
+        "last_inventory": report.get("inventory", {}).get("checked_at"),
+        "last_inventory_run": captured_at,
+        "freshness_hours": state["freshness_hours"],
+    }
+
+
 def main() -> int:
     t_start = datetime.now()
 
@@ -233,32 +315,8 @@ def main() -> int:
             last_success_at=report.get("inventory", {}).get("checked_at"),
             timings=report.get("timing") or {},
         )
-        verdict = report.get("operational_verdict", {})
         source_summaries.append(
-            {
-                "source_id": source_id,
-                "name": cfg.get("name"),
-                "protocol": cfg.get("protocol"),
-                "radar": (radar_result or {}).get("status"),
-                "inventory_items": state["rows_total"],
-                "scored_items": state["validated_groups"],
-                "reachable": state["reachable"],
-                "csv_count": report.get("source_check", {}).get("csv_count", 0),
-                "avg_readiness": report.get("source_check", {}).get("avg_readiness"),
-                "reachability_pct": report.get("source_check", {}).get("reachability_pct"),
-                "coverage_pct": report.get("source_check", {}).get("coverage_pct"),
-                "groups_total": report.get("source_check", {}).get("groups_total"),
-                "groups_probed": report.get("source_check", {}).get("groups_probed"),
-                "coverage_probed_pct": report.get("source_check", {}).get("coverage_probed_pct"),
-                "coverage_status": report.get("source_check", {}).get("coverage_status"),
-                "readiness_applicable": report.get("source_check", {}).get("readiness_applicable"),
-                "datasets_in_use": len(cfg.get("datasets_in_use") or []),
-                "verdict": state["verdict"],
-                "verdict_score": verdict.get("score"),
-                "last_inventory": report.get("inventory", {}).get("checked_at"),
-                "last_inventory_run": captured_at,
-                "freshness_hours": state["freshness_hours"],
-            }
+            _dashboard_row(source_id, cfg, report, state, radar_result, captured_at)
         )
 
     # 3b. Pulizia report orfani (fonti rimosse dal registry)
