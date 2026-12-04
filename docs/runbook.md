@@ -277,12 +277,6 @@ Disciplina:
 - in assenza di GCS il workflow resta valido: usa baseline locale vuota e salta i passaggi opzionali di storage/diff
 - il workflow gira ogni lunedì (schedule) ed è disponibile anche via `workflow_dispatch`
 - `--skip-red-sources` usato in CI per evitare tentativi su fonti già RED (timeout, WAF)
-- `sync_datasets_in_use.py` viene eseguito nel workflow `radar.yml` per allineare il catalogo ACB (`topic_index.json`, branch `context`: `https://raw.githubusercontent.com/dataciviclab/agent-context-builder/context/topic_index.json`). Se ACB non risponde, il registry resta invariato.
-  **La chiave del registry deve coincidere con il `source_id` usato dai repo e da ACB**: se differisce, l'uso reale non si aggancia e la fonte risulta a zero (è quello che era successo a `cortecostituzionale` vs `corte_costituzionale`). Prima di demote/rimuovere una fonte, verificare che l'id non sia solo un alias.
-- Il sync supporta `schema_version` 7 e 8. Una versione futura va rifiutata finché non c'è una mapping review.
-- Guardia anti-wipe: rifiuta fonti non vuote che diventerebbero vuote, calo link >20% e discesa sotto 50 link. Per rimozioni intenzionali usare `--allow-drop`.
-- Guardia mapping: se uno slug cambia fonte il sync fallisce e stampa il diff. Rivedere e rilanciare con `--allow-mapping-change` solo se il cambio è legittimo. Caso reale: `pensioni_pa_dag` è `mef_dag` nel `dataset.yml` ma `inps` in `registry/registry.json`; il move `mef_dag -> inps` è un errore upstream e **non** va autorizzato. Il dry-run mostra il diff senza scrivere.
-
 ## Ordine consigliato
 
 1. esegui `radar`

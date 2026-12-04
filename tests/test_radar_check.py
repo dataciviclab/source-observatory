@@ -146,14 +146,12 @@ class TestBuildReport:
                 "source_kind": "catalog",
                 "protocol": "ckan",
                 "observation_mode": "catalog-watch",
-                "datasets_in_use": ["dataset1", "dataset2"],
             },
             "istat_sdmx": {
                 "base_url": "https://sdmx.istat.it/rest/",
                 "source_kind": "catalog",
                 "protocol": "sdmx",
                 "observation_mode": "radar-only",
-                "datasets_in_use": [],
             },
             "ssl_fonte": {
                 "base_url": "https://ssl-broken.test/",

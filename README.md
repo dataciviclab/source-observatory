@@ -27,7 +27,7 @@ Il funnel è alimentato dal `sources_registry.yaml`: ogni fonte ha `source_id`,
 
 | Workflow | Schedule | Cosa fa |
 |---|---|---|
-| `radar.yml` | **daily** 03:15 | Radar check su tutte le fonti + sync `datasets_in_use` da ACB |
+| `radar.yml` | **daily** 03:15 | Radar check su tutte le fonti |
 | `observatory.yml` | **weekly** (lunedì) 03:20 | Inventory → pipeline → report → upload GCS |
 
 I report vengono committati nel repo. I parquet operativi sono caricati su GCS
@@ -104,6 +104,6 @@ pip install -e ".[dev]"
 ```
 
 Il pacchetto espone 5 entry point CLI:
-`so-observatory-mcp` · `so-run-pipeline` · `so-build-reports` · `so-radar-check` · `so-sync-datasets`
+`so-observatory-mcp` · `so-run-pipeline` · `so-build-reports` · `so-radar-check`
 
 Parte del [DataCivicLab](https://github.com/dataciviclab).

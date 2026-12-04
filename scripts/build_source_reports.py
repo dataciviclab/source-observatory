@@ -295,7 +295,6 @@ def _dashboard_row(
         "coverage_probed_pct": report.get("source_check", {}).get("coverage_probed_pct"),
         "coverage_status": report.get("source_check", {}).get("coverage_status"),
         "readiness_applicable": report.get("source_check", {}).get("readiness_applicable"),
-        "datasets_in_use": len(cfg.get("datasets_in_use") or []),
         "verdict": state["verdict"],
         "verdict_score": verdict.get("score"),
         "last_inventory": report.get("inventory", {}).get("checked_at"),
@@ -317,7 +316,6 @@ def build_dashboard(source_summaries: list[dict]) -> dict:
             "tot_scored_items": sum(s["scored_items"] for s in source_summaries),
             "tot_reachable": sum(s["reachable"] for s in source_summaries),
             "tot_csv_count": sum(s["csv_count"] for s in source_summaries),
-            "tot_datasets_in_use": sum(s["datasets_in_use"] for s in source_summaries),
         },
         "sources": source_summaries,
     }

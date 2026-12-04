@@ -23,7 +23,6 @@ scripts/
   build_catalog_inventory.py   # entry point: enumera fonti → parquet
   build_source_reports.py      # entry point: produce report per fonte + dashboard
   radar_check.py               # health check HTTP su tutte le fonti (radar)
-  sync_datasets_in_use.py      # sincronizza datasets_in_use dal topic_index ACB
   _constants.py                # costanti/path del centrale (ri-esporta engine.formats)
   gha/                         # helper per CI (gcs upload, publish summary)
 ```
@@ -33,11 +32,11 @@ motore — ciò che un repo dati installa per generare il proprio catalog. Non
 importano moduli del centrale (`_constants`, `radar_check`, `so_mcp`): è il
 centrale a importare dal motore. Il gate è `tests/test_engine_boundary.py`.
 
-**Due `datasets_in_use`**: quello in `data/radar/sources_registry.yaml` è
-l'uso reale di tutto il Lab e arriva da ACB (`topic_index.json`); quello dentro
-`registry/catalog.json` è locale al singolo repo e arriva dal suo
-`registry/registry.json`. Sono artifact diversi: non vanno confrontati come
-se fossero lo stesso campo.
+**L'uso dei dataset vive in ACB.** `topic_index.usage` e `datasets[source_id]`
+dicono quali dataset usano una fonte; SO non tiene più una copia. Il campo
+`datasets_in_use` dentro `registry/catalog.json` di un repo dati è un'altra cosa
+(artefatto locale del repo, da `registry/registry.json`) e non va confuso con
+l'uso Lab-wide.
 
 ## Funnel attuale
 

@@ -639,11 +639,6 @@ def build_report(
         "formato_aperto": compute_formato_aperto(results, rows),
     }
 
-    # Datasets in use: status = stato d'uso, non stage editoriale.
-    datasets_in_use = [
-        {"slug": slug, "status": "in_use"} for slug in (cfg.get("datasets_in_use") or [])
-    ]
-
     # Signals legacy: catalog_signals.json è ancora scritto per ACB.
     signals = [
         {
@@ -670,7 +665,6 @@ def build_report(
         "health": health,
         "inventory": inventory,
         "source_check": source_check,
-        "datasets_in_use": datasets_in_use,
         "signals": signals,
         "operational_verdict": operational_verdict,
     }
