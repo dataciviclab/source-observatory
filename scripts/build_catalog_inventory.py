@@ -34,7 +34,6 @@ from scripts.collectors.ckan import (
 from scripts.collectors.ckan import (
     collect as _collect_ckan_inventory,
 )
-from scripts.collectors.sdmx import collect as _collect_sdmx_inventory
 from scripts.collectors.sparql import collect as _collect_sparql_inventory
 from scripts.engine.source_collect import dispatch_source
 from scripts.source_run import preserve_previous
@@ -61,11 +60,6 @@ def collect_ckan_inventory(source_id: str, source_cfg: dict[str, Any], captured_
 def collect_sparql_inventory(source_id: str, source_cfg: dict[str, Any], captured_at: str):
     res = _collect_sparql_inventory(source_id, source_cfg, captured_at)
     return res.rows, res.summary
-
-
-def collect_sdmx_inventory(source_id: str, source_cfg: dict[str, Any], captured_at: str):
-    res = _collect_sdmx_inventory(source_id, source_cfg, captured_at)
-    return res.rows, res.warning
 
 
 DEFAULT_OUT_DIR = CATALOG_INVENTORY_DIR_PATH

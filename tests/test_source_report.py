@@ -847,7 +847,6 @@ def test_api_source_health_only_without_inventory() -> None:
             "protocol": "rest",
             "observation_mode": "radar-only",
             "base_url": "https://api.example/",
-            "datasets_in_use": ["a", "b"],
         },
         radar_result={"status": "GREEN", "http_code": "200"},
         rows=[],
@@ -856,4 +855,3 @@ def test_api_source_health_only_without_inventory() -> None:
     )
     assert report["inventory"]["total_items"] == 0
     assert report["operational_verdict"]["label"] == "HEALTH_ONLY"
-    assert len(report["datasets_in_use"]) == 2

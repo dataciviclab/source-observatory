@@ -172,7 +172,6 @@ def test_build_dashboard_shape() -> None:
                 "scored_items": 1,
                 "reachable": 1,
                 "csv_count": 0,
-                "datasets_in_use": 1,
             }
         ]
     )

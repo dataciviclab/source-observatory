@@ -23,7 +23,7 @@ jobs:
 
       - name: Import daily modules with base deps
         run: |
-          python -c "import scripts.sync_datasets_in_use, scripts.radar_check"
+          python -c "import scripts.radar_check"
 
   test:
     runs-on: ubuntu-latest

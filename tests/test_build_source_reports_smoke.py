@@ -79,7 +79,6 @@ def test_dashboard_row_exposes_source_identity() -> None:
             "protocol": "rest",
             "base_url": "https://x/api/",
             "license": None,
-            "datasets_in_use": ["a", "b"],
         },
         {"source_check": {}, "operational_verdict": {"score": None}},
         {
@@ -96,7 +95,6 @@ def test_dashboard_row_exposes_source_identity() -> None:
     assert row["base_url"] == "https://x/api/"
     assert row["license"] is None
     assert row["license_status"] == "unknown"
-    assert row["datasets_in_use"] == 2
     assert row["last_inventory_run"] == "2026-12-03T19:46:19+00:00"
 
 

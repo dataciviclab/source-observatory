@@ -131,9 +131,9 @@ class TestRegistry:
     def test_save_registry_indents_sequences(self, tmp_path):
         """Le liste restano indentate come nel registry storico (4 spazi)."""
         p = tmp_path / "registry.yaml"
-        save_registry(p, {"test_source": {"datasets_in_use": ["a", "b"]}})
+        save_registry(p, {"test_source": {"items": ["a", "b"]}})
         content = p.read_text(encoding="utf-8")
-        assert "  datasets_in_use:\n    - a\n    - b\n" in content
+        assert "  items:\n    - a\n    - b\n" in content
 
 
 class TestRegistryNames:
@@ -159,4 +159,4 @@ def test_inps_is_api_source_with_post_probe() -> None:
     assert cfg["observation_mode"] == "radar-only"
     assert cfg["probe"]["method"] == "POST"
     assert cfg["probe"]["path"] == "getStrutturaOsservatorio/"
-    assert cfg["datasets_in_use"]
+    assert cfg["probe"]["expect_status"] == 200

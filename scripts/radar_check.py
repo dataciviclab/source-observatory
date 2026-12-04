@@ -65,8 +65,8 @@ def build_status_report(
         "",
         "## Stato per fonte",
         "",
-        "| Fonte | Tipo | Protocollo | Modalita' | Stato | HTTP code | Datasets collegati |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "| Fonte | Tipo | Protocollo | Modalita' | Stato | HTTP code |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
 
     notes: list[str] = []
@@ -87,13 +87,11 @@ def build_status_report(
 
     for portal, meta in registry.items():
         result = results[portal]
-        datasets = meta.get("datasets_in_use") or []
-        datasets_str = ", ".join(datasets) if datasets else "-"
         source_kind = meta.get("source_kind", "source")
         protocol = meta.get("protocol", "-")
         mode = meta.get("observation_mode", "radar-only")
         lines.append(
-            f"| {portal} | {source_kind} | {protocol} | {mode} | {result.status} | {result.http_code} | {datasets_str} |"
+            f"| {portal} | {source_kind} | {protocol} | {mode} | {result.status} | {result.http_code} |"
         )
         if result.status in {"YELLOW", "RED"}:
             details = format_probe_details(result, meta.get("note"))

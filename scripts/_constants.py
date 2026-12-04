@@ -168,17 +168,6 @@ def save_registry(path: Path | None, registry: dict) -> None:
 # ── Utility generiche ──────────────────────────────────────────────────────────
 
 
-def safe_str(v: object) -> str | None:
-    """Convert a value to string, handling pandas NaN and None."""
-    import math
-
-    if v is None:
-        return None
-    if isinstance(v, float) and (math.isnan(v) or v != v):
-        return None
-    return str(v)
-
-
 def get_red_source_ids(radar_path: Path | None = None) -> list[str]:
     """Read radar_summary.json and return list of RED source IDs.
 
