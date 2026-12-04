@@ -29,6 +29,7 @@ from urllib.parse import urlsplit
 from scripts._constants import load_registry, stale_reason_from_exception
 from scripts.engine.quarantine import QUARANTINE_REASONS
 from scripts.engine.report import build_report
+from scripts.licenses import license_breakdown
 from scripts.source_run import build_state
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -65,6 +66,32 @@ def _load_inventory_rows() -> dict[str, list[dict]]:
             continue
         result.setdefault(sid, []).append(r)
     return result
+
+
+def _load_inventory_licenses() -> dict[str, list[str | None]]:
+    """``license_id`` per fonte da **tutto** l'inventory, quarantena inclusa.
+
+    Stessa regola di ``derive_licenses``: la licenza è metadata della fonte, non
+    un'osservazione validata, quindi non si filtra sulle righe stale.
+    """
+    path = (
+        REPO_ROOT / "data" / "catalog_inventory" / "generated" / "catalog_inventory_latest.parquet"
+    )
+    if not path.exists():
+        return {}
+    import duckdb
+
+    con = duckdb.connect()
+    try:
+        rows = con.execute(
+            f"SELECT source_id, license_id FROM '{path}' WHERE license_id IS NOT NULL"
+        ).fetchall()
+    finally:
+        con.close()
+    out: dict[str, list[str | None]] = {}
+    for source_id, license_id in rows:
+        out.setdefault(str(source_id), []).append(license_id)
+    return out
 
 
 def _load_inventory_report() -> dict:
@@ -196,6 +223,43 @@ def _portal_url(cfg: dict) -> str | None:
     return _human_url(base)
 
 
+def license_fields(cfg: dict, license_items: list[dict] | None = None) -> dict:
+    """Campi licenza della riga dashboard, appiattiti dal blocco del registry.
+
+    Il registry tiene ``license`` come oggetto (id/title/url/attribution); il
+    dashboard espone campi piatti così i consumer non devono conoscere la forma
+    annidata.
+
+    Stati: ``declared`` (licenza unica nel registry), ``mixed`` (l'inventario
+    mostra ≥2 licenze riconosciute e il registry non ne dichiara una), ``unknown``.
+    La lista ``licenses`` compare solo per ``mixed``: il registry resta pulito.
+    """
+    raw = cfg.get("license")
+    if isinstance(raw, str):
+        raw = {"id": raw}
+    block = raw if isinstance(raw, dict) else {}
+    license_id = block.get("id") or None
+
+    fields: dict = {
+        "license": license_id,
+        "license_title": block.get("title"),
+        "license_url": block.get("url"),
+        "license_attribution": block.get("attribution"),
+    }
+    if license_id:
+        fields["license_status"] = "declared"
+        return fields
+
+    items = [i for i in (license_items or []) if i.get("items")]
+    if len(items) >= 2:
+        fields["license_status"] = "mixed"
+        fields["licenses"] = items
+        return fields
+
+    fields["license_status"] = "unknown"
+    return fields
+
+
 def _dashboard_row(
     source_id: str,
     cfg: dict,
@@ -203,6 +267,7 @@ def _dashboard_row(
     state: dict,
     radar_result: dict | None,
     captured_at: str | None,
+    license_items: list[dict] | None = None,
 ) -> dict:
     """Riga di ``sources_dashboard.json`` per una fonte.
 
@@ -216,8 +281,7 @@ def _dashboard_row(
         "protocol": cfg.get("protocol"),
         "base_url": cfg.get("base_url"),
         "portal_url": _portal_url(cfg),
-        "license": cfg.get("license"),
-        "license_status": "declared" if cfg.get("license") else "unknown",
+        **license_fields(cfg, license_items),
         "radar": (radar_result or {}).get("status"),
         "inventory_items": state["rows_total"],
         "scored_items": state["validated_groups"],
@@ -240,6 +304,25 @@ def _dashboard_row(
     }
 
 
+def build_dashboard(source_summaries: list[dict]) -> dict:
+    """Payload di ``sources_dashboard.json``."""
+    return {
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "report_version": 2,
+        "total_sources": len(source_summaries),
+        "summary": {
+            "by_verdict": dict(Counter(s["verdict"] for s in source_summaries if s["verdict"])),
+            "by_protocol": dict(Counter(s["protocol"] for s in source_summaries)),
+            "tot_inventory_items": sum(s["inventory_items"] for s in source_summaries),
+            "tot_scored_items": sum(s["scored_items"] for s in source_summaries),
+            "tot_reachable": sum(s["reachable"] for s in source_summaries),
+            "tot_csv_count": sum(s["csv_count"] for s in source_summaries),
+            "tot_datasets_in_use": sum(s["datasets_in_use"] for s in source_summaries),
+        },
+        "sources": source_summaries,
+    }
+
+
 def main() -> int:
     t_start = datetime.now()
 
@@ -247,6 +330,7 @@ def main() -> int:
     reg = load_registry()
     radar_map = _load_radar()
     inventory_rows = _load_inventory_rows()
+    inventory_licenses = _load_inventory_licenses()
     inventory_report = _load_inventory_report()
     sc_results = _load_source_check()
     pipeline_summary = _load_pipeline_summary()
@@ -316,7 +400,15 @@ def main() -> int:
             timings=report.get("timing") or {},
         )
         source_summaries.append(
-            _dashboard_row(source_id, cfg, report, state, radar_result, captured_at)
+            _dashboard_row(
+                source_id,
+                cfg,
+                report,
+                state,
+                radar_result,
+                captured_at,
+                license_breakdown(inventory_licenses.get(source_id, [])),
+            )
         )
 
     # 3b. Pulizia report orfani (fonti rimosse dal registry)
@@ -325,21 +417,7 @@ def main() -> int:
         print(f"🧹 Rimossi {len(pruned)} report orfani: {', '.join(pruned)}")
 
     # 4. Dashboard index
-    dashboard = {
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "report_version": 2,
-        "total_sources": len(reg),
-        "summary": {
-            "by_verdict": dict(Counter(s["verdict"] for s in source_summaries if s["verdict"])),
-            "by_protocol": dict(Counter(s["protocol"] for s in source_summaries)),
-            "tot_inventory_items": sum(s["inventory_items"] for s in source_summaries),
-            "tot_scored_items": sum(s["scored_items"] for s in source_summaries),
-            "tot_reachable": sum(s["reachable"] for s in source_summaries),
-            "tot_csv_count": sum(s["csv_count"] for s in source_summaries),
-            "tot_datasets_in_use": sum(s["datasets_in_use"] for s in source_summaries),
-        },
-        "sources": source_summaries,
-    }
+    dashboard = build_dashboard(source_summaries)
 
     dashboard_path = REPO_ROOT / "data" / "reports" / "sources_dashboard.json"
     dashboard_path.write_text(json.dumps(dashboard, indent=2, ensure_ascii=False, default=str))

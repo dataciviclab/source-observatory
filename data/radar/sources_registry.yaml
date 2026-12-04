@@ -5,6 +5,10 @@ istat_sdmx:
   protocol: sdmx
   observation_mode: catalog-watch
   base_url: https://esploradati.istat.it/SDMXWS/rest/dataflow/IT1
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://www.istat.it/it/note-legali
   inventory:
     timeout: 600
   last_probed: '2026-12-04'
@@ -126,6 +130,10 @@ openbdap:
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_list?limit=1
+  license:
+    id: cc-by
+    title: Creative Commons Attribution (CC BY, versione non dichiarata)
+    url: https://opendefinition.org/licenses/cc-by/
   inventory:
     timeout: 1800
     package_search_page_size: 50
@@ -186,6 +194,10 @@ inail_opendata:
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://dati.gov.it/opendata/api/3/action/package_list?limit=1
+  license:
+    id: iodl-2.0
+    title: Italian Open Data License 2.0 (IODL 2.0)
+    url: https://www.dati.gov.it/content/italian-open-data-license-v20
   inventory:
     fq: organization:inail
     timeout: 180
@@ -285,6 +297,9 @@ dati_camera:
     - camera_voti
     - membri_governo
     - silos_infrastrutture
+  # Licenza non dichiarata: il DCAT di Camera è contraddittorio (20 statement
+  # schema.org/license = CC BY 4.0, 1 dct:license sul catalogo = CC BY 3.0 IT).
+  # Dichiararne una sarebbe una scelta nostra, non della fonte.
 dati_senato:
   name: Senato della Repubblica — Linked Data
   publisher: senato
@@ -349,6 +364,10 @@ ispra_linked_data:
   protocol: sparql
   observation_mode: catalog-watch
   base_url: https://dati.isprambiente.it/sparql
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://w3id.org/italia/controlled-vocabulary/licences/A21_CCBY40
   last_probed: '2026-12-04'
   catalog_baseline:
     captured_at: '2026-04-11'
@@ -397,6 +416,10 @@ consip_open_data:
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://dati.consip.it/api/3/action/package_list?limit=1
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://creativecommons.org/licenses/by/4.0/
   last_probed: '2026-12-04'
   catalog_baseline:
     captured_at: '2026-04-10'
@@ -429,6 +452,10 @@ lavoro_opendata:
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://dati.gov.it/opendata/api/3/action/package_list?limit=1
+  license:
+    id: cc-by
+    title: Creative Commons Attribution (CC BY, versione non dichiarata)
+    url: https://opendefinition.org/licenses/cc-by/
   inventory:
     fq: organization:ministero-del-lavoro
     timeout: 180
@@ -911,6 +938,10 @@ agid:
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://indicepa.gov.it/ipa-dati/api/3/action/package_list?limit=1
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://creativecommons.org/licenses/by/4.0/
   inventory:
     timeout: 180
   last_probed: '2026-12-04'
@@ -987,6 +1018,10 @@ mimit_rna:
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://dati.gov.it/opendata/api/3/action/package_list?limit=1
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://creativecommons.org/licenses/by/4.0/
   inventory:
     fq: organization:ministero-delle-imprese-e-del-made-in-italy
     timeout: 180
@@ -1023,6 +1058,10 @@ ministero_turismo_opendata:
   protocol: ckan
   observation_mode: radar-only
   base_url: https://dati.gov.it/opendata/api/3/action/package_list?limit=1
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://creativecommons.org/licenses/by/4.0/
   inventory:
     fq: organization:ministero-del-turismo
     timeout: 180
@@ -1049,6 +1088,10 @@ ministero_salute:
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://dati.gov.it/opendata/api/3/action/package_list?limit=1
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://creativecommons.org/licenses/by/4.0/
   inventory:
     fq: organization:ministero-della-salute
     timeout: 180
@@ -1082,6 +1125,10 @@ agcm:
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://dati.agcm.it/api/3/action/package_list?limit=1
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://creativecommons.org/licenses/by/4.0/
   user_agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko)
     Chrome/120.0.0.0 Safari/537.36
   probe_timeout: 45
@@ -1115,6 +1162,10 @@ unioncamere:
   protocol: ckan
   observation_mode: radar-only
   base_url: https://dati.gov.it/opendata/api/3/action/package_list?limit=1
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://creativecommons.org/licenses/by/4.0/
   last_probed: '2026-12-04'
   verdict: watchlist
   note: 'Canary di dati.gov.it, NON dell''ente: Unioncamere non ha un catalogo open
@@ -1129,6 +1180,10 @@ pagopa:
   protocol: ckan
   observation_mode: radar-only
   base_url: https://dati.gov.it/opendata/api/3/action/package_list?limit=1
+  license:
+    id: cc0-1.0
+    title: Creative Commons CC0 1.0 Universal (pubblico dominio)
+    url: https://creativecommons.org/publicdomain/zero/1.0/
   inventory:
     fq: organization:pagopa-s-p-a
     timeout: 180
@@ -1154,6 +1209,10 @@ art_opendata:
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://dati.gov.it/opendata/api/3/action/package_list?limit=1
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://creativecommons.org/licenses/by/4.0/
   inventory:
     fq: organization:autorita-di-regolazione-dei-trasporti
     timeout: 180
@@ -1333,3 +1392,27 @@ istat_dbnomics:
     - istat_trasporto_ferroviario
     - istat_trasporto_merci_strada
     - istat_va_branca
+
+eurostat:
+  name: Eurostat — Ufficio statistico dell'Unione europea
+  publisher: eurostat
+  source_kind: api
+  protocol: rest
+  observation_mode: radar-only
+  base_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/
+  probe:
+    path: nama_10_gdp?geo=IT&time=2023
+    expect_status: 200
+    expect_content_type: json
+    timeout: 30
+  license:
+    id: eu-reuse-2011-833
+    title: Riuso dei documenti UE con citazione della fonte (Decisione 2011/833/UE)
+    url: https://ec.europa.eu/eurostat/web/main/help/copyright-notice
+    attribution: 'Fonte: Eurostat, [dataset], [data di accesso]'
+  last_probed: '2026-12-04'
+  verdict: go
+  note: 'Statistiche UE, fuori dal perimetro italiano: aggiunta perché è la fonte più
+    usata dai dataset del Lab (58). Riuso autorizzato con citazione della fonte
+    (Decisione 2011/833/UE); i contenuti editoriali del sito sono CC BY 4.0. Probe
+    sull''API JSON-stat: il dataflow SDMX completo pesa 38 MB e non è un health check.'
