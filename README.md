@@ -2,6 +2,9 @@
 
 **Monitoriamo le fonti pubbliche italiane: quali sono vive, quali cambiano, quali meritano di diventare dataset del Lab.**
 
+Eccezione dichiarata: `eurostat` (statistiche UE) è nel registro perché è la fonte più
+usata dai dataset del Lab, anche se non è italiana.
+
 Intelligence layer leggero per fonti pubbliche italiane — parte dell'ecosistema
 [DataCivicLab](https://github.com/dataciviclab).
 

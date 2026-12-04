@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dataciviclab/source-observatory/schemas/sources_registry.schema.json",
+  "title": "sources_registry.yaml",
+  "description": "Registro delle fonti osservate. Schema parziale: dichiara i campi che hanno un contratto (identità e licenza) e lascia passare la configurazione operativa (inventory, probe, catalog_baseline, source_check, ...), che non è consumata da altri repo.",
+  "type": "object",
+  "minProperties": 1,
+  "propertyNames": {
+    "pattern": "^[a-z0-9_]+$"
+  },
+  "additionalProperties": {
+    "$ref": "#/$defs/source"
+  },
+  "$defs": {
+    "license": {
+      "type": "object",
+      "description": "Licenza a livello di fonte. Presente solo quando la fonte la dichiara; la sua assenza significa unknown, non nessuna licenza.",
+      "required": ["id", "title", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identificatore stabile della licenza (es. cc-by-4.0, iodl-2.0, eu-reuse-2011-833)."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Etichetta leggibile mostrata nella scheda."
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://",
+          "description": "Pagina ufficiale dell'atto o della licenza."
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Testo di citazione richiesto dalla fonte, se previsto."
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["name", "protocol", "observation_mode"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "publisher": {"type": "string"},
+        "source_kind": {"enum": ["catalog", "api"]},
+        "protocol": {"enum": ["ckan", "html", "rest", "sdmx", "sparql"]},
+        "observation_mode": {"enum": ["catalog-watch", "radar-only"]},
+        "base_url": {
+          "type": "string",
+          "pattern": "^https?://",
+          "description": "Endpoint usato dal collector. Per le fonti CKAN non è un URL umano: vedi portal_url nel dashboard."
+        },
+        "license": {"$ref": "#/$defs/license"},
+        "datasets_in_use": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Slug dei dataset ACB che usano la fonte. Sincronizzato da radar.yml; vuoto = nessun dataset del Lab la usa."
+        },
+        "probe": {
+          "type": "object",
+          "description": "Override del probe (method/path/json/expect) per fonti che non rispondono a un GET."
+        }
+      }
+    }
+  }
+}
