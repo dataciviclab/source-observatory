@@ -103,7 +103,8 @@ operativo degli agenti.
 pip install -e ".[dev]"
 ```
 
-Il pacchetto espone 5 entry point CLI:
-`so-observatory-mcp` · `so-run-pipeline` · `so-build-reports` · `so-radar-check`
+Il pacchetto espone 7 entry point CLI:
+`source-observatory-mcp` · `so-radar-check` · `so-build-reports` · `so-run-pipeline` ·
+`so-source` · `so-catalog` · `so-catalog-coverage`
 
 Parte del [DataCivicLab](https://github.com/dataciviclab).
