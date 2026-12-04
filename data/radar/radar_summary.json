@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03T02:03:42.556519+00:00",
-  "probe_date": "2026-12-03",
+  "generated_at": "2026-12-04T04:10:20.723177+00:00",
+  "probe_date": "2026-12-04",
   "sources_total": 41,
   "status_counts": {
-    "GREEN": 36,
-    "YELLOW": 5,
+    "GREEN": 39,
+    "YELLOW": 2,
     "RED": 0
   },
   "persistent_red": 0,
@@ -19,16 +19,16 @@
     },
     {
       "id": "anac",
-      "status": "YELLOW",
+      "status": "GREEN",
       "protocol": "ckan",
-      "http_code": "403",
+      "http_code": "200",
       "note": null,
       "ssl_fallback_used": false
     },
     {
       "id": "inps",
       "status": "GREEN",
-      "protocol": "ckan",
+      "protocol": "rest",
       "http_code": "200",
       "note": null,
       "ssl_fallback_used": false
@@ -37,8 +37,8 @@
       "id": "openbdap",
       "status": "YELLOW",
       "protocol": "ckan",
-      "http_code": "-",
-      "note": "Retry timeout/connection: Timeout (ReadTimeout)",
+      "http_code": "200",
+      "note": "CKAN API returned non-JSON content",
       "ssl_fallback_used": false
     },
     {
@@ -99,17 +99,17 @@
     },
     {
       "id": "mur_ustat",
-      "status": "YELLOW",
+      "status": "GREEN",
       "protocol": "ckan",
-      "http_code": "-",
-      "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
+      "http_code": "200",
+      "note": null,
       "ssl_fallback_used": false
     },
     {
       "id": "opencoesione",
-      "status": "YELLOW",
+      "status": "GREEN",
       "protocol": "html",
-      "http_code": "403",
+      "http_code": "200",
       "note": null,
       "ssl_fallback_used": false
     },
