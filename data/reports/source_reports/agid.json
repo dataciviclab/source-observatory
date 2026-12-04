@@ -1,6 +1,6 @@
 {
   "source_id": "agid",
-  "generated_at": "2026-12-03T19:53:34+00:00",
+  "generated_at": "2026-12-04T11:13:17+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Portale CKAN diretto IPA (indicepa.gov.it). Enti, unità organizzative, PEC, domicili digitali, responsabili transizione digitale, servizi digitali, fatturazione elettronica, cloud. Codice_IPA chiave di join con ANAC. Nota: i package hanno resource xlsx,json o txt,json; il validator tabellare li tratta come non-CSV (reachable=None), quindi il validate resta 0/27 finché non esiste un percorso XLSX / formato per-resource. L'inventory resta valido per il catalog-watch.",
-    "last_probed": "2026-12-03",
+    "last_probed": "2026-12-04",
     "name": "AgID — IndicePA"
   },
   "health": {
@@ -25,8 +25,8 @@
     "active_items": 27,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-03T19:46:19+00:00",
-    "checked_at": "2026-12-03T19:46:19+00:00",
+    "captured_at": "2026-12-04T11:04:46+00:00",
+    "checked_at": "2026-12-04T11:04:46+00:00",
     "freshness_basis": "source",
     "baseline_value": 27,
     "baseline_date": "2026-11-06",
@@ -40,7 +40,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T19:53:34Z",
+    "last_run": "2026-12-04T11:13:17Z",
     "groups_total": 27,
     "groups_checked": 27,
     "groups_probed": 0,

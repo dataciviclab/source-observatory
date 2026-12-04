@@ -1,6 +1,6 @@
 {
   "source_id": "mimit_rna",
-  "generated_at": "2026-12-03T19:53:34+00:00",
+  "generated_at": "2026-12-04T11:13:17+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Fonte via dati.gov.it (harvesting) + portale Incentivi Italia (MIMIT). RNA — Registro Nazionale Aiuti di Stato. 142 dataset mensili Aiuti (2016-11→2026-10, XML, ~500 MB/mese non compresso) + 257 dataset Misure (1994-01→2027, XML). Dal 2026 i file sono serviti dal portale Incentivi Italia: https://www.incentivitalia.gov.it/open-data — il vecchio www.rna.gov.it reindirizza lì restituendo HTML, non XML. NB: su dati.gov.it le resource sono registrate con http:// (reset) o con il vecchio host rna.gov.it → source_check reachable=0; non impatta la pipeline Lab, che scarica gli URL diretti https. Altissimo valore civico: tracciamento aiuti pubblici alle imprese con beneficiario, CF, importo, regione, CUP.",
-    "last_probed": "2026-12-03",
+    "last_probed": "2026-12-04",
     "name": "MIMIT — RNA Aiuti di Stato"
   },
   "health": {
@@ -25,8 +25,8 @@
     "active_items": 398,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-03T19:46:19+00:00",
-    "checked_at": "2026-12-03T19:46:19+00:00",
+    "captured_at": "2026-12-04T11:04:46+00:00",
+    "checked_at": "2026-12-04T11:04:46+00:00",
     "freshness_basis": "source",
     "baseline_value": 370,
     "baseline_date": "2026-05-24",
@@ -41,7 +41,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T19:53:34Z",
+    "last_run": "2026-12-04T11:13:17Z",
     "groups_total": 43,
     "groups_checked": 43,
     "groups_probed": 0,

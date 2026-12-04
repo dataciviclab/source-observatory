@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-03T19:46:19+00:00",
+  "captured_at": "2026-12-04T11:04:46+00:00",
   "sources_checked": 41,
   "signals": [
     {
@@ -7,9 +7,9 @@
       "protocol": "ckan",
       "signal_type": "missing_data",
       "result": "regressione",
-      "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
-      "metric_value": 5,
-      "suggested_action": "verify used items"
+      "detail": "verdict=STALE; items=39",
+      "metric_value": 0,
+      "suggested_action": "refresh inventory"
     },
     {
       "source": "adm_opendata",
@@ -205,8 +205,8 @@
       "protocol": "sdmx",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=5051; probed=3662; reachable=0.0%",
-      "metric_value": 3662,
+      "detail": "verdict=INVENTORY_CHANGED; items=5052; probed=3663; reachable=0.0%",
+      "metric_value": 3663,
       "suggested_action": "review inventory changes"
     },
     {

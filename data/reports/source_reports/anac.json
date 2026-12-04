@@ -1,6 +1,6 @@
 {
   "source_id": "anac",
-  "generated_at": "2026-12-03T19:53:34+00:00",
+  "generated_at": "2026-12-04T11:13:17+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,12 +11,12 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Portale CKAN diretto ANAC (dati.anticorruzione.it). WAF: richiede User-Agent browser. 70 dataset: CIG (2007-2023), SMARTCIG, OCDS, stazioni appaltanti, aggiudicatari, subappalti, varianti, PNRR indicatori, SOA. CC-BY-SA 4.0.",
-    "last_probed": "2026-12-03",
+    "last_probed": "2026-12-04",
     "name": "ANAC — Open Data"
   },
   "health": {
-    "radar_status": "YELLOW",
-    "http_code": "403",
+    "radar_status": "GREEN",
+    "http_code": "200",
     "note": null,
     "ssl_fallback": false
   },
@@ -25,8 +25,8 @@
     "active_items": 70,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-03T19:46:19+00:00",
-    "checked_at": "2026-12-03T19:46:19+00:00",
+    "captured_at": "2026-12-04T11:04:46+00:00",
+    "checked_at": "2026-12-04T11:04:46+00:00",
     "freshness_basis": "source",
     "baseline_value": 70,
     "baseline_date": "2026-11-06",
@@ -45,7 +45,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-03T19:53:34Z",
+    "last_run": "2026-12-04T11:13:17Z",
     "groups_total": 48,
     "groups_checked": 48,
     "groups_probed": 47,
