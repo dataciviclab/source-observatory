@@ -20,10 +20,10 @@ radar ── gate ── catalog-watch ── catalog-inventory ── pipeline 
 Qui stanno:
 
 - `sources_registry.yaml` — registro di tutte le fonti osservate
-- `scripts/` — radar check, inventory, pipeline, report
+- `scripts/` — radar check, inventory, pipeline, report, query artifact (`so-source`)
 - `scripts/pipeline/` — merge + validate (produce `validated.parquet`)
 - `skills/` — guide operative per agenti (source-check, inventory-triage, portal-scout)
-- `so_mcp/` — layer MCP read-only sugli artifact
+- `so_mcp/` — adapter MCP deprecato (rimozione 2026-12-19)
 - `data/` — artifact versionati: radar_summary, radar_history
 - workflow CI: `radar.yml` (daily), `observatory.yml` (weekly)
 

@@ -150,3 +150,61 @@ class TestRun:
         rc = main(["run", "nope"])
         assert rc == 2
         assert "non presente nel registry" in capsys.readouterr().err
+
+
+class TestArtifactCommands:
+    """I comandi artifact sostituiscono i tool MCP deprecati (2026-12-05)."""
+
+    @pytest.mark.contract
+    def test_search_json(self, monkeypatch, capsys):
+        from scripts import inventory_query
+
+        def fake(**kwargs):
+            return {
+                "filters": {"query": kwargs["query"]},
+                "results": [{"source_id": "a", "title": "T"}],
+                "returned": 1,
+                "has_more": False,
+            }
+
+        monkeypatch.setattr(inventory_query, "inventory_search", fake)
+        rc = main(["search", "pensioni", "--json"])
+        assert rc == 0
+        data = json.loads(capsys.readouterr().out)
+        assert data["returned"] == 1
+
+    @pytest.mark.contract
+    def test_find_url_json(self, monkeypatch, capsys):
+        from scripts import find_url
+
+        monkeypatch.setattr(
+            find_url,
+            "find_by_url",
+            lambda url: {"query_url": url, "validated_groups": [], "catalog_inventory": []},
+        )
+        rc = main(["find-url", "https://example.test", "--json"])
+        assert rc == 0
+        data = json.loads(capsys.readouterr().out)
+        assert data["query_url"] == "https://example.test"
+
+    @pytest.mark.contract
+    def test_check_include_diff_json(self, monkeypatch, capsys):
+        from scripts import source_check_query
+
+        monkeypatch.setattr(
+            source_check_query,
+            "inventory_status",
+            lambda source_id=None: {
+                "sources": [{"source_id": source_id, "status": "ok"}],
+                "captured_at": "2026-12-05",
+            },
+        )
+        monkeypatch.setattr(
+            source_check_query,
+            "inventory_diff",
+            lambda source_id: {"source_id": source_id, "inventory_total": 3},
+        )
+        rc = main(["check", "--source-id", "aci", "--include-diff", "--json"])
+        assert rc == 0
+        data = json.loads(capsys.readouterr().out)
+        assert data["diff"]["inventory_total"] == 3

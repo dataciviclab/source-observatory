@@ -13,7 +13,7 @@ from typing import Any
 
 from lab_connectors.duckdb import gcs_connect
 
-from . import _artifact
+from scripts import artifacts as _artifact
 
 
 def inventory_search(

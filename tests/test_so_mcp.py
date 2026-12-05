@@ -7,10 +7,10 @@ import duckdb  # noqa: E402
 import pandas as pd  # must be before duckdb
 import pytest
 
-from so_mcp import _artifact
-from so_mcp._find_url import find_by_url
-from so_mcp._inventory_search import inventory_search
-from so_mcp._source_check import (
+from scripts import artifacts as _artifact
+from scripts.find_url import find_by_url
+from scripts.inventory_query import inventory_search
+from scripts.source_check_query import (
     inventory_diff,
     inventory_status,
     query_inventory,

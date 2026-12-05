@@ -1,12 +1,18 @@
-"""CLI comandi singola-fonte — probe, inventory, report, status.
+"""CLI del Source Observatory — probe, inventory, report, stato e query artifact.
 
-Equivalente CLI dei tool MCP per umani e script senza MCP:
+Interfaccia canonica per umani e agenti (il server MCP è deprecato):
 
   so-source probe <id>       Probe HTTP di una fonte → GREEN/YELLOW/RED
-  so-source inventory <id>   Inventario della fonte → conteggi, formati
+  so-source inventory <id>   Inventario live della fonte → conteggi, formati
   so-source report <id>      Source report completo (legge dal catalog per-repo
                              o dal registry centrale)
   so-source status           Riepilogo: fonti, radar, verdict
+  so-source search [query]   Cerca nell'inventory pubblicato (full-text,
+                             --keyword, o lista item con --source-id)
+  so-source find-url <url>   Cerca un URL in validated + inventory
+  so-source check            Query validated.parquet o stato build inventory
+                             (--include-diff per lo stato per fonte)
+  so-source dashboard        KPI di tutte le fonti (sources_dashboard.json)
 
 Le fonti si risolvono da:
   1. [tool.observatory] del pyproject nel CWD (o --repo-root)
@@ -248,13 +254,164 @@ def cmd_status(args: argparse.Namespace) -> int:
     return 0
 
 
+# ── so-search ────────────────────────────────────────────────────────────────
+
+
+def cmd_search(args: argparse.Namespace) -> int:
+    from scripts.inventory_query import inventory_search
+
+    result = inventory_search(
+        query=args.query,
+        source_id=args.source_id,
+        protocol=args.protocol,
+        keyword=args.keyword,
+        limit=args.limit,
+        offset=args.offset,
+    )
+    if result.get("error"):
+        print(f"❌ {result.get('message') or result['error']}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False, default=str))
+        return 0
+
+    if "sources" in result:
+        print(
+            f"🔎 '{result['keyword']}': {result['returned']} fonti "
+            f"(inventory: {result['total_items_in_inventory']} item)"
+        )
+        for row in result["sources"]:
+            print(
+                f"  {row['source_id']:<28} {row['protocol']:<8} "
+                f"{row['item_count']:>6} item  {row['organizations'] or ''}"
+            )
+        return 0
+
+    label_query = (result.get("filters") or {}).get("query") or args.source_id
+    print(
+        f"🔎 '{label_query}': {result['returned']} risultati"
+        f"{' (altri disponibili)' if result.get('has_more') else ''}"
+    )
+    for row in result.get("results", []):
+        label = row.get("title") or row.get("item_name") or row.get("item_id") or ""
+        print(f"  {row.get('source_id', '?'):<28} {str(label)[:70]}")
+    return 0
+
+
+# ── so-find-url ──────────────────────────────────────────────────────────────
+
+
+def cmd_find_url(args: argparse.Namespace) -> int:
+    from scripts.find_url import find_by_url
+
+    result = find_by_url(args.url)
+    if result.get("error"):
+        print(f"❌ {result.get('message') or result['error']}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False, default=str))
+        return 0
+
+    print(f"🔗 {result['query_url']}")
+    print(f"  validated: {len(result.get('validated_groups', []))} gruppi")
+    for row in result.get("validated_groups", [])[:5]:
+        label = row.get("url") or row.get("source_id") or ""
+        print(f"    {str(label)[:80]}")
+    print(f"  inventory: {len(result.get('catalog_inventory', []))} item")
+    for row in result.get("catalog_inventory", [])[:5]:
+        label = row.get("title") or row.get("item_name") or row.get("item_id") or ""
+        print(f"    {str(label)[:80]}")
+    for key in ("validated_error", "catalog_inventory_error"):
+        if result.get(key):
+            print(f"  {key}: {result[key]}", file=sys.stderr)
+    return 0
+
+
+# ── so-check ─────────────────────────────────────────────────────────────────
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    from scripts.source_check_query import inventory_diff, inventory_status, query_inventory
+
+    if args.include_diff:
+        result: dict[str, Any] = inventory_status(args.source_id)
+        if args.source_id and "error" not in result:
+            result["diff"] = inventory_diff(args.source_id)
+    else:
+        result = query_inventory(
+            source_id=args.source_id,
+            min_score=args.min_score,
+            limit=args.limit,
+            has_results=args.has_results,
+            grouped=args.grouped,
+        )
+    if result.get("error"):
+        print(f"❌ {result['error']}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False, default=str))
+        return 0
+
+    rows = result.get("results", [])
+    if rows:
+        print(f"✅ validated: {len(rows)} risultati")
+        for row in rows:
+            label = row.get("dataset_group") or row.get("item_id") or row.get("source_id") or ""
+            score = row.get("best_score", row.get("readiness_score", "?"))
+            print(f"  {str(row.get('source_id', '?')):<24} score={str(score):<4} {str(label)[:60]}")
+        return 0
+
+    sources = result.get("sources", [])
+    print(f"📋 inventory report: {len(sources)} fonti (captured {result.get('captured_at', '?')})")
+    for row in sources:
+        print(
+            f"  {row.get('source_id', '?'):<24} "
+            f"status={str(row.get('status', '?')):<12} rows={row.get('rows', 0)}"
+        )
+    return 0
+
+
+# ── so-dashboard ─────────────────────────────────────────────────────────────
+
+
+def cmd_dashboard(args: argparse.Namespace) -> int:
+    from scripts.source_report import dashboard
+
+    result = dashboard()
+    if result.get("error"):
+        print(f"❌ {result['error']}", file=sys.stderr)
+        return 2
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False, default=str))
+        return 0
+
+    print(
+        f"📊 dashboard: {result.get('total_sources', '?')} fonti "
+        f"(generated {result.get('generated_at', '?')})"
+    )
+    summary = result.get("summary") or {}
+    if summary:
+        print(f"  summary: {json.dumps(summary, ensure_ascii=False)}")
+    for row in result.get("sources", []):
+        print(
+            f"  {str(row.get('source_id', '?')):<28} "
+            f"radar={str(row.get('radar')):<8} "
+            f"inventory={row.get('inventory_items', 0):<6} "
+            f"verdict={row.get('verdict', '?')}"
+        )
+    return 0
+
+
 # ── CLI ──────────────────────────────────────────────────────────────────────
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="so-source",
-        description="Comandi singola-fonte: probe, inventory, report, status.",
+        description=(
+            "Comandi del Source Observatory: probe, inventory, report, run, status "
+            "e query artifact (search, find-url, check, dashboard)."
+        ),
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -285,6 +442,38 @@ def main(argv: list[str] | None = None) -> int:
 
     p_status = sub.add_parser("status", help="Riepilogo stato")
     p_status.set_defaults(func=cmd_status)
+
+    p_search = sub.add_parser(
+        "search", help="Cerca nell'inventory pubblicato (full-text, keyword o fonte)"
+    )
+    p_search.add_argument("query", nargs="?", default=None, help="Testo da cercare")
+    p_search.add_argument("--source-id", default=None)
+    p_search.add_argument("--protocol", default=None)
+    p_search.add_argument("--keyword", default=None, help="Raggruppa per fonte (recommend)")
+    p_search.add_argument("--limit", type=int, default=25)
+    p_search.add_argument("--offset", type=int, default=0)
+    p_search.add_argument("--json", action="store_true", help="Output JSON")
+    p_search.set_defaults(func=cmd_search)
+
+    p_find_url = sub.add_parser("find-url", help="Cerca un URL in validated + inventory")
+    p_find_url.add_argument("url")
+    p_find_url.add_argument("--json", action="store_true", help="Output JSON")
+    p_find_url.set_defaults(func=cmd_find_url)
+
+    p_check = sub.add_parser("check", help="Query validated.parquet o stato build inventory")
+    p_check.add_argument("--source-id", default=None)
+    p_check.add_argument("--min-score", type=int, default=None)
+    p_check.add_argument("--limit", type=int, default=50)
+    p_check.add_argument("--grouped", action="store_true")
+    p_check.add_argument("--include-diff", action="store_true")
+    p_check.add_argument("--has-results", dest="has_results", action="store_true", default=None)
+    p_check.add_argument("--no-has-results", dest="has_results", action="store_false")
+    p_check.add_argument("--json", action="store_true", help="Output JSON")
+    p_check.set_defaults(func=cmd_check)
+
+    p_dashboard = sub.add_parser("dashboard", help="KPI di tutte le fonti")
+    p_dashboard.add_argument("--json", action="store_true", help="Output JSON")
+    p_dashboard.set_defaults(func=cmd_dashboard)
 
     args = parser.parse_args(argv)
     return args.func(args)

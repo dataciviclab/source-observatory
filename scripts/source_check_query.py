@@ -11,9 +11,9 @@ from typing import Any
 
 from lab_connectors.duckdb import gcs_connect
 
-from . import _artifact
+from scripts import artifacts as _artifact
 
-logger = logging.getLogger("so_mcp._source_check")
+logger = logging.getLogger("scripts.source_check_query")
 
 
 def query_inventory(

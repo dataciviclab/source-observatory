@@ -23,33 +23,32 @@ Questo workflow serve a chiudere il gap tra un inventory ampio/rumoroso e i work
 
 Usalo quando hai già uno di questi input:
 - `data/catalog_inventory/generated/*.parquet` (generato dalla CI o manualmente)
-- Accesso al layer MCP SO (per consultare artifact senza scaricare file)
+- CLI `so-source` (per consultare gli artifact senza scaricare file)
 
 Usalo soprattutto se devi capire rapidamente cosa vale la pena approfondire e cosa ignorare senza perdere tempo.
 
 ## Non usarlo quando
 
 - Devi verificare davvero una singola fonte: in quel caso fai [source-check.md](./source-check.md).
-- Vuoi una panoramica rapida di tutte le fonti: usa `so_dashboard()` via MCP.
+- Vuoi una panoramica rapida di tutte le fonti: usa `so-source dashboard`.
 - L'inventory non è leggibile o non hai abbastanza metadati minimi per triagiarlo.
 
-## Pre-check MCP (prima di aprire il parquet)
+## Pre-check artifact (prima di aprire il parquet)
 
-Prima di toccare l'inventory parquet, consulta gli artifact SO via MCP per orientarti:
+Prima di toccare l'inventory parquet, consulta gli artifact SO via CLI per orientarti:
 
-```
-1. so_inventory_search(query=)  → cerca nell'inventory se la fonte esiste già
-2. so_source_check(include_diff=True) → stato build inventory: ok/error/protocol_not_supported
-3. so_source_report(<source_id>)  → report completo per fonte (include segnali e health)
-4. so_dashboard()               → KPI riassuntivi di tutte le fonti
+```bash
+so-source search "<query>" --json          # cerca nell'inventory se la fonte esiste già
+so-source check --include-diff --json      # stato build inventory: ok/error/protocol_not_supported
+so-source report <source_id>               # report completo per fonte (segnali e health)
+so-source dashboard --json                 # KPI riassuntivi di tutte le fonti
 ```
 
 **Alternativa compatta**: se conosci già lo `source_id`, usa
-`so_source_report(<source_id>)` che dà identity, health, inventory,
-source_check, segnali e verdict in una chiamata sola.
-Per KPI su tutte le fonti, usa `so_dashboard()`.
+`so-source report <source_id>` (identity, health, inventory, source_check,
+segnali e verdict). Per KPI su tutte le fonti usa `so-source dashboard`.
 
-**Se `so_source_check(include_diff=True)` mostra error per una fonte**: l'inventory di quella fonte è inaffidabile — salta il triage per quella fonte o interpreta i risultati con cautela.
+**Se `so-source check --include-diff` mostra error per una fonte**: l'inventory di quella fonte è inaffidabile — salta il triage per quella fonte o interpreta i risultati con cautela.
 
 **Se il report mostra segnale stabile**: il catalogo è stabile, nessun bisogno urgente di re-inventory.
 
@@ -63,7 +62,7 @@ Per KPI su tutte le fonti, usa `so_dashboard()`.
 
 ### 1. Inquadra l'inventory
 Identifica il catalogo, la data dell'inventory e la dimensione della lista.
-Se hai già consultato `so_source_check(include_diff=True)` e `so_source_report()`, integra qui il risultato.
+Se hai già consultato `so-source check --include-diff` e `so-source report`, integra qui il risultato.
 
 ### 2. Definisci il criterio di triage
 Dichiara cosa stai cercando (es. nuovi dataset su un tema specifico, aggiornamenti rilevanti, risorse candidate per il Lab).
@@ -90,7 +89,7 @@ la pertinenza con una domanda civica, e che porti a una issue intake in DI.
 
 - `inventory-triage` -> prepara il terreno via triage di una lista.
 - [source-check.md](./source-check.md) -> verifica una fonte specifica.
-- `so_dashboard()` / `so_source_report()` -> report sintetici per fonte (prodotti dalla CI).
+- `so-source dashboard` / `so-source report` -> report sintetici per fonte (prodotti dalla CI).
 
 ## Output atteso
 

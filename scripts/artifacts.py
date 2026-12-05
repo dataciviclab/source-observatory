@@ -1,13 +1,11 @@
 """
-Shared artifact infrastructure for SO MCP modules.
+Shared artifact infrastructure for SO query modules.
 
 Path constants, artifact resolution (local/GCS), env loading, and helper
-utilities used by all other ``so_mcp/_*.py`` modules.
+utilities used by ``scripts/inventory_query.py``, ``scripts/find_url.py`` and
+``scripts/source_check_query.py`` (and by the deprecated ``so_mcp`` adapter).
 
-Sibling modules import via ``from . import _artifact`` (package-relative import,
-relying on ``so_mcp/`` being installed or ``so_mcp/`` being in ``sys.path``).
-
-Path constants live in ``so_mcp/_paths.py`` — imported normally, no sys.path hack.
+Path constants live in ``scripts/paths.py``.
 """
 
 from __future__ import annotations
@@ -29,7 +27,7 @@ from lab_connectors.duckdb import safe_connect
 from lab_connectors.gcs.paths import CLEAN_BUCKET, parse_gs_url
 from lab_connectors.http import HttpClient
 
-from ._paths import (
+from scripts.paths import (
     CATALOG_INVENTORY_REPORT_PATH,
     CATALOG_SIGNALS_PATH,
     CHECK_PARQUET_PATH,
