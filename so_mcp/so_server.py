@@ -154,8 +154,8 @@ def so_find_by_url(url: str) -> dict[str, Any]:
 
 @mcp.tool(
     description=(
-        "📋 Report sintetico di una fonte: health, inventory, source-check, "
-        "segnali e verdict operativo. "
+        "📋 Report sintetico di una fonte: health, inventory, source-check "
+        "e verdict operativo. "
         "Legge da data/reports/source_reports/{source_id}.json (git, prodotto dalla CI). "
         "Sostituisce so_source_overview per il consumo standard."
     ),

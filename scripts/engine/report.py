@@ -598,6 +598,22 @@ def build_report(
         if coverage_probed_pct > 100:
             coverage_anomaly = "probed_gt_total"
             coverage_probed_pct = 100.0
+
+    # H5: il denominatore "tutti i gruppi" schiaccia le fonti con formati non
+    # validabili (AGCM: 1081 xml/zip/pdf su 1086; OpenCoesione: 141 ZIP su 145).
+    # La copertura sui soli gruppi validabili dice quanto si è potuto verificare
+    # di ciò che era verificabile.
+    groups_validatable = (
+        max(0, groups_total - groups_not_checked - groups_blocked - groups_skipped)
+        if groups_total is not None
+        else None
+    )
+    coverage_validatable_pct = (
+        round(groups_probed / groups_validatable * 100, 1) if groups_validatable else None
+    )
+    if coverage_validatable_pct is not None and coverage_validatable_pct > 100:
+        # Stessa anomalia del denominatore pieno (probed > total): non pubblicare 166%.
+        coverage_validatable_pct = 100.0
     coverage_status = _coverage_status(
         groups_total=groups_total,
         groups_checked=groups_checked,
@@ -615,7 +631,9 @@ def build_report(
         "groups_not_checked": groups_not_checked,
         "groups_blocked": groups_blocked,
         "groups_skipped": groups_skipped,
+        "groups_validatable": groups_validatable,
         "coverage_probed_pct": coverage_probed_pct,
+        "coverage_validatable_pct": coverage_validatable_pct,
         "coverage_status": coverage_status,
         "coverage_anomaly": coverage_anomaly,
         # Alias legacy per un ciclo: ora è la copertura probed, non checked.
@@ -639,15 +657,6 @@ def build_report(
         "formato_aperto": compute_formato_aperto(results, rows),
     }
 
-    # Signals legacy: catalog_signals.json è ancora scritto per ACB.
-    signals = [
-        {
-            "type": "validated_metrics",
-            "result": "stabile",
-            "detail": "Metriche da validated.parquet.",
-        }
-    ]
-
     # Operational verdict
     operational_verdict = compute_operational_verdict(
         radar_result,
@@ -665,7 +674,6 @@ def build_report(
         "health": health,
         "inventory": inventory,
         "source_check": source_check,
-        "signals": signals,
         "operational_verdict": operational_verdict,
     }
 

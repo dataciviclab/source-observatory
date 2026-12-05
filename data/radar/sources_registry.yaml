@@ -165,6 +165,12 @@ dati_camera:
   protocol: sparql
   observation_mode: catalog-watch
   base_url: https://dati.camera.it/sparql
+  # Licenza a livello fonte: il nodo catalogo dichiara CC BY 3.0 IT via dct:license.
+  # I dataset non hanno licenza propria; i nodi schema:Website sono CC BY 4.0.
+  license:
+    id: cc-by-3.0-it
+    title: Creative Commons Attribution 3.0 Italia (CC BY 3.0 IT)
+    url: http://dati.camera.it/ocd/catalogue
   scraping_blocked: true
   scraping_blocked_reason: reCAPTCHA / WAF blocca richieste HTTP non-browser
   last_probed: '2026-12-05'
