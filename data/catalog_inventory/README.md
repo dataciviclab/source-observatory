@@ -69,13 +69,14 @@ Colonne chiave:
   dettaglio, quando la fonte le espone (per CKAN: resource preferita e dataset)
 - `resource_count` / `datastore_active`: numero di resource e disponibilità DataStore (CKAN)
 
-## Accesso via MCP
+## Accesso agli artifact
 
-I tool MCP SO forniscono accesso programmatico a questi artifact:
-- `so_source_check` — query parquet source-check-results con filtri per source e score (ex `so_inventory_query`)
-- `so_source_check(include_diff=True)` — legge `catalog_inventory_report.json` per stato build per fonte (ex `so_inventory_status`)
-- `so_inventory_search(query=)` — cerca item nell'inventory parquet per keyword (ex `so_catalog_inventory_search`)
-- `so_find_by_url` — trova un URL in entrambi i parquet (source-check + inventory)
+La CLI `so-source` legge questi artifact senza scaricarli a mano (il layer MCP
+`so_mcp` è deprecato dal 2026-12-05, rimozione 2026-12-19):
+- `so-source check` — query validated.parquet con filtri per source e score
+- `so-source check --include-diff` — legge `catalog_inventory_report.json` per lo stato build per fonte
+- `so-source search <query>` — cerca item nell'inventory parquet (full-text o per fonte)
+- `so-source find-url <url>` — trova un URL in entrambi i parquet (validated + inventory)
 
 GCS latest: `gs://dataciviclab-clean/catalog_inventory/catalog_inventory_latest.parquet`
 

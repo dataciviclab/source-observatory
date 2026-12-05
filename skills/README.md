@@ -26,11 +26,13 @@ source-check        → verifica singolo item → go intake / watchlist / no-go
     → archivio
 ```
 
-## MCP Tools
+## Comandi CLI
 
-I tool MCP (`so_*`) sono il layer di lettura degli artifact SO.
-Vengono usati dentro le skill per consultare radar, inventory e registry.
-Non sono skill themselves — sono strumenti a disposizione di chi esegue una skill.
+I comandi `so-source` (`search`, `find-url`, `check`, `dashboard`, `report`,
+`status`) sono il layer di lettura degli artifact SO e vengono usati dentro le
+skill per consultare radar, inventory e registry. Il server MCP `so_*` è
+deprecato dal 2026-12-05 (rimozione 2026-12-19); la mappa è nel
+[README del repo](../README.md#consultare-i-dati-artifact).
 
 ## Boundary rapido
 

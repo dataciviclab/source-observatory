@@ -20,63 +20,63 @@ Verifica se un portale è un catalogo osservabile e merita di essere aggiunto al
 
 Prima di qualsiasi probe, verifica che il portale non sia già nel sistema:
 
-```
-1. so_find_by_url(<URL>)     → è già in source_check o inventory?
-2. so_source_report(<source_id>) → già nel registry? (identity + verdict inclusi)
+```bash
+so-source find-url "<URL>"          # è già in validated o inventory?
+so-source report <source_id>        # già nel registry? (identity + verdict inclusi)
 ```
 
-**Se già catalogato (source_id noto)**: invece dei passaggi separati, usa
-`so_source_report(<source_id>)` per un quadro completo (identity + health +
-inventory + source_check + signals + verdict) in una chiamata sola.
-Poi restituisci `already_known` con riferimento all'entry registry.
+**Se già catalogato (source_id noto)**: usa `so-source report <source_id>` per
+un quadro completo (identity + health + inventory + source_check + signals +
+verdict). Poi restituisci `already_known` con riferimento all'entry registry.
 
 ## Steps
 
 ### 1. Probe base
 
-```
-toolkit_source(action="probe", url=<URL>)       → status, content-type, reachability
+```bash
+toolkit scout "<URL>" --json    # status, content-type, reachability
 ```
 
 Se non raggiungibile → `no-go` (fonte down).
 
 ### 2. Rileva protocollo
 
-Usa `toolkit_source(action="links")` per vedere se la pagina è HTML con link a dati:
+Usa `toolkit scout` per vedere se la pagina è HTML con link a dati: il campo
+`candidate_links` contiene link, formati e totale.
 
-```
-toolkit_source(action="links", url=<URL>) → lista link, formati, total
+```bash
+toolkit scout "<URL>" --json    # candidate_links: lista link, formati, total
 ```
 
 Poi testa i protocolli noti nell'ordine:
 
 **CKAN** — prova `/api/3/action/package_list`:
-```
-toolkit_source(action="probe", url=<base_url>/api/3/action/package_list?limit=1)
-   → se 200 + JSON: CKAN confermato
+```bash
+toolkit scout "<base_url>/api/3/action/package_list?limit=1" --json
+#   → se 200 + JSON: CKAN confermato
 ```
 
 **CKAN — verifica enumerateabilità** (solo se confermato CKAN):
-```
-toolkit_source(action="ckan", endpoint=<base_url>, package_id='<un_package_id_noto>')
-   → se success: catalog-watch confermato
+```bash
+toolkit scout "<base_url>/dataset/<un_package_id_noto>" --json
+#   → ckan_resources popolato: catalog-watch confermato
 ```
 
 **SDMX** — prova l'endpoint REST:
-```
-toolkit_source(action="probe", url=<base_url>/rest/dataflow)
-   → se 200 + XML/JSON: SDMX confermato
+```bash
+toolkit scout "<base_url>/rest/dataflow" --json
+#   → se 200 + XML/JSON: SDMX confermato
 ```
 
 **SPARQL** — verifica endpoint su path standard:
-```
-toolkit_source(action="probe", url=<base_url>/sparql?query=SELECT+1)
-   → se 200 + content-type application/sparql-results+json: sparql confermato
-   → se 200 + text/html: prova <base_url>/query o <base_url>/sparql
-   → se 400 + JSON: sparql presente (richiede query valida)
+```bash
+toolkit scout "<base_url>/sparql?query=SELECT+1" --json
+#   → se 200 + content-type application/sparql-results+json: sparql confermato
+#   → se 200 + text/html: prova <base_url>/query o <base_url>/sparql
+#   → se 400 + JSON: sparql presente (richiede query valida)
 ```
 
-**HTML generico** — se CKAN/SPARQL/SDMX falliti ma `toolkit_source(action="links")` trova link CSV/JSON/XLSX:
+**HTML generico** — se CKAN/SPARQL/SDMX falliti ma `toolkit scout` trova link CSV/JSON/XLSX in `candidate_links`:
 ```
 → HTML confermato, osservabile ma enumerateabilità limitata
 → observation_mode suggerito: radar-only

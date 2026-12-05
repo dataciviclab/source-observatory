@@ -1,4 +1,10 @@
-# Source Observatory MCP
+# Source Observatory MCP — DEPRECATO
+
+> **Deprecato il 2026-12-05, rimozione prevista il 2026-12-19.**
+> Usa la CLI `so-source`: `report`, `dashboard`, `search`, `check`, `find-url`
+> (mappa in [README del repo](../README.md#consultare-i-dati-artifact)).
+> Il layer di query è già in `scripts/`; questo package resta solo l'adapter
+> MCP fino alla rimozione.
 
 Layer MCP read-only sugli artifact prodotti da Source Observatory.
 

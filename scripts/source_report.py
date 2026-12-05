@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from ._paths import DASHBOARD_PATH, SOURCE_REPORTS_DIR
+from scripts.paths import DASHBOARD_PATH, SOURCE_REPORTS_DIR
 
 
 def source_report(source_id: str) -> dict[str, Any]:

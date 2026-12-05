@@ -1,6 +1,6 @@
 """Per-repo filesystem layout for the decentralized catalog engine.
 
-Il repo SO centrale usa ``so_mcp._paths`` (layout ``data/`` del proprio repo).
+Il repo SO centrale usa ``scripts.paths`` (layout ``data/`` del proprio repo).
 Questo modulo define il layout di un **repo dati** che genera il proprio
 ``registry/catalog.json`` con l'engine condiviso::
 

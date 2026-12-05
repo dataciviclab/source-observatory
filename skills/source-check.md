@@ -44,22 +44,22 @@ da triage interno), apriline una — la Domanda è l'ancora pubblica del filone.
 
 > Serie storica corta o chiusa **non è blocco** se la domanda civica regge da sola.
 
-## 3. Pre-check MCP (obbligatorio prima di iniziare)
+## 3. Pre-check artifact (obbligatorio prima di iniziare)
 
-Prima di toccare la fonte, consulta gli artifact SO via MCP per evitare
+Prima di toccare la fonte, consulta gli artifact SO via CLI per evitare
 duplicati e orientarti:
 
-```
-1. so_find_by_url(<URL>)       → la fonte è già in source_check o inventory?
-2. so_source_check(source_id=?, min_score=3) → score esistente per questa fonte
-3. toolkit_source(action="probe", url=<URL>)     → reachability rapida (toolkit MCP)
+```bash
+so-source find-url "<URL>"                        # la fonte è già in validated o inventory?
+so-source check --source-id <id> --min-score 3    # score esistente per questa fonte
+toolkit scout "<URL>" --json                      # reachability rapida (toolkit CLI)
 ```
 
-**Se la fonte è già nota (source_id conosciuto)**: sostituisci i passaggi
-1-2 con `so_source_report(<source_id>)` che dà identity + health + inventory +
-source_check + signals + verdict in una chiamata.
+**Se la fonte è già nota (source_id conosciuto)**: sostituisci i primi due
+comandi con `so-source report <source_id>`, che dà identity + health +
+inventory + source_check + signals + verdict.
 
-**Se `so_find_by_url` trova risultati**: la fonte è già catalogata — consulta
+**Se `so-source find-url` trova risultati**: la fonte è già catalogata — consulta
 i risultati prima di proseguire e possibilmente riutilizza evidenze esistenti.
 
 **Se il report mostra health RED**: valuta se il source-check ha senso (fonte

@@ -57,13 +57,22 @@ so-run-pipeline --workers 4
 so-build-reports
 ```
 
-## Consultare i dati (MCP)
+## Consultare i dati (artifact)
 
-Il layer MCP (`so_mcp/so_server.py`) è il modo consigliato per consultare gli
-artifact senza scaricare file. Espone 5 tool:
+Il server MCP `so_mcp` è **deprecato** dal 2026-12-05 e sarà rimosso il
+2026-12-19. Gli stessi artifact si consultano dalla CLI, senza JSON-RPC:
 
-`so_source_report` (report completo per fonte) · `so_dashboard` (KPI riassuntivi) ·
-`so_inventory_search` · `so_source_check` · `so_find_by_url`
+| Prima (MCP) | Ora (CLI) |
+|---|---|
+| `so_source_report(id)` | `so-source report <id>` |
+| `so_dashboard()` | `so-source dashboard [--json]` |
+| `so_inventory_search(...)` | `so-source search [query] [--keyword] [--source-id] [--json]` |
+| `so_source_check(...)` | `so-source check [--source-id] [--min-score] [--grouped] [--include-diff]` |
+| `so_find_by_url(url)` | `so-source find-url <url>` |
+
+Le funzioni di query vivono in `scripts/` (`inventory_query.py`, `find_url.py`,
+`source_check_query.py`, `source_report.py`); `so_mcp/` resta solo l'adapter
+MCP fino alla rimozione.
 
 ## Skills
 
@@ -105,7 +114,8 @@ pip install -e ".[dev]"
 ```
 
 Il pacchetto espone 7 entry point CLI:
-`source-observatory-mcp` · `so-radar-check` · `so-build-reports` · `so-run-pipeline` ·
-`so-source` · `so-catalog` · `so-catalog-coverage`
+`source-observatory-mcp` (deprecato, rimozione 2026-12-19) · `so-radar-check` ·
+`so-build-reports` · `so-run-pipeline` · `so-source` · `so-catalog` ·
+`so-catalog-coverage`
 
 Parte del [DataCivicLab](https://github.com/dataciviclab).

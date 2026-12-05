@@ -1,6 +1,6 @@
 """Costanti condivise tra gli script di source-observatory.
 
-Le costanti di path sono importate da ``so_mcp._paths`` (unica fonte).
+Le costanti di path sono importate da ``scripts.paths`` (unica fonte).
 Le utility (validate_schema, stale_reason, load/save) rimangono qui.
 
 ``so_mcp`` e' un package installato — import diretto, nessun sys.path hack.
@@ -36,41 +36,41 @@ from scripts.engine.formats import (  # noqa: F401
 from scripts.engine.formats import (  # noqa: F401
     format_score as format_score,
 )
-from so_mcp._paths import (
+from scripts.paths import (
     CATALOG_INVENTORY_DIR_PATH as CATALOG_INVENTORY_DIR_PATH,  # noqa: F401 — re‑export per scripts
 )
-from so_mcp._paths import (
+from scripts.paths import (
     CATALOG_INVENTORY_REPORT_PATH as CATALOG_INVENTORY_REPORT_PATH,  # noqa: F401
 )
-from so_mcp._paths import (
+from scripts.paths import (
     CATALOG_SIGNALS_PATH as CATALOG_SIGNALS_PATH,  # noqa: F401
 )
-from so_mcp._paths import (
+from scripts.paths import (
     CHECK_PARQUET_PATH as CHECK_PARQUET_PATH,  # noqa: F401
 )
-from so_mcp._paths import (
+from scripts.paths import (
     INVENTORY_PARQUET_PATH as INVENTORY_PARQUET_PATH,  # noqa: F401
 )
-from so_mcp._paths import (
+from scripts.paths import (
     RADAR_HISTORY_PATH as RADAR_HISTORY_PATH,  # noqa: F401
 )
-from so_mcp._paths import (
+from scripts.paths import (
     RADAR_SUMMARY_PATH as RADAR_SUMMARY_PATH,  # noqa: F401
 )
-from so_mcp._paths import (
+from scripts.paths import (
     REGISTRY_PATH as REGISTRY_PATH,  # noqa: F401
 )
-from so_mcp._paths import (
+from scripts.paths import (
     SCHEMA_DIR_PATH as SCHEMA_DIR_PATH,  # noqa: F401
 )
-from so_mcp._paths import (
+from scripts.paths import (
     STATUS_MD_PATH as STATUS_MD_PATH,  # noqa: F401
 )
-from so_mcp._paths import (
+from scripts.paths import (
     VALIDATED_PARQUET_PATH as VALIDATED_PARQUET_PATH,  # noqa: F401
 )
 
-# Repo root per path non esportati da so_mcp._paths (solo script).
+# Repo root per path non esportati da scripts.paths (solo script).
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
