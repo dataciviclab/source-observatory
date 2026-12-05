@@ -96,6 +96,7 @@ operativo degli agenti.
 - [runbook.md](docs/runbook.md) — guida operativa per radar, inventory, pipeline
 - [architecture.md](docs/architecture.md) — architettura del sistema
 - [catalog_watch_measurement_policy.md](docs/catalog_watch_measurement_policy.md)
+- [licenses.md](docs/licenses.md) — come si legge e si popola la licenza di una fonte
 
 ## Installazione
 

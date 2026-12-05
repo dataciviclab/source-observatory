@@ -307,6 +307,41 @@ class TestBuildReport:
         assert sc["reachability_pct"] == 100.0
 
     @pytest.mark.smoke
+    def test_coverage_validatable_denominator(self):
+        """H5: la copertura sui gruppi validabili non è schiacciata dai non-CSV."""
+        results = [
+            {
+                "dataset_group": f"xml{i}",
+                "source_id": "test_src",
+                "reachable": None,
+                "format": "xml",
+            }
+            for i in range(8)
+        ] + [
+            {
+                "dataset_group": f"csv{i}",
+                "source_id": "test_src",
+                "reachable": 1,
+                "format": "csv",
+                "num_columns": 3,
+            }
+            for i in range(2)
+        ]
+        report = build_report(
+            source_id="test_src",
+            cfg={"source_kind": "catalog", "protocol": "ckan", "base_url": "https://example.com"},
+            radar_result={},
+            rows=[{"item_id": "1", "format": "XML", "organization": "Test"}],
+            captured_at="2026-07-16T10:00:00+00:00",
+            results=results,
+            total_groups=10,
+        )
+        sc = report["source_check"]
+        assert sc["coverage_probed_pct"] == 20.0
+        assert sc["groups_validatable"] == 2
+        assert sc["coverage_validatable_pct"] == 100.0
+
+    @pytest.mark.smoke
     def test_catalog_only_report(self):
         results = [
             {"dataset_group": f"test_src/ds{i}", "validation_skipped": True} for i in range(3)

@@ -293,6 +293,8 @@ def _dashboard_row(
         "groups_total": report.get("source_check", {}).get("groups_total"),
         "groups_probed": report.get("source_check", {}).get("groups_probed"),
         "coverage_probed_pct": report.get("source_check", {}).get("coverage_probed_pct"),
+        "coverage_validatable_pct": report.get("source_check", {}).get("coverage_validatable_pct"),
+        "groups_validatable": report.get("source_check", {}).get("groups_validatable"),
         "coverage_status": report.get("source_check", {}).get("coverage_status"),
         "readiness_applicable": report.get("source_check", {}).get("readiness_applicable"),
         "verdict": state["verdict"],
