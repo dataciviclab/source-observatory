@@ -22,7 +22,10 @@ licenza».
 
 - **CKAN**: `scripts/derive_licenses.py` legge `license_id` dall'inventory e
   dichiara solo se tutti gli item concordano (`--write` per scrivere, default
-  dry-run).
+  dry-run). Va rilanciato dopo ogni `observatory` in cui un portale cambia
+  licenza: l'inventory si aggiorna da solo, il registry no. Esempio reale:
+  `mur_ustat` è passato da misto (Pubblico Dominio + CC BY 4.0) a 70/70 IODL
+  2.0 nel run del 2026-12-05.
 - **Manuale**: per i portali senza metadata si aggiunge il blocco `license` nel
   registry, con l'URL della pagina che la dichiara.
 - **Mai dedurre**: se il valore non è riconosciuto resta `unknown`; un footer
