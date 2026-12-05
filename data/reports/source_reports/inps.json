@@ -1,6 +1,6 @@
 {
   "source_id": "inps",
-  "generated_at": "2026-12-05T09:57:51+00:00",
+  "generated_at": "2026-12-05T19:47:51+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "radar-only",
     "verdict": "go",
     "note": "Accesso usato dai dataset open-inps (API osservatori SAS, non documentata come open data). Il catalogo CKAN legacy non e' monitorato: 1.814 gruppi storici, 90% <= 2020, non usati. Il futuro catalogo SDMX non e' ancora documentato.",
-    "last_probed": "2026-12-04",
+    "last_probed": "2026-12-05",
     "name": "INPS — Osservatori Statistici (API)"
   },
   "health": {
@@ -25,7 +25,7 @@
     "active_items": 0,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-12-05T09:49:33+00:00",
+    "captured_at": "2026-12-05T19:41:57+00:00",
     "checked_at": null,
     "freshness_basis": null,
     "baseline_value": null,
@@ -44,7 +44,9 @@
     "groups_not_checked": 0,
     "groups_blocked": 0,
     "groups_skipped": 0,
+    "groups_validatable": null,
     "coverage_probed_pct": null,
+    "coverage_validatable_pct": null,
     "coverage_status": "unknown_denominator",
     "coverage_anomaly": null,
     "coverage_pct": null,
@@ -69,13 +71,6 @@
       "fonte": "missing"
     }
   },
-  "signals": [
-    {
-      "type": "validated_metrics",
-      "result": "stabile",
-      "detail": "Metriche da validated.parquet."
-    }
-  ],
   "operational_verdict": {
     "label": "HEALTH_ONLY",
     "score": "health_only",

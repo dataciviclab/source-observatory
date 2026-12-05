@@ -1,22 +1,22 @@
 {
-  "captured_at": "2026-12-05T09:49:33+00:00",
-  "sources_checked": 42,
+  "captured_at": "2026-12-05T19:41:57+00:00",
+  "sources_checked": 43,
   "signals": [
     {
       "source": "aci",
       "protocol": "ckan",
       "signal_type": "missing_data",
       "result": "regressione",
-      "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
-      "metric_value": 5,
-      "suggested_action": "verify used items"
+      "detail": "verdict=STALE; items=39",
+      "metric_value": 0,
+      "suggested_action": "refresh inventory"
     },
     {
       "source": "adm_opendata",
       "protocol": "ckan",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
+      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.8",
       "metric_value": 33,
       "suggested_action": "review inventory changes"
     },
@@ -315,6 +315,15 @@
       "result": "stabile",
       "detail": "verdict=STABLE; items=100; probed=99; reachable=100.0%",
       "metric_value": 99,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "normattiva",
+      "protocol": "rest",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
       "suggested_action": "nessuna"
     },
     {

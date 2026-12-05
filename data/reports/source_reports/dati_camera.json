@@ -1,6 +1,6 @@
 {
   "source_id": "dati_camera",
-  "generated_at": "2026-12-05T09:57:51+00:00",
+  "generated_at": "2026-12-05T19:47:51+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.",
-    "last_probed": "2026-12-04",
+    "last_probed": "2026-12-05",
     "name": "Camera dei Deputati — Linked Data"
   },
   "health": {
@@ -25,8 +25,8 @@
     "active_items": 104,
     "stale_items": 0,
     "method": "sparql_named_graphs",
-    "captured_at": "2026-12-05T09:49:33+00:00",
-    "checked_at": "2026-12-05T09:49:33+00:00",
+    "captured_at": "2026-12-05T19:41:57+00:00",
+    "checked_at": "2026-12-05T19:41:57+00:00",
     "freshness_basis": "source",
     "baseline_value": 104,
     "baseline_date": "2026-04-11",
@@ -39,7 +39,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-05T09:57:51Z",
+    "last_run": "2026-12-05T19:47:51Z",
     "groups_total": 99,
     "groups_checked": 99,
     "groups_probed": 99,
@@ -48,7 +48,9 @@
     "groups_not_checked": 0,
     "groups_blocked": 0,
     "groups_skipped": 0,
+    "groups_validatable": 99,
     "coverage_probed_pct": 100.0,
+    "coverage_validatable_pct": 100.0,
     "coverage_status": "full",
     "coverage_anomaly": null,
     "coverage_pct": 100.0,
@@ -110,13 +112,6 @@
       "fonte": "source_check"
     }
   },
-  "signals": [
-    {
-      "type": "validated_metrics",
-      "result": "stabile",
-      "detail": "Metriche da validated.parquet."
-    }
-  ],
   "operational_verdict": {
     "label": "STABLE",
     "score": "stable",

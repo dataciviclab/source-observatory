@@ -1,6 +1,6 @@
 {
   "source_id": "mit_opendata",
-  "generated_at": "2026-12-05T09:57:51+00:00",
+  "generated_at": "2026-12-05T19:47:51+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Dataset del Ministero Infrastrutture e Trasporti via dati.gov.it (portale MIT dati.mit.gov.it non raggiungibile da 2026-05). 70 dataset: contratti pubblici, incidentalità, trasporti, opere pubbliche. CC-BY-4.0.",
-    "last_probed": "2026-12-04",
+    "last_probed": "2026-12-05",
     "name": "MIT — Open Data"
   },
   "health": {
@@ -25,8 +25,8 @@
     "active_items": 71,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-05T09:49:33+00:00",
-    "checked_at": "2026-12-05T09:49:33+00:00",
+    "captured_at": "2026-12-05T19:41:57+00:00",
+    "checked_at": "2026-12-05T19:41:57+00:00",
     "freshness_basis": "source",
     "baseline_value": 70,
     "baseline_date": "2026-06-22",
@@ -56,7 +56,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-05T09:57:51Z",
+    "last_run": "2026-12-05T19:47:51Z",
     "groups_total": 56,
     "groups_checked": 56,
     "groups_probed": 46,
@@ -65,7 +65,9 @@
     "groups_not_checked": 10,
     "groups_blocked": 0,
     "groups_skipped": 0,
+    "groups_validatable": 46,
     "coverage_probed_pct": 82.1,
+    "coverage_validatable_pct": 100.0,
     "coverage_status": "partial",
     "coverage_anomaly": null,
     "coverage_pct": 82.1,
@@ -127,13 +129,6 @@
       "fonte": "source_check"
     }
   },
-  "signals": [
-    {
-      "type": "validated_metrics",
-      "result": "stabile",
-      "detail": "Metriche da validated.parquet."
-    }
-  ],
   "operational_verdict": {
     "label": "UNREACHABLE",
     "score": "unreachable",

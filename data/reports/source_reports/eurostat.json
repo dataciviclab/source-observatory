@@ -1,6 +1,6 @@
 {
   "source_id": "eurostat",
-  "generated_at": "2026-12-05T09:57:51+00:00",
+  "generated_at": "2026-12-05T19:47:51+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,15 +11,21 @@
     "observation_mode": "radar-only",
     "verdict": "go",
     "note": "Statistiche UE, fuori dal perimetro italiano: aggiunta perché è la fonte più usata dai dataset del Lab (58). Riuso autorizzato con citazione della fonte (Decisione 2011/833/UE); i contenuti editoriali del sito sono CC BY 4.0. Probe sull'API JSON-stat: il dataflow SDMX completo pesa 38 MB e non è un health check.",
-    "last_probed": "2026-12-04",
+    "last_probed": "2026-12-05",
     "name": "Eurostat — Ufficio statistico dell'Unione europea"
+  },
+  "health": {
+    "radar_status": "GREEN",
+    "http_code": "200",
+    "note": null,
+    "ssl_fallback": false
   },
   "inventory": {
     "total_items": 0,
     "active_items": 0,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-12-05T09:49:33+00:00",
+    "captured_at": "2026-12-05T19:41:57+00:00",
     "checked_at": null,
     "freshness_basis": null,
     "baseline_value": null,
@@ -38,7 +44,9 @@
     "groups_not_checked": 0,
     "groups_blocked": 0,
     "groups_skipped": 0,
+    "groups_validatable": null,
     "coverage_probed_pct": null,
+    "coverage_validatable_pct": null,
     "coverage_status": "unknown_denominator",
     "coverage_anomaly": null,
     "coverage_pct": null,
@@ -63,13 +71,6 @@
       "fonte": "missing"
     }
   },
-  "signals": [
-    {
-      "type": "validated_metrics",
-      "result": "stabile",
-      "detail": "Metriche da validated.parquet."
-    }
-  ],
   "operational_verdict": {
     "label": "HEALTH_ONLY",
     "score": "health_only",
