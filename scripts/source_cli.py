@@ -408,7 +408,10 @@ def cmd_dashboard(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="so-source",
-        description="Comandi singola-fonte: probe, inventory, report, status.",
+        description=(
+            "Comandi del Source Observatory: probe, inventory, report, run, status "
+            "e query artifact (search, find-url, check, dashboard)."
+        ),
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
