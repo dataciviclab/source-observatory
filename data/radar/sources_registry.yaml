@@ -433,6 +433,55 @@ mef_finanze:
     homepage: https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?opendata=yes
     delay_seconds: 0.2
     probe_content_type: true
+mef_tesoro:
+  name: MEF — Dipartimento del Tesoro (debito pubblico)
+  publisher: mef
+  source_kind: catalog
+  protocol: html
+  observation_mode: catalog-watch
+  base_url: https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/
+  last_probed: '2026-12-05'
+  catalog_baseline:
+    captured_at: '2026-12-05'
+    metric: csv_magnet_area_pages
+    value: 75
+    method: csv_magnet_area_pages_direct
+    reliability: high
+    note: 'Inventario live su 19 area_pages: 60 CSV + 15 XLS = 75 item. I CSV sono
+      serie mensili per statistica; gli XLS raggruppano più anni. Nessuna sitemap
+      né API: il catalogo è la somma delle sottopagine.'
+  verdict: go
+  note: 'Dati statistici sul debito pubblico del Dipartimento del Tesoro: una sottopagina
+    per statistica (composizione titoli, scadenze, vita media, rendimenti, emissioni,
+    derivati, prestiti istituzioni europee), con file CSV mensili pubblicati sotto
+    /export/sites/sitodt/. Nessuna API né sitemap: discovery via area_pages (19 pagine).
+    Usato da debito-pubblico-intelligence e partecipate-monitor (8 dataset); non
+    monitorato prima di questa entry. Licenza non dichiarata sul portale: unknown.'
+  html_portal:
+    topic_hint: debito-pubblico
+    homepage: https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/
+    delay_seconds: 0.2
+    probe_content_type: true
+    area_pages:
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/archivio_dati_storici/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/bollettino_trimestrale/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/btpei_capitale_emissione_rivalutato/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/cedole_cct_e_ccteu/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/coefficienti_di_indicizzazione_btp_italia/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/coefficienti_di_indicizzazione_btpei/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/coefficienti_di_inflazione_btp_italia_si/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/composizione_titoli_stato/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/indicatori_di_rischio/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/le_emissioni_del_tesoro/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/portafoglio_derivati/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/prestiti_istituz_europee/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/principali_tassi_di_interesse/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/rendimenti_composti/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/riepilogo_emissioni/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/riepilogo_operazioni_per_la_riduzione_del_debito/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/scadenze_titoli_suddivise_anno/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/titoli_scadenza_prossimi_12_mesi/
+      - https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/vita_media_ponderata/
 opencivitas:
   name: OpenCivitas
   publisher: opencivitas
@@ -1140,3 +1189,18 @@ normattiva:
     chiede di menzionare la fonte e il carattere non autentico. Accesso usato da
     italia-corpus (11 dataset) via API OpenData AKN; qui solo health probe sul catalogo
     collezioni, nessun inventario (radar-only).'
+oecd:
+  name: OECD — SDMX
+  publisher: oecd
+  source_kind: catalog
+  protocol: sdmx
+  observation_mode: radar-only
+  base_url: https://sdmx.oecd.org/public/rest/dataflow/all
+  last_probed: '2026-12-05'
+  verdict: go
+  note: 'Portale SDMX OECD: 1555 dataflow su 52 agenzie (misurato il 2026-12-05 con
+    detail=allstubs, SDMX-ML 2.1). Radar-only: i 12 dataset del Lab che lo usano
+    (oecd-benchmark) leggono dataflow mirati, non serve un inventario completo. La
+    URL dati richiede l''agenzia (data/{agency},{flow}), forma che il collector sdmx
+    non compone: il probe riguarda il catalogo, non le serie. Licenza da verificare:
+    unknown.'
