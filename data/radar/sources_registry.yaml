@@ -349,6 +349,10 @@ opencoesione:
   protocol: html
   observation_mode: catalog-watch
   base_url: https://opencoesione.gov.it/it/opendata/
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://opencoesione.gov.it/it/licenza/
   user_agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko)
     Chrome/120.0.0.0 Safari/537.36
   last_probed: '2026-12-05'
@@ -380,6 +384,10 @@ mef_dag:
   protocol: html
   observation_mode: radar-only
   base_url: https://datipensioni.mef.gov.it/datipensioni/download
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://datipensioni.mef.gov.it/datipensioni/download
   last_probed: '2026-12-05'
   verdict: go
   note: 'Portale MEF DAG — open data pensioni (Tipo Pensione) e oneri per amministrazione.
@@ -392,6 +400,10 @@ mef_finanze:
   protocol: html
   observation_mode: catalog-watch
   base_url: https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?opendata=yes
+  license:
+    id: cc-by-3.0-it
+    title: Creative Commons Attribution 3.0 Italia (CC BY 3.0 IT)
+    url: https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?opendata=yes
   last_probed: '2026-12-05'
   catalog_baseline:
     captured_at: '2026-05-03'
@@ -446,6 +458,10 @@ aifa:
   protocol: html
   observation_mode: catalog-watch
   base_url: https://www.aifa.gov.it/dati-aifa
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://www.aifa.gov.it/open-data
   verdict: go
   note: 'Portale Open Data AIFA — CSV scaricabili senza autenticazione. Licenza CC-BY
     4.0. Inventory via area_pages (sito principale ha protezioni anti-bot). Dataset:
@@ -569,6 +585,10 @@ corte_costituzionale:
   protocol: html
   observation_mode: catalog-watch
   base_url: https://dati.cortecostituzionale.it/Scarica_i_dati/Scarica_i_dati
+  license:
+    id: cc-by-sa-3.0
+    title: Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)
+    url: https://dati.cortecostituzionale.it/Scarica_i_dati/Scarica_i_dati
   last_probed: '2026-12-05'
   verdict: go
   note: 'Portale Open Data Corte Costituzionale — Pronunce (1956-oggi), Massime, Anagrafica
@@ -990,6 +1010,10 @@ covip:
   protocol: html
   observation_mode: catalog-watch
   base_url: https://www.covip.it/open-data
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://www.covip.it/open-data
   user_agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko)
     Chrome/120.0.0.0 Safari/537.36
   last_probed: '2026-12-05'
@@ -1036,6 +1060,10 @@ gse:
   protocol: html
   observation_mode: radar-only
   base_url: https://opendata.gse.it/
+  license:
+    id: cc-by-nc-sa-3.0-it
+    title: Creative Commons Attribuzione-Non commerciale-Condividi allo stesso modo 3.0 Italia (CC BY-NC-SA 3.0 IT)
+    url: https://www.gse.it/dati-e-scenari/open-data
   last_probed: '2026-12-05'
   verdict: watchlist
   note: 'GSE — Gestore dei Servizi Energetici. Open data su incentivi FER, Conto Energia,
