@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-05T19:41:57+00:00",
+  "captured_at": "2026-12-05T20:36:38+00:00",
   "sources_checked": 43,
   "signals": [
     {
@@ -7,9 +7,9 @@
       "protocol": "ckan",
       "signal_type": "missing_data",
       "result": "regressione",
-      "detail": "verdict=STALE; items=39",
-      "metric_value": 0,
-      "suggested_action": "refresh inventory"
+      "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
+      "metric_value": 5,
+      "suggested_action": "verify used items"
     },
     {
       "source": "adm_opendata",

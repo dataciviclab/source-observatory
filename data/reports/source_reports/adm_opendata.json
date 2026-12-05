@@ -1,6 +1,6 @@
 {
   "source_id": "adm_opendata",
-  "generated_at": "2026-12-05T19:47:51+00:00",
+  "generated_at": "2026-12-05T20:43:31+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 33,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-05T19:41:57+00:00",
-    "checked_at": "2026-12-05T19:41:57+00:00",
+    "captured_at": "2026-12-05T20:36:38+00:00",
+    "checked_at": "2026-12-05T20:36:38+00:00",
     "freshness_basis": "source",
     "baseline_value": 31,
     "baseline_date": "2026-07-16",
@@ -39,7 +39,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-05T19:47:51Z",
+    "last_run": "2026-12-05T20:43:31Z",
     "groups_total": 33,
     "groups_checked": 33,
     "groups_probed": 33,
@@ -93,7 +93,7 @@
         "reachable": true
       },
       {
-        "name": "adm_opendata/accertato-di-altri-tributi-connessi-accise",
+        "name": "adm_opendata/aree-professionali-di-appartenenza-del-personale-adm",
         "score": 10.0,
         "year_range": [
           2022,
@@ -103,7 +103,7 @@
         "reachable": true
       },
       {
-        "name": "adm_opendata/aree-professionali-di-appartenenza-del-personale-adm",
+        "name": "adm_opendata/concessioni-attive-settore-giochi",
         "score": 10.0,
         "year_range": [
           2022,

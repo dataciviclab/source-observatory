@@ -1,6 +1,6 @@
 {
   "source_id": "lavoro_opendata",
-  "generated_at": "2026-12-05T19:47:51+00:00",
+  "generated_at": "2026-12-05T20:43:31+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 83,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-05T19:41:57+00:00",
-    "checked_at": "2026-12-05T19:41:57+00:00",
+    "captured_at": "2026-12-05T20:36:38+00:00",
+    "checked_at": "2026-12-05T20:36:38+00:00",
     "freshness_basis": "source",
     "baseline_value": 83,
     "baseline_date": "2026-05-24",
@@ -41,7 +41,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-05T19:47:51Z",
+    "last_run": "2026-12-05T20:43:31Z",
     "groups_total": 83,
     "groups_checked": 83,
     "groups_probed": 83,
