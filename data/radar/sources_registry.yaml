@@ -330,6 +330,10 @@ mur_ustat:
   protocol: ckan
   observation_mode: catalog-watch
   base_url: https://dati-ustat.mur.gov.it/api/3/action/package_list?limit=1
+  license:
+    id: iodl-2.0
+    title: Italian Open Data License 2.0 (IODL 2.0)
+    url: https://www.dati.gov.it/content/italian-open-data-license-v20
   inventory:
     timeout: 180
     package_search_timeout: 120
