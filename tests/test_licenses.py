@@ -25,6 +25,7 @@ pytestmark = pytest.mark.pure_unit
         ("Italian Open Data License 2.0 (IODL 2.0)", "iodl-2.0"),
         ("IODL2", "iodl-2.0"),
         ("https://www.dati.gov.it/content/italian-open-data-license-v20", "iodl-2.0"),
+        ("Pubblico Dominio", "public-domain"),
     ],
 )
 def test_normalize_license_known_values(raw: str, expected: str) -> None:
@@ -33,7 +34,7 @@ def test_normalize_license_known_values(raw: str, expected: str) -> None:
     assert lic.id == expected
 
 
-@pytest.mark.parametrize("raw", [None, "", "   ", "Pubblico Dominio", "other-open", "???"])
+@pytest.mark.parametrize("raw", [None, "", "   ", "other-open", "???"])
 def test_normalize_license_refuses_to_guess(raw: str | None) -> None:
     """Valori ambigui o non licenze: nessuna etichetta inventata."""
     assert normalize_license(raw) is None
@@ -53,10 +54,11 @@ def test_source_license_mixed_is_not_declared() -> None:
     assert reason == "mixed"
 
 
-def test_source_license_unknown_value_blocks_declaration() -> None:
-    lic, reason = source_license(["cc-by-4"] * 5 + ["Pubblico Dominio"] * 2)
+def test_source_license_public_domain_is_a_license() -> None:
+    """MUR: «Pubblico Dominio» è una dichiarazione, non un valore non mappabile."""
+    lic, reason = source_license(["Pubblico Dominio"] * 40 + ["cc-by-4"] * 30)
     assert lic is None
-    assert reason == "undetermined"
+    assert reason == "mixed"
 
 
 def test_source_license_absent_when_nothing_declared() -> None:
@@ -104,7 +106,7 @@ def test_apply_to_registry_text_is_idempotent() -> None:
 
 def test_license_breakdown_counts_and_orders() -> None:
     """Il conteggio per licenza è quello mostrato per le fonti mixed."""
-    items = license_breakdown(["cc-by"] * 3 + ["IODL2"] * 1 + ["", "Pubblico Dominio", None])
+    items = license_breakdown(["cc-by"] * 3 + ["IODL2"] * 1 + ["", "other-open", None])
 
     assert [entry["id"] for entry in items] == ["cc-by", "iodl-2.0"]
     assert items[0]["items"] == 3
@@ -113,4 +115,4 @@ def test_license_breakdown_counts_and_orders() -> None:
 
 def test_license_breakdown_ignores_unrecognized_values() -> None:
     """Un valore non mappabile non diventa una voce: meglio ometterlo che indovinare."""
-    assert license_breakdown(["Pubblico Dominio", "", None]) == []
+    assert license_breakdown(["other-open", "", None]) == []

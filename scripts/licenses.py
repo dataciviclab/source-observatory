@@ -20,6 +20,7 @@ CC_BY = "https://opendefinition.org/licenses/cc-by/"
 CC_BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0/"
 CC0_1 = "https://creativecommons.org/publicdomain/zero/1.0/"
 IODL_2 = "https://www.dati.gov.it/content/italian-open-data-license-v20"
+PUBLIC_DOMAIN = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1941-04-22;633"
 
 
 @dataclass(frozen=True)
@@ -64,6 +65,11 @@ _LICENSES: dict[str, License] = {
         title="Italian Open Data License 2.0 (IODL 2.0)",
         url=IODL_2,
     ),
+    "public-domain": License(
+        id="public-domain",
+        title="Pubblico dominio",
+        url=PUBLIC_DOMAIN,
+    ),
 }
 
 
@@ -83,6 +89,8 @@ def normalize_license(raw: str | None) -> License | None:
     if "italian-open-data-license" in value:
         return _LICENSES["iodl-2.0"]
 
+    if "pubblico dominio" in value or value in {"public-domain", "public domain"}:
+        return _LICENSES["public-domain"]
     if "iodl" in value:
         return _LICENSES["iodl-2.0"]
     if "cc0" in value or "cc-zero" in value:

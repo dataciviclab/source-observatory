@@ -1104,3 +1104,29 @@ eurostat:
     più usata dai dataset del Lab (58). Riuso autorizzato con citazione della fonte
     (Decisione 2011/833/UE); i contenuti editoriali del sito sono CC BY 4.0. Probe
     sull''API JSON-stat: il dataflow SDMX completo pesa 38 MB e non è un health check.'
+
+normattiva:
+  name: Normattiva — Banca dati normativa
+  publisher: normattiva
+  source_kind: api
+  protocol: rest
+  observation_mode: radar-only
+  base_url: https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1
+  probe:
+    path: collections/collection-predefinite
+    headers:
+      Referer: https://www.normattiva.it/
+    expect_status: 200
+    expect_content_type: json
+    timeout: 30
+  license:
+    id: public-domain
+    title: Pubblico dominio — riproduzione consentita con menzione della fonte
+    url: https://www.normattiva.it/staticPage/legal
+    attribution: 'Fonte: Normattiva'
+  last_probed: '2026-12-05'
+  verdict: go
+  note: 'Atti ufficiali dello Stato: pubblico dominio (art. 5 L. 633/1941). Il portale
+    chiede di menzionare la fonte e il carattere non autentico. Accesso usato da
+    italia-corpus (11 dataset) via API OpenData AKN; qui solo health probe sul catalogo
+    collezioni, nessun inventario (radar-only).'
