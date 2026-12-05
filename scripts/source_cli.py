@@ -10,6 +10,8 @@ Interfaccia canonica per umani e agenti (il server MCP è deprecato):
   so-source search [query]   Cerca nell'inventory pubblicato (full-text,
                              --keyword, o lista item con --source-id)
   so-source find-url <url>   Cerca un URL in validated + inventory
+  so-source scout <url>      Probe + protocollo + conteggio di un URL non registrato
+                             (nessun artifact: serve a decidere se registrarlo)
   so-source check            Query validated.parquet o stato build inventory
                              (--include-diff per lo stato per fonte)
   so-source dashboard        KPI di tutte le fonti (sources_dashboard.json)
@@ -327,6 +329,25 @@ def cmd_find_url(args: argparse.Namespace) -> int:
     return 0
 
 
+# ── so-scout ─────────────────────────────────────────────────────────────────
+
+
+def cmd_scout(args: argparse.Namespace) -> int:
+    from scripts.scout import format_result_text, scout_url, to_json
+
+    try:
+        result = scout_url(args.url, timeout=args.timeout)
+    except ValueError as exc:
+        print(f"❌ {exc}", file=sys.stderr)
+        return 2
+
+    if args.json:
+        print(to_json(result))
+    else:
+        print(format_result_text(result))
+    return 0 if result.status != "RED" else 1
+
+
 # ── so-check ─────────────────────────────────────────────────────────────────
 
 
@@ -459,6 +480,15 @@ def main(argv: list[str] | None = None) -> int:
     p_find_url.add_argument("url")
     p_find_url.add_argument("--json", action="store_true", help="Output JSON")
     p_find_url.set_defaults(func=cmd_find_url)
+
+    p_scout = sub.add_parser(
+        "scout",
+        help="Scout di un URL non registrato: probe, protocollo, conteggio",
+    )
+    p_scout.add_argument("url", help="URL del portale, catalogo o file da sondare")
+    p_scout.add_argument("--timeout", type=int, default=60, help="Timeout per fonte (default 60)")
+    p_scout.add_argument("--json", action="store_true", help="Output JSON")
+    p_scout.set_defaults(func=cmd_scout)
 
     p_check = sub.add_parser("check", help="Query validated.parquet o stato build inventory")
     p_check.add_argument("--source-id", default=None)

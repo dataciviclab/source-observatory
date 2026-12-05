@@ -97,7 +97,7 @@ Penalità: sniff fallito su falso CSV (-3), content-type non CSV (-1)
 
 | Directory | Cosa contiene | Versionato |
 |---|---|---|
-| `scripts/` | Codice runtime e query artifact (`so-source search/check/find-url`) | ✅ |
+| `scripts/` | Codice runtime e query artifact (`so-source search/check/find-url/scout`) | ✅ |
 | `so_mcp/` | Adapter MCP deprecato (rimozione 2026-12-19) | ✅ |
 | `data/radar/` | Radar summary, history, registry | ✅ |
 | `data/reports/` | Report per fonte + dashboard | ✅ |
