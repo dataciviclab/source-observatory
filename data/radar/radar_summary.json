@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-04T04:10:20.723177+00:00",
-  "probe_date": "2026-12-04",
-  "sources_total": 41,
+  "generated_at": "2026-12-05T11:49:53.716658+00:00",
+  "probe_date": "2026-12-05",
+  "sources_total": 42,
   "status_counts": {
-    "GREEN": 39,
+    "GREEN": 40,
     "YELLOW": 2,
     "RED": 0
   },
@@ -331,6 +331,14 @@
     },
     {
       "id": "istat_dbnomics",
+      "status": "GREEN",
+      "protocol": "rest",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "eurostat",
       "status": "GREEN",
       "protocol": "rest",
       "http_code": "200",
