@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import pytest
 
+from scripts._constants import load_registry
 from scripts.derive_licenses import apply_to_registry_text, derive
-from scripts.licenses import license_breakdown, normalize_license, source_license
+from scripts.licenses import _LICENSES, license_breakdown, normalize_license, source_license
 
 pytestmark = pytest.mark.pure_unit
 
@@ -116,3 +117,10 @@ def test_license_breakdown_counts_and_orders() -> None:
 def test_license_breakdown_ignores_unrecognized_values() -> None:
     """Un valore non mappabile non diventa una voce: meglio ometterlo che indovinare."""
     assert license_breakdown(["other-open", "", None]) == []
+
+
+def test_registry_license_ids_are_known() -> None:
+    """Ogni id nel registry deve esistere nella mappa: niente id orfani."""
+    registry = load_registry()
+    ids = {cfg["license"]["id"] for cfg in registry.values() if cfg.get("license")}
+    assert ids - set(_LICENSES) == set()

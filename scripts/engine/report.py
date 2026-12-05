@@ -611,6 +611,9 @@ def build_report(
     coverage_validatable_pct = (
         round(groups_probed / groups_validatable * 100, 1) if groups_validatable else None
     )
+    if coverage_validatable_pct is not None and coverage_validatable_pct > 100:
+        # Stessa anomalia del denominatore pieno (probed > total): non pubblicare 166%.
+        coverage_validatable_pct = 100.0
     coverage_status = _coverage_status(
         groups_total=groups_total,
         groups_checked=groups_checked,

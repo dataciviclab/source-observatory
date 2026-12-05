@@ -70,6 +70,29 @@ _LICENSES: dict[str, License] = {
         title="Pubblico dominio",
         url=PUBLIC_DOMAIN,
     ),
+    "cc-by-3.0-it": License(
+        id="cc-by-3.0-it",
+        title="Creative Commons Attribution 3.0 Italia (CC BY 3.0 IT)",
+        url="https://creativecommons.org/licenses/by/3.0/it/",
+    ),
+    "cc-by-sa-3.0": License(
+        id="cc-by-sa-3.0",
+        title="Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)",
+        url="https://creativecommons.org/licenses/by-sa/3.0/",
+    ),
+    "cc-by-nc-sa-3.0-it": License(
+        id="cc-by-nc-sa-3.0-it",
+        title=(
+            "Creative Commons Attribuzione-Non commerciale-Condividi allo stesso modo "
+            "3.0 Italia (CC BY-NC-SA 3.0 IT)"
+        ),
+        url="https://creativecommons.org/licenses/by-nc-sa/3.0/it/",
+    ),
+    "eu-reuse-2011-833": License(
+        id="eu-reuse-2011-833",
+        title="Riuso dei documenti UE con citazione della fonte (Decisione 2011/833/UE)",
+        url="https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+    ),
 }
 
 

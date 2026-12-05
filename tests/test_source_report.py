@@ -342,6 +342,33 @@ class TestBuildReport:
         assert sc["coverage_validatable_pct"] == 100.0
 
     @pytest.mark.smoke
+    def test_coverage_validatable_clamps_anomaly(self):
+        """probed > total: nessuno dei due campi deve superare 100."""
+        results = [
+            {
+                "dataset_group": f"csv{i}",
+                "source_id": "test_src",
+                "reachable": 1,
+                "format": "csv",
+                "num_columns": 3,
+            }
+            for i in range(5)
+        ]
+        report = build_report(
+            source_id="test_src",
+            cfg={"source_kind": "catalog", "protocol": "ckan", "base_url": "https://example.com"},
+            radar_result={},
+            rows=[{"item_id": "1", "format": "CSV", "organization": "Test"}],
+            captured_at="2026-07-16T10:00:00+00:00",
+            results=results,
+            total_groups=3,
+        )
+        sc = report["source_check"]
+        assert sc["coverage_probed_pct"] == 100.0
+        assert sc["coverage_validatable_pct"] == 100.0
+        assert sc["coverage_anomaly"] == "probed_gt_total"
+
+    @pytest.mark.smoke
     def test_catalog_only_report(self):
         results = [
             {"dataset_group": f"test_src/ds{i}", "validation_skipped": True} for i in range(3)
