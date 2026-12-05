@@ -1,6 +1,6 @@
 {
   "source_id": "ministero_salute",
-  "generated_at": "2026-12-04T22:32:23+00:00",
+  "generated_at": "2026-12-05T09:57:51+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,12 +25,12 @@
     "active_items": 51,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-04T22:23:03+00:00",
-    "checked_at": "2026-12-04T22:23:03+00:00",
+    "captured_at": "2026-12-05T09:49:33+00:00",
+    "checked_at": "2026-12-05T09:49:33+00:00",
     "freshness_basis": "source",
     "baseline_value": 51,
     "baseline_date": "2026-05-24",
-    "freshness_hours": 0.2,
+    "freshness_hours": 0.1,
     "delta": 0,
     "delta_reason": null,
     "delta_pct": 0.0,
@@ -41,7 +41,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-04T22:32:23Z",
+    "last_run": "2026-12-05T09:57:51Z",
     "groups_total": 44,
     "groups_checked": 44,
     "groups_probed": 40,
@@ -77,6 +77,16 @@
         "reachable": true
       },
       {
+        "name": "ministero_salute/fabbricanti-dispositivi-su-misura-campo-ortopedico",
+        "score": 9.0,
+        "year_range": [
+          2009,
+          2009
+        ],
+        "format": "csv",
+        "reachable": true
+      },
+      {
         "name": "ministero_salute/apparecchiature-sanitarie",
         "score": 8.0,
         "year_range": null,
@@ -85,13 +95,6 @@
       },
       {
         "name": "ministero_salute/atti-di-concessione",
-        "score": 8.0,
-        "year_range": null,
-        "format": "csv",
-        "reachable": true
-      },
-      {
-        "name": "ministero_salute/aziende-sanitarie-locali",
         "score": 8.0,
         "year_range": null,
         "format": "csv",
@@ -112,32 +115,6 @@
       "fonte": "source_check"
     }
   },
-  "datasets_in_use": [
-    {
-      "slug": "farmacie",
-      "status": "in_use"
-    },
-    {
-      "slug": "personale_ssn",
-      "status": "in_use"
-    },
-    {
-      "slug": "posti_letto_stabilimento",
-      "status": "in_use"
-    },
-    {
-      "slug": "reparti_ricovero",
-      "status": "in_use"
-    },
-    {
-      "slug": "strutture_asl",
-      "status": "in_use"
-    },
-    {
-      "slug": "strutture_ricovero_asl",
-      "status": "in_use"
-    }
-  ],
   "signals": [
     {
       "type": "validated_metrics",

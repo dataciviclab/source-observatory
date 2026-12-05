@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-04T22:32:23+00:00",
+  "generated_at": "2026-12-05T09:57:51+00:00",
   "report_version": 2,
   "total_sources": 42,
   "summary": {
     "by_verdict": {
       "UNREACHABLE": 3,
-      "INVENTORY_CHANGED": 6,
+      "INVENTORY_CHANGED": 7,
       "HEALTH_ONLY": 14,
       "CATALOG_ONLY": 2,
-      "STABLE": 12,
+      "STABLE": 14,
       "NOT_PROBEABLE": 1,
-      "STALE": 4
+      "STALE": 1
     },
     "by_protocol": {
       "ckan": 19,
@@ -20,10 +20,9 @@
       "sdmx": 1
     },
     "tot_inventory_items": 13105,
-    "tot_scored_items": 6061,
-    "tot_reachable": 1078,
-    "tot_csv_count": 778,
-    "tot_datasets_in_use": 299
+    "tot_scored_items": 6308,
+    "tot_reachable": 1157,
+    "tot_csv_count": 857
   },
   "sources": [
     {
@@ -50,12 +49,11 @@
       "coverage_probed_pct": 40.0,
       "coverage_status": "partial",
       "readiness_applicable": false,
-      "datasets_in_use": 10,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "adm_opendata",
@@ -73,7 +71,7 @@
       "scored_items": 33,
       "reachable": 33,
       "csv_count": 33,
-      "avg_readiness": 9.8,
+      "avg_readiness": 9.9,
       "reachability_pct": 100.0,
       "coverage_pct": 100.0,
       "groups_total": 33,
@@ -81,12 +79,11 @@
       "coverage_probed_pct": 100.0,
       "coverage_status": "full",
       "readiness_applicable": true,
-      "datasets_in_use": 1,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "agcm",
@@ -112,12 +109,11 @@
       "coverage_probed_pct": 0.5,
       "coverage_status": "partial",
       "readiness_applicable": true,
-      "datasets_in_use": 0,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "agenas",
@@ -143,11 +139,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 0,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -174,12 +169,11 @@
       "coverage_probed_pct": 0.0,
       "coverage_status": "not_applicable",
       "readiness_applicable": false,
-      "datasets_in_use": 9,
       "verdict": "CATALOG_ONLY",
       "verdict_score": "catalog_only",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "aifa",
@@ -205,12 +199,11 @@
       "coverage_probed_pct": 100.0,
       "coverage_status": "full",
       "readiness_applicable": true,
-      "datasets_in_use": 1,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "anac",
@@ -250,12 +243,11 @@
       "coverage_probed_pct": 97.9,
       "coverage_status": "partial",
       "readiness_applicable": true,
-      "datasets_in_use": 15,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "arera",
@@ -281,11 +273,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 0,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -312,12 +303,11 @@
       "coverage_probed_pct": 100.0,
       "coverage_status": "full",
       "readiness_applicable": true,
-      "datasets_in_use": 1,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "consip_open_data",
@@ -343,12 +333,11 @@
       "coverage_probed_pct": 100.0,
       "coverage_status": "full",
       "readiness_applicable": true,
-      "datasets_in_use": 10,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "corte_costituzionale",
@@ -374,12 +363,11 @@
       "coverage_probed_pct": 0.0,
       "coverage_status": "none",
       "readiness_applicable": false,
-      "datasets_in_use": 5,
       "verdict": "NOT_PROBEABLE",
       "verdict_score": "not_probeable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "covip",
@@ -405,12 +393,11 @@
       "coverage_probed_pct": 0.0,
       "coverage_status": "none",
       "readiness_applicable": false,
-      "datasets_in_use": 0,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "dait",
@@ -436,11 +423,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 2,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -467,12 +453,11 @@
       "coverage_probed_pct": 100.0,
       "coverage_status": "full",
       "readiness_applicable": false,
-      "datasets_in_use": 18,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "dati_senato",
@@ -498,12 +483,11 @@
       "coverage_probed_pct": 100.0,
       "coverage_status": "full",
       "readiness_applicable": false,
-      "datasets_in_use": 11,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "eligendo",
@@ -529,11 +513,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 6,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -560,11 +543,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 0,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -591,12 +573,11 @@
       "coverage_probed_pct": 0.0,
       "coverage_status": "not_applicable",
       "readiness_applicable": false,
-      "datasets_in_use": 17,
       "verdict": "CATALOG_ONLY",
       "verdict_score": "catalog_only",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "gse",
@@ -622,11 +603,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 0,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -653,12 +633,11 @@
       "coverage_probed_pct": 57.1,
       "coverage_status": "partial",
       "readiness_applicable": true,
-      "datasets_in_use": 1,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "inps",
@@ -698,11 +677,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 21,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -729,12 +707,11 @@
       "coverage_probed_pct": 100.0,
       "coverage_status": "full",
       "readiness_applicable": false,
-      "datasets_in_use": 23,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "istat_dbnomics",
@@ -760,11 +737,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 12,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -791,12 +767,11 @@
       "coverage_probed_pct": 0.0,
       "coverage_status": "not_applicable",
       "readiness_applicable": false,
-      "datasets_in_use": 11,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "lavoro_opendata",
@@ -822,12 +797,11 @@
       "coverage_probed_pct": 100.0,
       "coverage_status": "full",
       "readiness_applicable": false,
-      "datasets_in_use": 2,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mef_dag",
@@ -853,11 +827,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 2,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -884,12 +857,11 @@
       "coverage_probed_pct": 81.8,
       "coverage_status": "partial",
       "readiness_applicable": true,
-      "datasets_in_use": 18,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mim_opendata",
@@ -915,12 +887,11 @@
       "coverage_probed_pct": 100.0,
       "coverage_status": "full",
       "readiness_applicable": true,
-      "datasets_in_use": 7,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mimit_rna",
@@ -946,12 +917,11 @@
       "coverage_probed_pct": 0.0,
       "coverage_status": "not_applicable",
       "readiness_applicable": false,
-      "datasets_in_use": 2,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "ministero_interno",
@@ -991,11 +961,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 0,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -1022,12 +991,11 @@
       "coverage_probed_pct": 90.9,
       "coverage_status": "partial",
       "readiness_applicable": true,
-      "datasets_in_use": 6,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "ministero_turismo_opendata",
@@ -1053,11 +1021,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 0,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -1110,12 +1077,11 @@
       "coverage_probed_pct": 82.1,
       "coverage_status": "partial",
       "readiness_applicable": false,
-      "datasets_in_use": 3,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mur_ustat",
@@ -1130,23 +1096,22 @@
       "license_status": "unknown",
       "radar": "GREEN",
       "inventory_items": 70,
-      "scored_items": 0,
-      "reachable": 0,
-      "csv_count": 0,
-      "avg_readiness": null,
-      "reachability_pct": null,
-      "coverage_pct": null,
-      "groups_total": null,
-      "groups_probed": 0,
-      "coverage_probed_pct": null,
-      "coverage_status": "unknown_denominator",
-      "readiness_applicable": false,
-      "datasets_in_use": 18,
-      "verdict": "STALE",
-      "verdict_score": "stale",
-      "last_inventory": "2026-12-04T11:04:46+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 11.5
+      "scored_items": 17,
+      "reachable": 17,
+      "csv_count": 17,
+      "avg_readiness": 9.6,
+      "reachability_pct": 100.0,
+      "coverage_pct": 100.0,
+      "groups_total": 17,
+      "groups_probed": 17,
+      "coverage_probed_pct": 100.0,
+      "coverage_status": "full",
+      "readiness_applicable": true,
+      "verdict": "STABLE",
+      "verdict_score": "stable",
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "noipa_sparql",
@@ -1172,12 +1137,11 @@
       "coverage_probed_pct": 100.0,
       "coverage_status": "full",
       "readiness_applicable": false,
-      "datasets_in_use": 6,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "openbdap",
@@ -1203,12 +1167,11 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 25,
       "verdict": "STALE",
       "verdict_score": "stale",
       "last_inventory": "2026-11-30T13:59:49+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 104.5
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 116.0
     },
     {
       "source_id": "opencivitas",
@@ -1223,23 +1186,22 @@
       "license_status": "unknown",
       "radar": "GREEN",
       "inventory_items": 334,
-      "scored_items": 0,
-      "reachable": 0,
-      "csv_count": 0,
-      "avg_readiness": null,
-      "reachability_pct": null,
-      "coverage_pct": null,
-      "groups_total": null,
-      "groups_probed": 0,
-      "coverage_probed_pct": null,
-      "coverage_status": "unknown_denominator",
-      "readiness_applicable": false,
-      "datasets_in_use": 7,
-      "verdict": "STALE",
-      "verdict_score": "stale",
-      "last_inventory": "2026-12-04T11:04:46+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 11.5
+      "scored_items": 85,
+      "reachable": 60,
+      "csv_count": 60,
+      "avg_readiness": 10.0,
+      "reachability_pct": 100.0,
+      "coverage_pct": 70.6,
+      "groups_total": 85,
+      "groups_probed": 60,
+      "coverage_probed_pct": 70.6,
+      "coverage_status": "partial",
+      "readiness_applicable": true,
+      "verdict": "STABLE",
+      "verdict_score": "stable",
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "opencoesione",
@@ -1254,23 +1216,22 @@
       "license_status": "unknown",
       "radar": "GREEN",
       "inventory_items": 402,
-      "scored_items": 0,
-      "reachable": 0,
-      "csv_count": 0,
-      "avg_readiness": null,
-      "reachability_pct": null,
-      "coverage_pct": null,
-      "groups_total": null,
-      "groups_probed": 0,
-      "coverage_probed_pct": null,
-      "coverage_status": "unknown_denominator",
-      "readiness_applicable": false,
-      "datasets_in_use": 8,
-      "verdict": "STALE",
-      "verdict_score": "stale",
-      "last_inventory": "2026-12-04T11:04:46+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 11.5
+      "scored_items": 145,
+      "reachable": 2,
+      "csv_count": 2,
+      "avg_readiness": 9.0,
+      "reachability_pct": 100.0,
+      "coverage_pct": 1.4,
+      "groups_total": 145,
+      "groups_probed": 2,
+      "coverage_probed_pct": 1.4,
+      "coverage_status": "partial",
+      "readiness_applicable": true,
+      "verdict": "INVENTORY_CHANGED",
+      "verdict_score": "changed",
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "openga",
@@ -1296,12 +1257,11 @@
       "coverage_probed_pct": 100.0,
       "coverage_status": "full",
       "readiness_applicable": true,
-      "datasets_in_use": 11,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-04T22:23:03+00:00",
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-05T09:49:33+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "pagopa",
@@ -1327,11 +1287,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 0,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -1358,11 +1317,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 10,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     },
     {
@@ -1389,11 +1347,10 @@
       "coverage_probed_pct": null,
       "coverage_status": "unknown_denominator",
       "readiness_applicable": false,
-      "datasets_in_use": 0,
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-04T22:23:03+00:00",
+      "last_inventory_run": "2026-12-05T09:49:33+00:00",
       "freshness_hours": null
     }
   ]

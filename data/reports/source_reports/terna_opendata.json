@@ -1,6 +1,6 @@
 {
   "source_id": "terna_opendata",
-  "generated_at": "2026-12-04T22:32:23+00:00",
+  "generated_at": "2026-12-05T09:57:51+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,7 +25,7 @@
     "active_items": 0,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-12-04T22:23:03+00:00",
+    "captured_at": "2026-12-05T09:49:33+00:00",
     "checked_at": null,
     "freshness_basis": null,
     "baseline_value": null,
@@ -69,48 +69,6 @@
       "fonte": "missing"
     }
   },
-  "datasets_in_use": [
-    {
-      "slug": "terna_bilancio_elettrico",
-      "status": "in_use"
-    },
-    {
-      "slug": "terna_capacita_rinnovabile",
-      "status": "in_use"
-    },
-    {
-      "slug": "terna_copertura_domanda",
-      "status": "in_use"
-    },
-    {
-      "slug": "terna_elettricita_per_fonte",
-      "status": "in_use"
-    },
-    {
-      "slug": "terna_elettricita_per_settore",
-      "status": "in_use"
-    },
-    {
-      "slug": "terna_emissioni_co2",
-      "status": "in_use"
-    },
-    {
-      "slug": "terna_generation_oraria",
-      "status": "in_use"
-    },
-    {
-      "slug": "terna_hydro_power",
-      "status": "in_use"
-    },
-    {
-      "slug": "terna_load_oraria",
-      "status": "in_use"
-    },
-    {
-      "slug": "terna_storage_accumuli",
-      "status": "in_use"
-    }
-  ],
   "signals": [
     {
       "type": "validated_metrics",

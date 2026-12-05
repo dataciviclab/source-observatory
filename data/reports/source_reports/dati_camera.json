@@ -1,6 +1,6 @@
 {
   "source_id": "dati_camera",
-  "generated_at": "2026-12-04T22:32:23+00:00",
+  "generated_at": "2026-12-05T09:57:51+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,12 +25,12 @@
     "active_items": 104,
     "stale_items": 0,
     "method": "sparql_named_graphs",
-    "captured_at": "2026-12-04T22:23:03+00:00",
-    "checked_at": "2026-12-04T22:23:03+00:00",
+    "captured_at": "2026-12-05T09:49:33+00:00",
+    "checked_at": "2026-12-05T09:49:33+00:00",
     "freshness_basis": "source",
     "baseline_value": 104,
     "baseline_date": "2026-04-11",
-    "freshness_hours": 0.2,
+    "freshness_hours": 0.1,
     "delta": null,
     "delta_reason": "method_changed",
     "delta_pct": null,
@@ -39,7 +39,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-04T22:32:23Z",
+    "last_run": "2026-12-05T09:57:51Z",
     "groups_total": 99,
     "groups_checked": 99,
     "groups_probed": 99,
@@ -110,80 +110,6 @@
       "fonte": "source_check"
     }
   },
-  "datasets_in_use": [
-    {
-      "slug": "camera_atti_dibattito",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_commissioni",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_ddl",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_deputati_legislature",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_firmatari",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_gruppi",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_incarichi",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_interventi",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_iter",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_leggi",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_relatori",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_sindisp",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_sindisp_destinatari",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_sindisp_firmatari",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_votazioni_sparql",
-      "status": "in_use"
-    },
-    {
-      "slug": "camera_voti",
-      "status": "in_use"
-    },
-    {
-      "slug": "membri_governo",
-      "status": "in_use"
-    },
-    {
-      "slug": "silos_infrastrutture",
-      "status": "in_use"
-    }
-  ],
   "signals": [
     {
       "type": "validated_metrics",

@@ -1,6 +1,6 @@
 {
   "source_id": "istat_dbnomics",
-  "generated_at": "2026-12-04T22:32:23+00:00",
+  "generated_at": "2026-12-05T09:57:51+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,7 +25,7 @@
     "active_items": 0,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-12-04T22:23:03+00:00",
+    "captured_at": "2026-12-05T09:49:33+00:00",
     "checked_at": null,
     "freshness_basis": null,
     "baseline_value": null,
@@ -69,56 +69,6 @@
       "fonte": "missing"
     }
   },
-  "datasets_in_use": [
-    {
-      "slug": "istat_asia_imprese_addetti",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_gini_regionale",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_ipab_aree",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_migrazioni",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_nic_prezzi_consumo",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_ospiti_presidi",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_permessi",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_sbs_imprese",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_stranieri_residenti",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_trasporto_ferroviario",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_trasporto_merci_strada",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_va_branca",
-      "status": "in_use"
-    }
-  ],
   "signals": [
     {
       "type": "validated_metrics",

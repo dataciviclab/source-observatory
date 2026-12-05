@@ -1,6 +1,6 @@
 {
   "source_id": "inps",
-  "generated_at": "2026-12-04T22:32:23+00:00",
+  "generated_at": "2026-12-05T09:57:51+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,7 +25,7 @@
     "active_items": 0,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-12-04T22:23:03+00:00",
+    "captured_at": "2026-12-05T09:49:33+00:00",
     "checked_at": null,
     "freshness_basis": null,
     "baseline_value": null,
@@ -69,92 +69,6 @@
       "fonte": "missing"
     }
   },
-  "datasets_in_use": [
-    {
-      "slug": "inps_assegno_unico",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_bilancio_ce",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_bilancio_gestionale",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_bilancio_missioni",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_cig",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_dipendenti_pubblici",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_dis_coll",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_flussi_settore",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_invalidi_civili",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_lavoratori_pubblici",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_lavoratori_redditi",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_naspi",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_pensionamento_flussi",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_pensioni_liquidate",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_pensioni_serie",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_pensioni_trimestrale",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_pensioni_vigenti",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_rapporti_cessazioni",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_rapporti_lavoro",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_rdc_pdc",
-      "status": "in_use"
-    },
-    {
-      "slug": "inps_retribuzioni",
-      "status": "in_use"
-    }
-  ],
   "signals": [
     {
       "type": "validated_metrics",

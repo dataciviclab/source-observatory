@@ -1,6 +1,6 @@
 {
   "source_id": "istat_sdmx",
-  "generated_at": "2026-12-04T22:32:23+00:00",
+  "generated_at": "2026-12-05T09:57:51+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,12 +25,12 @@
     "active_items": 5053,
     "stale_items": 0,
     "method": "dataflow_count",
-    "captured_at": "2026-12-04T22:23:03+00:00",
-    "checked_at": "2026-12-04T22:23:03+00:00",
+    "captured_at": "2026-12-05T09:49:33+00:00",
+    "checked_at": "2026-12-05T09:49:33+00:00",
     "freshness_basis": "source",
     "baseline_value": 4212,
     "baseline_date": "2026-04-10",
-    "freshness_hours": 0.2,
+    "freshness_hours": 0.1,
     "delta": 841,
     "delta_reason": null,
     "delta_pct": 20.0,
@@ -39,7 +39,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-04T22:32:23Z",
+    "last_run": "2026-12-05T09:57:51Z",
     "groups_total": 3664,
     "groups_checked": 3664,
     "groups_probed": 0,
@@ -74,52 +74,6 @@
       "fonte": "source_check"
     }
   },
-  "datasets_in_use": [
-    {
-      "slug": "istat_abitazioni_censimento",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_asia_ul",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_cittadinanze",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_housing_crowding",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_occupazione_provinciale",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_pendolarismo_od",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_pil_territoriale",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_presidi_residenziali",
-      "status": "in_use"
-    },
-    {
-      "slug": "istat_prezzi_agricoli",
-      "status": "in_use"
-    },
-    {
-      "slug": "mortalita_istat_evitabile",
-      "status": "in_use"
-    },
-    {
-      "slug": "popolazione_istat_comunale_2019_2025",
-      "status": "in_use"
-    }
-  ],
   "signals": [
     {
       "type": "validated_metrics",

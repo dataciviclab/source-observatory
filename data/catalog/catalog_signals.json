@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-04T22:23:03+00:00",
+  "captured_at": "2026-12-05T09:49:33+00:00",
   "sources_checked": 42,
   "signals": [
     {
@@ -16,7 +16,7 @@
       "protocol": "ckan",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.8",
+      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
       "metric_value": 33,
       "suggested_action": "review inventory changes"
     },
@@ -302,11 +302,11 @@
     {
       "source": "mur_ustat",
       "protocol": "ckan",
-      "signal_type": "missing_data",
-      "result": "regressione",
-      "detail": "verdict=STALE; items=70",
-      "metric_value": 0,
-      "suggested_action": "refresh inventory"
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=STABLE; items=70; probed=17; reachable=100.0%; readiness=9.6",
+      "metric_value": 17,
+      "suggested_action": "nessuna"
     },
     {
       "source": "noipa_sparql",
@@ -329,20 +329,20 @@
     {
       "source": "opencivitas",
       "protocol": "html",
-      "signal_type": "missing_data",
-      "result": "regressione",
-      "detail": "verdict=STALE; items=334",
-      "metric_value": 0,
-      "suggested_action": "refresh inventory"
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=STABLE; items=334; probed=85; reachable=70.6%; readiness=10.0",
+      "metric_value": 85,
+      "suggested_action": "nessuna"
     },
     {
       "source": "opencoesione",
       "protocol": "html",
-      "signal_type": "missing_data",
-      "result": "regressione",
-      "detail": "verdict=STALE; items=402",
-      "metric_value": 0,
-      "suggested_action": "refresh inventory"
+      "signal_type": "inventory change",
+      "result": "inventory change",
+      "detail": "verdict=INVENTORY_CHANGED; items=402; probed=145; reachable=1.4%; readiness=9.0",
+      "metric_value": 145,
+      "suggested_action": "review inventory changes"
     },
     {
       "source": "openga",

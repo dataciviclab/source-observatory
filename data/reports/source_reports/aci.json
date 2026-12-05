@@ -1,6 +1,6 @@
 {
   "source_id": "aci",
-  "generated_at": "2026-12-04T22:32:22+00:00",
+  "generated_at": "2026-12-05T09:57:51+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,12 +25,12 @@
     "active_items": 39,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-04T22:23:03+00:00",
-    "checked_at": "2026-12-04T22:23:03+00:00",
+    "captured_at": "2026-12-05T09:49:33+00:00",
+    "checked_at": "2026-12-05T09:49:33+00:00",
     "freshness_basis": "source",
     "baseline_value": 35,
     "baseline_date": "2026-06-11",
-    "freshness_hours": 0.2,
+    "freshness_hours": 0.1,
     "delta": 4,
     "delta_reason": null,
     "delta_pct": 11.4,
@@ -41,7 +41,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-04T22:32:22Z",
+    "last_run": "2026-12-05T09:57:51Z",
     "groups_total": 5,
     "groups_checked": 5,
     "groups_probed": 2,
@@ -112,48 +112,6 @@
       "fonte": "source_check"
     }
   },
-  "datasets_in_use": [
-    {
-      "slug": "aci_autotrend_mensile",
-      "status": "in_use"
-    },
-    {
-      "slug": "aci_parco_comune",
-      "status": "in_use"
-    },
-    {
-      "slug": "aci_parco_comune_classe_euro",
-      "status": "in_use"
-    },
-    {
-      "slug": "aci_parco_provincia_eta",
-      "status": "in_use"
-    },
-    {
-      "slug": "aci_parco_provincia_soggetto",
-      "status": "in_use"
-    },
-    {
-      "slug": "aci_parco_regione_alimentazione",
-      "status": "in_use"
-    },
-    {
-      "slug": "aci_parco_veicolare",
-      "status": "in_use"
-    },
-    {
-      "slug": "aci_prime_iscrizioni_autovetture",
-      "status": "in_use"
-    },
-    {
-      "slug": "aci_radiazioni_classe_euro",
-      "status": "in_use"
-    },
-    {
-      "slug": "aci_usato_proprieta",
-      "status": "in_use"
-    }
-  ],
   "signals": [
     {
       "type": "validated_metrics",
