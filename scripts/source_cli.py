@@ -486,7 +486,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Scout di un URL non registrato: probe, protocollo, conteggio",
     )
     p_scout.add_argument("url", help="URL del portale, catalogo o file da sondare")
-    p_scout.add_argument("--timeout", type=int, default=60, help="Timeout per fonte (default 60)")
+    p_scout.add_argument(
+        "--timeout",
+        type=int,
+        default=60,
+        help="Timeout per probe e collector (default 60; SDMX ha timeout dedicato)",
+    )
     p_scout.add_argument("--json", action="store_true", help="Output JSON")
     p_scout.set_defaults(func=cmd_scout)
 

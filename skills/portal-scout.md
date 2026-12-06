@@ -50,7 +50,7 @@ Restituisce, senza scrivere nulla:
 | `formats` | formati del campione (HTML/SDMX/SPARQL), assente per CKAN |
 | `sample` | primi item, per capire di cosa parla il catalogo |
 | `note` | limite o suggerimento (`file`, sottopagine, collector assente) |
-| `registry_stub` | entry YAML pronta, vuota se il protocollo non è supportato |
+| `registry_stub` | entry YAML pronta; vuota se protocollo non supportato, fonte rossa o 0 item |
 
 Se `status = RED` → `no-go` (fonte down), senza altri passi.
 
@@ -79,7 +79,7 @@ Lo scout non inventa un catalogo: se una pagina linka sottopagine, lo dice
 ### 4. Conferma prima di mergiare
 
 Incolla lo stub in `data/radar/sources_registry.yaml`, completa `name`,
-`topic_hint` e la `note`, poi verifica sull'entry vera:
+`publisher`, `topic_hint` e la `note`, poi verifica sull'entry vera:
 
 ```bash
 so-source probe <source_id>        # GREEN/YELLOW/RED

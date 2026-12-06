@@ -87,7 +87,7 @@ class TestScoutUrl:
 
         monkeypatch.setattr(
             "scripts.scout.probe_url",
-            lambda url, user_agent=None: ProbeResult(
+            lambda url, user_agent=None, timeout=None: ProbeResult(
                 status="GREEN", http_code="200", content_type=content_type
             ),
         )
@@ -143,7 +143,9 @@ class TestScoutUrl:
 
         monkeypatch.setattr(
             "scripts.scout.probe_url",
-            lambda url, user_agent=None: ProbeResult(status="RED", http_code="503", note="down"),
+            lambda url, user_agent=None, timeout=None: ProbeResult(
+                status="RED", http_code="503", note="down"
+            ),
         )
         result = scout_url("https://down.example.it")
         assert result.status == "RED"
@@ -156,6 +158,90 @@ class TestScoutUrl:
         assert result.protocol == "file"
         assert result.registry_stub == ""
         assert "toolkit preview" in (result.note or "")
+
+    def test_collector_timeout_has_no_stub(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self._probe(monkeypatch, "text/html")
+        monkeypatch.setattr("scripts.scout.probe_ckan", lambda *a, **k: None)
+        monkeypatch.setattr("scripts.scout.probe_opendatasoft", lambda *a, **k: None)
+        monkeypatch.setattr(
+            "scripts.scout._collect",
+            lambda sid, cfg, timeout: {
+                "outcome": "timeout",
+                "rows": [],
+                "error": "timed out",
+                "reason": "timeout",
+            },
+        )
+        result = scout_url("https://slow.example.gov.it/opendata")
+        assert result.status == "RED"
+        assert result.items == 0
+        assert result.registry_stub == ""
+
+    def test_html_empty_has_no_stub(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self._probe(monkeypatch, "text/html")
+        monkeypatch.setattr("scripts.scout.probe_ckan", lambda *a, **k: None)
+        monkeypatch.setattr("scripts.scout.probe_opendatasoft", lambda *a, **k: None)
+        monkeypatch.setattr(
+            "scripts.scout._collect",
+            lambda sid, cfg, timeout: {
+                "outcome": "empty",
+                "rows": [],
+                "reason": "empty_result",
+            },
+        )
+        result = scout_url("https://example.gov.it/opendata")
+        assert result.items == 0
+        assert result.registry_stub == ""
+        assert "sottopagine" in (result.note or "")
+
+    def test_timeout_reaches_probe(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from scripts.engine.probe import ProbeResult
+
+        seen: dict[str, int | None] = {}
+
+        def fake_probe(url: str, user_agent: str | None = None, timeout: int | None = None):
+            seen["timeout"] = timeout
+            return ProbeResult(status="GREEN", http_code="200", content_type="text/html")
+
+        monkeypatch.setattr("scripts.scout.probe_url", fake_probe)
+        monkeypatch.setattr("scripts.scout.probe_ckan", lambda *a, **k: None)
+        monkeypatch.setattr("scripts.scout.probe_opendatasoft", lambda *a, **k: None)
+        monkeypatch.setattr(
+            "scripts.scout._collect",
+            lambda sid, cfg, timeout: {"outcome": "ok", "rows": [{"format": "CSV"}]},
+        )
+        scout_url("https://example.gov.it/opendata", timeout=7)
+        assert seen["timeout"] == 7
+
+    def test_json_shape(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        import json
+
+        from scripts.scout import to_json
+
+        self._probe(monkeypatch, "text/html")
+        monkeypatch.setattr("scripts.scout.probe_ckan", lambda *a, **k: None)
+        monkeypatch.setattr("scripts.scout.probe_opendatasoft", lambda *a, **k: None)
+        monkeypatch.setattr(
+            "scripts.scout._collect",
+            lambda sid, cfg, timeout: {"outcome": "ok", "rows": [{"format": "CSV"}]},
+        )
+        payload = json.loads(to_json(scout_url("https://example.gov.it/opendata")))
+        assert set(payload) == {
+            "url",
+            "status",
+            "http_code",
+            "content_type",
+            "final_url",
+            "protocol",
+            "collector",
+            "items",
+            "formats",
+            "sample",
+            "note",
+            "source_id_hint",
+            "registry_stub",
+        }
+        assert payload["items"] == 1
 
     def test_cli_output(self, monkeypatch: pytest.MonkeyPatch, capsys) -> None:
         def fake_scout(url: str, timeout: int = 60) -> ScoutResult:

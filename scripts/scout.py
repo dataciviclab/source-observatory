@@ -6,7 +6,7 @@ la entry e lanciare ``so-source inventory <id>``.
 
 A differenza di ``inventory``, qui si misura solo la testa del catalogo:
 
-- CKAN / Opendatasoft → una richiesta (``package_search`` rows=1, catalog limit=1)
+- CKAN / Opendatasoft → una richiesta (``package_search`` rows=N, catalog limit=1)
 - SDMX → il catalogo dataflow completo (non esiste un count più economico)
 - SPARQL → una query sui named graph
 - HTML → scan della singola pagina (le ``area_pages`` sono una scelta di registry)
@@ -31,12 +31,11 @@ from lab_connectors.discovery.classify import (
 )
 from lab_connectors.http import HttpClient
 
-from scripts.collectors.base import now_utc_iso
+from scripts.collectors.base import USER_AGENT, now_utc_iso
 from scripts.collectors.ckan import ckan_action_endpoint
 from scripts.engine.probe import probe_url
 from scripts.engine.source_collect import collect_one
 
-USER_AGENT = "DataCivicLab-SourceObservatory/1.0"
 SAMPLE_SIZE = 5
 # Formati che il collector html/sdmx/sparql usano per una singola voce.
 SUPPORTED_PROTOCOLS = ("ckan", "sdmx", "sparql", "html")
@@ -158,6 +157,7 @@ def registry_stub(
     lines = [
         f"{slug}:",
         f"  name: '{host} — da completare'",
+        "  publisher: da-completare",
         "  source_kind: catalog",
         f"  protocol: {protocol}",
         f"  observation_mode: {mode}",
@@ -181,10 +181,10 @@ def registry_stub(
 
 
 def probe_ckan(url: str, *, timeout: int = 30) -> dict[str, Any] | None:
-    """``package_search`` rows=1: se risponde CKAN, torna il count senza inventario."""
+    """``package_search`` rows=SAMPLE_SIZE: count senza scaricare il catalogo."""
     endpoint = ckan_action_endpoint(url, "package_search")
     client = HttpClient(timeout=timeout, user_agent=USER_AGENT)
-    res = client.get(endpoint, params={"rows": 1})
+    res = client.get(endpoint, params={"rows": SAMPLE_SIZE})
     if res.is_error or res.response is None or res.response.status_code >= 400:
         return None
     try:
@@ -278,7 +278,7 @@ def scout_url(
     protocol_hint = detect_protocol(url, None)
     probe_target = sdmx_catalog_url(url) if protocol_hint == "sdmx" else url
 
-    probe = probe_url(probe_target, user_agent=user_agent)
+    probe = probe_url(probe_target, user_agent=user_agent, timeout=timeout)
     result = ScoutResult(
         url=url,
         status=probe.status,
@@ -300,7 +300,7 @@ def scout_url(
             protocol = "ckan"
             result.items = ckan["count"]
             result.sample = ckan["sample"]
-            result.note = "count via package_search rows=1 (campione di 1)"
+            result.note = f"count via package_search rows={SAMPLE_SIZE} (campione)"
         else:
             ods = probe_opendatasoft(url, timeout=min(timeout, 30))
             if ods is not None:
@@ -322,7 +322,7 @@ def scout_url(
             if ckan is not None:
                 result.items = ckan["count"]
                 result.sample = ckan["sample"]
-                result.note = "count via package_search rows=1 (campione di 1)"
+                result.note = f"count via package_search rows={SAMPLE_SIZE} (campione)"
 
     elif protocol == "sdmx":
         cfg: dict[str, Any] = {
@@ -371,7 +371,10 @@ def scout_url(
                     "passa l'URL di una sezione"
                 )
 
-    result.registry_stub = registry_stub(result)
+    # Stub solo con una misura positiva: una fonte down o una pagina senza
+    # item non deve produrre una entry "verdict: go".
+    if result.status != "RED" and result.items:
+        result.registry_stub = registry_stub(result)
     return result
 
 
@@ -416,6 +419,10 @@ def format_result_text(result: ScoutResult) -> str:
     return "\n".join(lines)
 
 
+def to_json(result: ScoutResult) -> str:
+    return json.dumps(result.to_dict(), indent=2, ensure_ascii=False)
+
+
 __all__ = [
     "ScoutResult",
     "detect_protocol",
@@ -426,8 +433,5 @@ __all__ = [
     "scout_url",
     "sdmx_catalog_url",
     "suggest_source_id",
+    "to_json",
 ]
-
-
-def to_json(result: ScoutResult) -> str:
-    return json.dumps(result.to_dict(), indent=2, ensure_ascii=False)
