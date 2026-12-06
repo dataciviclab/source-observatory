@@ -154,7 +154,7 @@ def _compute_summary(
 ) -> dict[str, Any]:
     """Calcola le statistiche aggregate da una lista di DataLink.
 
-    Usa ``group_links`` dal toolkit per raggruppamento intelligente.
+    Usa ``group_links`` da ``lab_connectors.discovery.links``.
     """
     # Statistiche base
     by_format: dict[str, int] = {}
@@ -165,7 +165,7 @@ def _compute_summary(
         for y in link.years:
             years_set.add(y)
 
-    # Raggruppamento intelligente via toolkit
+    # Raggruppamento intelligente via LC
     groups = group_links(all_data_links)
 
     prefix_matrix: dict[str, int] = {}
@@ -721,12 +721,13 @@ def collect(source_id: str, source_cfg: dict[str, Any], captured_at: str) -> Col
     """Collect HTML portal stats via CSV magnet quick survey.
 
     Strategia:
-      - sitemap_url → fetch_sitemap_pages (toolkit) + sample
-      - discovery: auto → probe_html_portal (toolkit) + sample
+      - sitemap_url → fetch_sitemap_pages (engine/portal) + sample
+      - discovery: auto → probe_html_portal (engine/portal) + sample
       - area_pages → _scan_area_pages (full fetch, exact count)
       - homepage only → quick probe only
 
-    Il motore di estrazione e raggruppamento è in toolkit.scout.link_extractor.
+    Il motore di estrazione e raggruppamento è in
+    ``lab_connectors.discovery.links``.
     Questo modulo orchestra: fetch pagine, costruisce righe SO, calcola summary.
 
     Returns:
