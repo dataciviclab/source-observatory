@@ -1,28 +1,28 @@
 {
-  "generated_at": "2026-12-05T20:43:31+00:00",
+  "generated_at": "2026-12-06T09:45:27+00:00",
   "report_version": 2,
-  "total_sources": 43,
+  "total_sources": 45,
   "summary": {
     "by_verdict": {
       "UNREACHABLE": 3,
       "INVENTORY_CHANGED": 7,
-      "HEALTH_ONLY": 15,
+      "HEALTH_ONLY": 16,
       "CATALOG_ONLY": 2,
-      "STABLE": 14,
+      "STABLE": 15,
       "NOT_PROBEABLE": 1,
       "STALE": 1
     },
     "by_protocol": {
       "ckan": 19,
-      "html": 14,
+      "html": 15,
       "sparql": 4,
       "rest": 5,
-      "sdmx": 1
+      "sdmx": 2
     },
-    "tot_inventory_items": 13105,
-    "tot_scored_items": 6308,
-    "tot_reachable": 1157,
-    "tot_csv_count": 857
+    "tot_inventory_items": 13180,
+    "tot_scored_items": 6333,
+    "tot_reachable": 1171,
+    "tot_csv_count": 879
   },
   "sources": [
     {
@@ -53,8 +53,8 @@
       "readiness_applicable": false,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -73,7 +73,7 @@
       "scored_items": 33,
       "reachable": 33,
       "csv_count": 33,
-      "avg_readiness": 9.8,
+      "avg_readiness": 9.9,
       "reachability_pct": 100.0,
       "coverage_pct": 100.0,
       "groups_total": 33,
@@ -85,8 +85,8 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -117,8 +117,8 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -150,7 +150,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -181,8 +181,8 @@
       "readiness_applicable": false,
       "verdict": "CATALOG_ONLY",
       "verdict_score": "catalog_only",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -199,10 +199,10 @@
       "radar": "GREEN",
       "inventory_items": 36,
       "scored_items": 28,
-      "reachable": 28,
+      "reachable": 20,
       "csv_count": 28,
-      "avg_readiness": 9.7,
-      "reachability_pct": 100.0,
+      "avg_readiness": 9.6,
+      "reachability_pct": 71.4,
       "coverage_pct": 100.0,
       "groups_total": 28,
       "groups_probed": 28,
@@ -213,8 +213,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -259,8 +259,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -292,7 +292,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -323,8 +323,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -355,8 +355,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -387,8 +387,8 @@
       "readiness_applicable": false,
       "verdict": "NOT_PROBEABLE",
       "verdict_score": "not_probeable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -419,8 +419,8 @@
       "readiness_applicable": false,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -452,7 +452,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -483,8 +483,8 @@
       "readiness_applicable": false,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -515,8 +515,8 @@
       "readiness_applicable": false,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -548,7 +548,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -580,7 +580,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -611,8 +611,8 @@
       "readiness_applicable": false,
       "verdict": "CATALOG_ONLY",
       "verdict_score": "catalog_only",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -644,7 +644,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -675,8 +675,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -722,7 +722,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -753,8 +753,8 @@
       "readiness_applicable": false,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -786,7 +786,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -817,8 +817,8 @@
       "readiness_applicable": false,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -849,8 +849,8 @@
       "readiness_applicable": false,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -882,7 +882,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -913,8 +913,40 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
+      "freshness_hours": 0.1
+    },
+    {
+      "source_id": "mef_tesoro",
+      "name": "MEF — Dipartimento del Tesoro (debito pubblico)",
+      "protocol": "html",
+      "base_url": "https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/",
+      "portal_url": "https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/archivio_dati_storici/",
+      "license": null,
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "license_status": "unknown",
+      "radar": null,
+      "inventory_items": 75,
+      "scored_items": 25,
+      "reachable": 22,
+      "csv_count": 22,
+      "avg_readiness": 9.0,
+      "reachability_pct": 100.0,
+      "coverage_pct": 88.0,
+      "groups_total": 25,
+      "groups_probed": 22,
+      "coverage_probed_pct": 88.0,
+      "coverage_validatable_pct": 100.0,
+      "groups_validatable": 22,
+      "coverage_status": "partial",
+      "readiness_applicable": true,
+      "verdict": "STABLE",
+      "verdict_score": "stable",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -945,8 +977,8 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -977,8 +1009,8 @@
       "readiness_applicable": false,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1024,7 +1056,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -1055,8 +1087,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1088,7 +1120,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -1145,8 +1177,8 @@
       "readiness_applicable": false,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1177,8 +1209,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1209,8 +1241,8 @@
       "readiness_applicable": false,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1242,7 +1274,39 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
+      "freshness_hours": null
+    },
+    {
+      "source_id": "oecd",
+      "name": "OECD — SDMX",
+      "protocol": "sdmx",
+      "base_url": "https://sdmx.oecd.org/public/rest/dataflow/all",
+      "portal_url": "https://sdmx.oecd.org/public/rest/dataflow/all",
+      "license": null,
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "license_status": "unknown",
+      "radar": null,
+      "inventory_items": 0,
+      "scored_items": 0,
+      "reachable": 0,
+      "csv_count": 0,
+      "avg_readiness": null,
+      "reachability_pct": null,
+      "coverage_pct": null,
+      "groups_total": null,
+      "groups_probed": 0,
+      "coverage_probed_pct": null,
+      "coverage_validatable_pct": null,
+      "groups_validatable": null,
+      "coverage_status": "unknown_denominator",
+      "readiness_applicable": false,
+      "verdict": "HEALTH_ONLY",
+      "verdict_score": "health_only",
+      "last_inventory": null,
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -1274,8 +1338,8 @@
       "verdict": "STALE",
       "verdict_score": "stale",
       "last_inventory": "2026-11-30T13:59:49+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
-      "freshness_hours": 126.7
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
+      "freshness_hours": 139.8
     },
     {
       "source_id": "opencivitas",
@@ -1305,8 +1369,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1337,8 +1401,8 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1369,8 +1433,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-05T20:36:38+00:00",
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory": "2026-12-06T09:39:04+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1402,7 +1466,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -1434,7 +1498,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     },
     {
@@ -1466,7 +1530,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-05T20:36:38+00:00",
+      "last_inventory_run": "2026-12-06T09:39:04+00:00",
       "freshness_hours": null
     }
   ]

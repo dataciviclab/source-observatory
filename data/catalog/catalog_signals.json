@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-05T20:36:38+00:00",
-  "sources_checked": 43,
+  "captured_at": "2026-12-06T09:39:04+00:00",
+  "sources_checked": 45,
   "signals": [
     {
       "source": "aci",
@@ -16,7 +16,7 @@
       "protocol": "ckan",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.8",
+      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
       "metric_value": 33,
       "suggested_action": "review inventory changes"
     },
@@ -52,7 +52,7 @@
       "protocol": "html",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=STABLE; items=36; probed=28; reachable=100.0%; readiness=9.7",
+      "detail": "verdict=STABLE; items=36; probed=28; reachable=71.4%; readiness=9.6",
       "metric_value": 28,
       "suggested_action": "nessuna"
     },
@@ -246,6 +246,15 @@
       "suggested_action": "nessuna"
     },
     {
+      "source": "mef_tesoro",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=STABLE; items=75; probed=25; reachable=88.0%; readiness=9.0",
+      "metric_value": 25,
+      "suggested_action": "nessuna"
+    },
+    {
       "source": "mim_opendata",
       "protocol": "html",
       "signal_type": "inventory change",
@@ -320,6 +329,15 @@
     {
       "source": "normattiva",
       "protocol": "rest",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "oecd",
+      "protocol": "sdmx",
       "signal_type": "no signal",
       "result": "stabile",
       "detail": "verdict=HEALTH_ONLY",

@@ -1,6 +1,6 @@
 {
   "source_id": "ministero_salute",
-  "generated_at": "2026-12-05T20:43:31+00:00",
+  "generated_at": "2026-12-06T09:45:27+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 51,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-05T20:36:38+00:00",
-    "checked_at": "2026-12-05T20:36:38+00:00",
+    "captured_at": "2026-12-06T09:39:04+00:00",
+    "checked_at": "2026-12-06T09:39:04+00:00",
     "freshness_basis": "source",
     "baseline_value": 51,
     "baseline_date": "2026-05-24",
@@ -41,7 +41,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-05T20:43:31Z",
+    "last_run": "2026-12-06T09:45:27Z",
     "groups_total": 44,
     "groups_checked": 44,
     "groups_probed": 40,
@@ -79,24 +79,27 @@
         "reachable": true
       },
       {
-        "name": "ministero_salute/distributori-di-farmaci",
+        "name": "ministero_salute/elenco-nazionale-direttori",
         "score": 9.0,
         "year_range": [
-          2006,
-          2006
+          2023,
+          2023
+        ],
+        "format": "csv",
+        "reachable": true
+      },
+      {
+        "name": "ministero_salute/fabbricanti-dispositivi-su-misura-campo-ottico",
+        "score": 9.0,
+        "year_range": [
+          2026,
+          2026
         ],
         "format": "csv",
         "reachable": true
       },
       {
         "name": "ministero_salute/apparecchiature-sanitarie",
-        "score": 8.0,
-        "year_range": null,
-        "format": "csv",
-        "reachable": true
-      },
-      {
-        "name": "ministero_salute/atti-di-concessione",
         "score": 8.0,
         "year_range": null,
         "format": "csv",

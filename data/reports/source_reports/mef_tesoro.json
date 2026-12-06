@@ -1,0 +1,137 @@
+{
+  "source_id": "mef_tesoro",
+  "generated_at": "2026-12-06T09:45:27+00:00",
+  "report_version": 1,
+  "timing": {},
+  "identity": {
+    "source_id": "mef_tesoro",
+    "protocol": "html",
+    "base_url": "https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/",
+    "source_kind": "catalog",
+    "observation_mode": "catalog-watch",
+    "verdict": "go",
+    "note": "Dati statistici sul debito pubblico del Dipartimento del Tesoro: una sottopagina per statistica (composizione titoli, scadenze, vita media, rendimenti, emissioni, derivati, prestiti istituzioni europee), con file CSV mensili pubblicati sotto /export/sites/sitodt/. Nessuna API né sitemap: discovery via area_pages (19 pagine). Usato da debito-pubblico-intelligence e partecipate-monitor (8 dataset): 5 su questo portale, 3 (mef-partecipazioni, mef-adempimenti, mef-rappresentanti) leggono www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/, fuori da queste area_pages: il radar non copre quelle pagine finché non vengono aggiunte. Non monitorato prima di questa entry. Licenza non dichiarata sul portale: unknown.",
+    "last_probed": "2026-12-05",
+    "name": "MEF — Dipartimento del Tesoro (debito pubblico)"
+  },
+  "inventory": {
+    "total_items": 75,
+    "active_items": 75,
+    "stale_items": 0,
+    "method": "csv_magnet_area_pages_direct",
+    "captured_at": "2026-12-06T09:39:04+00:00",
+    "checked_at": "2026-12-06T09:39:04+00:00",
+    "freshness_basis": "source",
+    "baseline_value": 75,
+    "baseline_date": "2026-12-05",
+    "freshness_hours": 0.1,
+    "delta": 0,
+    "delta_reason": null,
+    "delta_pct": 0.0,
+    "formats": {
+      "CSV": 60,
+      "XLS": 15
+    },
+    "years_range": [
+      2000,
+      2026
+    ]
+  },
+  "source_check": {
+    "last_run": "2026-12-06T09:45:27Z",
+    "groups_total": 25,
+    "groups_checked": 25,
+    "groups_probed": 22,
+    "groups_reachable": 22,
+    "groups_unreachable": 0,
+    "groups_not_checked": 3,
+    "groups_blocked": 0,
+    "groups_skipped": 0,
+    "groups_validatable": 22,
+    "coverage_probed_pct": 88.0,
+    "coverage_validatable_pct": 100.0,
+    "coverage_status": "partial",
+    "coverage_anomaly": null,
+    "coverage_pct": 88.0,
+    "total_scored": 25,
+    "reachable": 22,
+    "csv_count": 22,
+    "with_csv_schema": 22,
+    "avg_readiness": 9.0,
+    "readiness_applicable": true,
+    "readiness_basis": "csv_schema",
+    "top_items": [
+      {
+        "name": "mef_tesoro/btp8364i-45-capitale-all39emissione-e-rivalutato-mef-dipartimento-del-tesoro/btpi-capitale-allemissione-e-riv",
+        "score": 9.0,
+        "year_range": [
+          2026,
+          2026
+        ],
+        "format": "CSV",
+        "reachable": true
+      },
+      {
+        "name": "mef_tesoro/cedole-ccteu-mef-dipartimento-del-tesoro",
+        "score": 9.0,
+        "year_range": [
+          2026,
+          2026
+        ],
+        "format": "CSV",
+        "reachable": true
+      },
+      {
+        "name": "mef_tesoro/composizione-titoli-di-stato-mef-dipartimento-del-tesoro/composizione-dei-titoli-di-stato-in-circolazione-al-",
+        "score": 9.0,
+        "year_range": [
+          2026,
+          2026
+        ],
+        "format": "CSV",
+        "reachable": true
+      },
+      {
+        "name": "mef_tesoro/indicatori-di-rischio-mef-dipartimento-del-tesoro/indicatori-di-rischio-al-30-settembre",
+        "score": 9.0,
+        "year_range": [
+          2026,
+          2026
+        ],
+        "format": "CSV",
+        "reachable": true
+      },
+      {
+        "name": "mef_tesoro/portafoglio-derivati-mef-dipartimento-del-tesoro/derivati-finanziari-al-i-trimestre",
+        "score": 9.0,
+        "year_range": [
+          2026,
+          2026
+        ],
+        "format": "CSV",
+        "reachable": true
+      }
+    ],
+    "not_checked_non_csv": 3,
+    "blocked_items": 0,
+    "validation_skipped": 0,
+    "catalog_only": false,
+    "probeable_items": 22,
+    "reachability_pct": 100.0,
+    "formato_aperto": {
+      "score": 75.0,
+      "perc_aperto": 88.0,
+      "perc_reachable": 88.0,
+      "total": 25,
+      "fonte": "source_check"
+    }
+  },
+  "operational_verdict": {
+    "label": "STABLE",
+    "score": "stable",
+    "triggers": [
+      "all_green"
+    ],
+    "next_action": null
+  }
+}

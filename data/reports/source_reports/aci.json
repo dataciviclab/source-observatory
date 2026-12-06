@@ -1,6 +1,6 @@
 {
   "source_id": "aci",
-  "generated_at": "2026-12-05T20:43:31+00:00",
+  "generated_at": "2026-12-06T09:45:27+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 39,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-05T20:36:38+00:00",
-    "checked_at": "2026-12-05T20:36:38+00:00",
+    "captured_at": "2026-12-06T09:39:04+00:00",
+    "checked_at": "2026-12-06T09:39:04+00:00",
     "freshness_basis": "source",
     "baseline_value": 35,
     "baseline_date": "2026-06-11",
@@ -41,7 +41,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-05T20:43:31Z",
+    "last_run": "2026-12-06T09:45:27Z",
     "groups_total": 5,
     "groups_checked": 5,
     "groups_probed": 2,
