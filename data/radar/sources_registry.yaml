@@ -455,8 +455,11 @@ mef_tesoro:
     per statistica (composizione titoli, scadenze, vita media, rendimenti, emissioni,
     derivati, prestiti istituzioni europee), con file CSV mensili pubblicati sotto
     /export/sites/sitodt/. Nessuna API né sitemap: discovery via area_pages (19 pagine).
-    Usato da debito-pubblico-intelligence e partecipate-monitor (8 dataset); non
-    monitorato prima di questa entry. Licenza non dichiarata sul portale: unknown.'
+    Usato da debito-pubblico-intelligence e partecipate-monitor (8 dataset): 5 su questo
+    portale, 3 (mef-partecipazioni, mef-adempimenti, mef-rappresentanti) leggono
+    www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/, fuori da queste area_pages:
+    il radar non copre quelle pagine finché non vengono aggiunte. Non monitorato prima
+    di questa entry. Licenza non dichiarata sul portale: unknown.'
   html_portal:
     topic_hint: debito-pubblico
     homepage: https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/
@@ -1199,8 +1202,11 @@ oecd:
   last_probed: '2026-12-05'
   verdict: go
   note: 'Portale SDMX OECD: 1555 dataflow su 52 agenzie (misurato il 2026-12-05 con
-    detail=allstubs, SDMX-ML 2.1). Radar-only: i 12 dataset del Lab che lo usano
-    (oecd-benchmark) leggono dataflow mirati, non serve un inventario completo. La
-    URL dati richiede l''agenzia (data/{agency},{flow}), forma che il collector sdmx
-    non compone: il probe riguarda il catalogo, non le serie. Licenza da verificare:
-    unknown.'
+    detail=allstubs, SDMX-ML 2.1). Radar-only: 12 dataset in oecd-benchmark (più 3 in
+    mercati-italia ed esperimenti-locali) leggono dataflow mirati, non serve un
+    inventario completo. Il collector sdmx compone la URL dati come
+    /data/{flow}/ALL?format=TSV: OECD risponde 406 a format=TSV (verificato su
+    SEEA_AEA_A e DSD_STES@DF_FINMARK, con e senza agenzia), quindi il distribution_url
+    sarebbe inutilizzabile. Finché resta radar-only non si materializza; se lo si
+    inventaria, serve un formato accettato (csvfilewithlabels → 200). Licenza da
+    verificare: unknown.'
