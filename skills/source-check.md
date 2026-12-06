@@ -3,7 +3,7 @@ name: source-check
 description: Workflow canonico per verificare se una fonte pubblica merita un intake issue in dataset-incubator.
 license: MIT
 metadata:
-  version: "2.0"
+  version: "2.1"
   owner: "DataCivicLab"
 ---
 
@@ -52,12 +52,16 @@ duplicati e orientarti:
 ```bash
 so-source find-url "<URL>"                        # la fonte è già in validated o inventory?
 so-source check --source-id <id> --min-score 3    # score esistente per questa fonte
-toolkit scout "<URL>" --json                      # reachability rapida (toolkit CLI)
+so-source scout "<URL>"                           # protocollo, item, formati (nessun artifact)
 ```
+
+`so-source scout` sostituisce il vecchio `toolkit scout` per i portali: misura
+la testa del catalogo e stampa lo stub di registry. Per un CSV singolo la forma
+si profila con `toolkit preview <url>` (toolkit, livello dataset).
 
 **Se la fonte è già nota (source_id conosciuto)**: sostituisci i primi due
 comandi con `so-source report <source_id>`, che dà identity + health +
-inventory + source_check + signals + verdict.
+inventory + source_check + verdict.
 
 **Se `so-source find-url` trova risultati**: la fonte è già catalogata — consulta
 i risultati prima di proseguire e possibilmente riutilizza evidenze esistenti.

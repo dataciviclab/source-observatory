@@ -74,6 +74,11 @@ Le funzioni di query vivono in `scripts/` (`inventory_query.py`, `find_url.py`,
 `source_check_query.py`, `source_report.py`); `so_mcp/` resta solo l'adapter
 MCP fino alla rimozione.
 
+Per un portale **non ancora registrato** c'è `so-source scout <url>`: probe,
+riconoscimento del protocollo (CKAN, SDMX, SPARQL, HTML, file) e conteggio
+della testa del catalogo, senza scrivere artifact. Stampa anche lo stub YAML
+da incollare nel registry prima di `so-source inventory <id>`.
+
 ## Skills
 
 Le skills in `skills/` sono guide operative per agenti e review umana:
