@@ -1,11 +1,11 @@
 # Stato Radar
 
-Ultimo run: 2026-12-05
+Ultimo run: 2026-12-06
 
 ## Sommario
 
-- Fonti controllate: 42
-- GREEN: 40
+- Fonti controllate: 45
+- GREEN: 43
 - YELLOW: 2
 - RED: 0
 
@@ -13,7 +13,7 @@ Ultimo run: 2026-12-05
 
 | Tipo | Conteggio |
 | --- | --- |
-| catalog | 40 |
+| catalog | 42 |
 | portal | 0 |
 | source | 0 |
 
@@ -21,8 +21,8 @@ Ultimo run: 2026-12-05
 
 | Modalita' | Conteggio | Significato |
 | --- | --- | --- |
-| radar-only | 14 | Salute della fonte senza segnali di inventario |
-| catalog-watch | 28 | Inventario e drift strutturale del catalogo |
+| radar-only | 16 | Salute della fonte senza segnali di inventario |
+| catalog-watch | 29 | Inventario e drift strutturale del catalogo |
 | monitor-active | 0 | Caso ristretto con monitoraggio piu' vicino alla risorsa |
 
 Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornamento del dataset.
@@ -46,6 +46,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | opencoesione | catalog | html | catalog-watch | GREEN | 200 |
 | mef_dag | catalog | html | radar-only | GREEN | 200 |
 | mef_finanze | catalog | html | catalog-watch | GREEN | 200 |
+| mef_tesoro | catalog | html | catalog-watch | GREEN | 200 |
 | opencivitas | catalog | html | catalog-watch | GREEN | 200 |
 | aifa | catalog | html | catalog-watch | GREEN | 200 |
 | dait | catalog | html | radar-only | GREEN | 200 |
@@ -73,6 +74,8 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | gse | catalog | html | radar-only | YELLOW | - |
 | istat_dbnomics | catalog | rest | radar-only | GREEN | 200 |
 | eurostat | api | rest | radar-only | GREEN | 200 |
+| normattiva | api | rest | radar-only | GREEN | 200 |
+| oecd | catalog | sdmx | radar-only | GREEN | 200 |
 
 ## Note
 
