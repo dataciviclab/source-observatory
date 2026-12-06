@@ -3,7 +3,7 @@ name: inventory-triage
 description: Triage di un catalog inventory per ricavare shortlist di item da verificare con source-check e aprire issue in SO.
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
   owner: "DataCivicLab"
   tags: [source-observatory, scouting, triage, inventory]
 ---
@@ -40,17 +40,18 @@ Prima di toccare l'inventory parquet, consulta gli artifact SO via CLI per orien
 ```bash
 so-source search "<query>" --json          # cerca nell'inventory se la fonte esiste già
 so-source check --include-diff --json      # stato build inventory: ok/error/protocol_not_supported
-so-source report <source_id>               # report completo per fonte (segnali e health)
+so-source report <source_id>               # report completo per fonte (health e source_check)
 so-source dashboard --json                 # KPI riassuntivi di tutte le fonti
 ```
 
 **Alternativa compatta**: se conosci già lo `source_id`, usa
 `so-source report <source_id>` (identity, health, inventory, source_check,
-segnali e verdict). Per KPI su tutte le fonti usa `so-source dashboard`.
+verdict). Per KPI su tutte le fonti usa `so-source dashboard`.
 
 **Se `so-source check --include-diff` mostra error per una fonte**: l'inventory di quella fonte è inaffidabile — salta il triage per quella fonte o interpreta i risultati con cautela.
 
-**Se il report mostra segnale stabile**: il catalogo è stabile, nessun bisogno urgente di re-inventory.
+**Se il report non mostra drift rispetto al `catalog_baseline`**: il catalogo è
+stabile, nessun bisogno urgente di re-inventory.
 
 ## Preconditions minime
 

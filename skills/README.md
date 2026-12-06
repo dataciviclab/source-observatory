@@ -30,8 +30,10 @@ source-check        → verifica singolo item → go intake / watchlist / no-go
 
 I comandi `so-source` (`search`, `find-url`, `check`, `dashboard`, `report`,
 `status`) sono il layer di lettura degli artifact SO e vengono usati dentro le
-skill per consultare radar, inventory e registry. Il server MCP `so_*` è
-deprecato dal 2026-12-05 (rimozione 2026-12-19); la mappa è nel
+skill per consultare radar, inventory e registry. `so-source scout <url>` è
+l'unico che va in rete senza registry: misura la testa di un catalogo e stampa
+lo stub della entry. Il server MCP `so_*` è deprecato dal 2026-12-05 (rimozione
+2026-12-19); la mappa è nel
 [README del repo](../README.md#consultare-i-dati-artifact).
 
 ## Boundary rapido
