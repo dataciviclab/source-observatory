@@ -1,13 +1,13 @@
 # Stato Radar
 
-Ultimo run: 2026-12-06
+Ultimo run: 2026-12-07
 
 ## Sommario
 
 - Fonti controllate: 45
-- GREEN: 43
+- GREEN: 42
 - YELLOW: 2
-- RED: 0
+- RED: 1
 
 ## Tipi sorgente
 
@@ -37,7 +37,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | openbdap | catalog | ckan | catalog-watch | YELLOW | 200 |
 | inail_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
 | mim_opendata | catalog | html | catalog-watch | GREEN | 200 |
-| dati_camera | catalog | sparql | catalog-watch | GREEN | 200 |
+| dati_camera | catalog | sparql | catalog-watch | RED | 503 |
 | dati_senato | catalog | sparql | catalog-watch | GREEN | 200 |
 | ispra_linked_data | catalog | sparql | catalog-watch | GREEN | 200 |
 | consip_open_data | catalog | ckan | catalog-watch | GREEN | 200 |
@@ -80,4 +80,5 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 ## Note
 
 - `openbdap`: HTTP 200 | content-type: text/html | url finale: https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_list?limit=1 | CKAN API returned non-JSON content
+- `dati_camera`: HTTP 503 | content-type: text/plain; charset=utf-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
 - `gse`: Retry timeout/connection: Timeout (ConnectTimeout)
