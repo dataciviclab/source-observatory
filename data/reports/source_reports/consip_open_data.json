@@ -1,6 +1,6 @@
 {
   "source_id": "consip_open_data",
-  "generated_at": "2026-12-06T09:45:27+00:00",
+  "generated_at": "2026-12-07T13:58:20+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Catalogo CKAN piccolo ma difendibile per catalog-watch. I source-check dataset-specifici hanno confermato che il catalogo contiene almeno due target primari e un support dataset utile per il filone Consip acquisti PA.",
-    "last_probed": "2026-12-05",
+    "last_probed": "2026-12-07",
     "name": "Consip — Open Data"
   },
   "health": {
@@ -25,8 +25,8 @@
     "active_items": 16,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-06T09:39:04+00:00",
-    "checked_at": "2026-12-06T09:39:04+00:00",
+    "captured_at": "2026-12-07T13:51:20+00:00",
+    "checked_at": "2026-12-07T13:51:20+00:00",
     "freshness_basis": "source",
     "baseline_value": 17,
     "baseline_date": "2026-04-10",
@@ -40,7 +40,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-06T09:45:27Z",
+    "last_run": "2026-12-07T13:58:20Z",
     "groups_total": 16,
     "groups_checked": 16,
     "groups_probed": 16,

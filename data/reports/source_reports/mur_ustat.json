@@ -1,6 +1,6 @@
 {
   "source_id": "mur_ustat",
-  "generated_at": "2026-12-06T09:45:27+00:00",
+  "generated_at": "2026-12-07T13:58:20+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Portale CKAN diretto MUR USTAT (dati-ustat.mur.gov.it). Il vecchio endpoint dati.gov.it è stato abbandonato: il repo consuma resource_id di questo portale. 70 dataset su istruzione universitaria (contribuzione atenei, DSU regionale, collegi, AFAM).",
-    "last_probed": "2026-12-05",
+    "last_probed": "2026-12-07",
     "name": "MUR — USTAT Open Data"
   },
   "health": {
@@ -25,8 +25,8 @@
     "active_items": 70,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-06T09:39:04+00:00",
-    "checked_at": "2026-12-06T09:39:04+00:00",
+    "captured_at": "2026-12-07T13:51:20+00:00",
+    "checked_at": "2026-12-07T13:51:20+00:00",
     "freshness_basis": "source",
     "baseline_value": 70,
     "baseline_date": "2026-11-06",
@@ -44,7 +44,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-06T09:45:27Z",
+    "last_run": "2026-12-07T13:58:20Z",
     "groups_total": 17,
     "groups_checked": 17,
     "groups_probed": 17,

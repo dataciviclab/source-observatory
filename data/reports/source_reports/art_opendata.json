@@ -1,6 +1,6 @@
 {
   "source_id": "art_opendata",
-  "generated_at": "2026-12-06T09:45:27+00:00",
+  "generated_at": "2026-12-07T13:58:20+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Fonte via dati.gov.it (ART). 32 dataset CSV su trasporto ferroviario regionale (ritardi, soppressioni, ricavi), taxi/NCC per comune (licenze, tariffe, importi fissi 2002-2024), autostrade (traffico, pedaggi, manutenzioni, sicurezza), aeroporti, interporti, trasporto marittimo. CC BY 4.0. CSV su bdt.autorita-trasporti.it. Incrociabile con MIT incidentalità e ACI parco veicolare.",
-    "last_probed": "2026-12-05",
+    "last_probed": "2026-12-07",
     "name": "ART — Open Data"
   },
   "health": {
@@ -25,8 +25,8 @@
     "active_items": 32,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-06T09:39:04+00:00",
-    "checked_at": "2026-12-06T09:39:04+00:00",
+    "captured_at": "2026-12-07T13:51:20+00:00",
+    "checked_at": "2026-12-07T13:51:20+00:00",
     "freshness_basis": "source",
     "baseline_value": 32,
     "baseline_date": "2026-07-16",
@@ -39,7 +39,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-06T09:45:27Z",
+    "last_run": "2026-12-07T13:58:20Z",
     "groups_total": 32,
     "groups_checked": 32,
     "groups_probed": 32,

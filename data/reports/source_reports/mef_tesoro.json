@@ -1,6 +1,6 @@
 {
   "source_id": "mef_tesoro",
-  "generated_at": "2026-12-06T09:45:27+00:00",
+  "generated_at": "2026-12-07T13:58:20+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,16 +11,22 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Dati statistici sul debito pubblico del Dipartimento del Tesoro: una sottopagina per statistica (composizione titoli, scadenze, vita media, rendimenti, emissioni, derivati, prestiti istituzioni europee), con file CSV mensili pubblicati sotto /export/sites/sitodt/. Nessuna API né sitemap: discovery via area_pages (19 pagine). Usato da debito-pubblico-intelligence e partecipate-monitor (8 dataset): 5 su questo portale, 3 (mef-partecipazioni, mef-adempimenti, mef-rappresentanti) leggono www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/, fuori da queste area_pages: il radar non copre quelle pagine finché non vengono aggiunte. Non monitorato prima di questa entry. Licenza non dichiarata sul portale: unknown.",
-    "last_probed": "2026-12-05",
+    "last_probed": "2026-12-07",
     "name": "MEF — Dipartimento del Tesoro (debito pubblico)"
+  },
+  "health": {
+    "radar_status": "GREEN",
+    "http_code": "200",
+    "note": null,
+    "ssl_fallback": false
   },
   "inventory": {
     "total_items": 75,
     "active_items": 75,
     "stale_items": 0,
     "method": "csv_magnet_area_pages_direct",
-    "captured_at": "2026-12-06T09:39:04+00:00",
-    "checked_at": "2026-12-06T09:39:04+00:00",
+    "captured_at": "2026-12-07T13:51:20+00:00",
+    "checked_at": "2026-12-07T13:51:20+00:00",
     "freshness_basis": "source",
     "baseline_value": 75,
     "baseline_date": "2026-12-05",
@@ -38,7 +44,7 @@
     ]
   },
   "source_check": {
-    "last_run": "2026-12-06T09:45:27Z",
+    "last_run": "2026-12-07T13:58:20Z",
     "groups_total": 25,
     "groups_checked": 25,
     "groups_probed": 22,

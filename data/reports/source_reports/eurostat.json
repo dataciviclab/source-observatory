@@ -1,6 +1,6 @@
 {
   "source_id": "eurostat",
-  "generated_at": "2026-12-06T09:45:27+00:00",
+  "generated_at": "2026-12-07T13:58:20+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "radar-only",
     "verdict": "go",
     "note": "Statistiche UE, fuori dal perimetro italiano: aggiunta perché è la fonte più usata dai dataset del Lab (58). Riuso autorizzato con citazione della fonte (Decisione 2011/833/UE); i contenuti editoriali del sito sono CC BY 4.0. Probe sull'API JSON-stat: il dataflow SDMX completo pesa 38 MB e non è un health check.",
-    "last_probed": "2026-12-05",
+    "last_probed": "2026-12-07",
     "name": "Eurostat — Ufficio statistico dell'Unione europea"
   },
   "health": {
@@ -25,7 +25,7 @@
     "active_items": 0,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-12-06T09:39:04+00:00",
+    "captured_at": "2026-12-07T13:51:20+00:00",
     "checked_at": null,
     "freshness_basis": null,
     "baseline_value": null,

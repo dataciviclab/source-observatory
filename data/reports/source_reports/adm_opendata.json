@@ -1,6 +1,6 @@
 {
   "source_id": "adm_opendata",
-  "generated_at": "2026-12-06T09:45:27+00:00",
+  "generated_at": "2026-12-07T13:58:20+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Fonte via dati.gov.it (ADM). 31 dataset CSV su vigilanza giochi (scommesse, lotto, bingo, online, apparecchi), fiscalità giochi (raccolta, vincite, spesa), conti gioco attivi per regione/età/genere, vendite tabacchi, rete vendita, accise (energetici, gas, elettricità, alcolici), personale ADM. Copertura 2022-2023, granularità regionale. CSV su dati.gov.it. FOIA #16 aperta per catalogo completo.",
-    "last_probed": "2026-12-05",
+    "last_probed": "2026-12-07",
     "name": "ADM — Open Data"
   },
   "health": {
@@ -25,8 +25,8 @@
     "active_items": 33,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-06T09:39:04+00:00",
-    "checked_at": "2026-12-06T09:39:04+00:00",
+    "captured_at": "2026-12-07T13:51:20+00:00",
+    "checked_at": "2026-12-07T13:51:20+00:00",
     "freshness_basis": "source",
     "baseline_value": 31,
     "baseline_date": "2026-07-16",
@@ -39,7 +39,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-06T09:45:27Z",
+    "last_run": "2026-12-07T13:58:20Z",
     "groups_total": 33,
     "groups_checked": 33,
     "groups_probed": 33,
@@ -58,7 +58,7 @@
     "reachable": 33,
     "csv_count": 33,
     "with_csv_schema": 33,
-    "avg_readiness": 9.9,
+    "avg_readiness": 9.8,
     "readiness_applicable": true,
     "readiness_basis": "csv_schema",
     "top_items": [
@@ -93,7 +93,7 @@
         "reachable": true
       },
       {
-        "name": "adm_opendata/accertato-di-altri-tributi-connessi-accise",
+        "name": "adm_opendata/aree-professionali-di-appartenenza-del-personale-adm",
         "score": 10.0,
         "year_range": [
           2022,
@@ -103,7 +103,7 @@
         "reachable": true
       },
       {
-        "name": "adm_opendata/aree-professionali-di-appartenenza-del-personale-adm",
+        "name": "adm_opendata/concessioni-attive-settore-giochi",
         "score": 10.0,
         "year_range": [
           2022,

@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-06T09:39:04+00:00",
+  "captured_at": "2026-12-07T13:51:20+00:00",
   "sources_checked": 45,
   "signals": [
     {
@@ -7,16 +7,16 @@
       "protocol": "ckan",
       "signal_type": "missing_data",
       "result": "regressione",
-      "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
-      "metric_value": 5,
-      "suggested_action": "verify used items"
+      "detail": "verdict=STALE; items=39",
+      "metric_value": 0,
+      "suggested_action": "refresh inventory"
     },
     {
       "source": "adm_opendata",
       "protocol": "ckan",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
+      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.8",
       "metric_value": 33,
       "suggested_action": "review inventory changes"
     },
@@ -52,7 +52,7 @@
       "protocol": "html",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=STABLE; items=36; probed=28; reachable=71.4%; readiness=9.6",
+      "detail": "verdict=STABLE; items=36; probed=28; reachable=100.0%; readiness=9.7",
       "metric_value": 28,
       "suggested_action": "nessuna"
     },
@@ -122,11 +122,11 @@
     {
       "source": "dati_camera",
       "protocol": "sparql",
-      "signal_type": "no signal",
-      "result": "stabile",
-      "detail": "verdict=STABLE; items=104; probed=99; reachable=100.0%",
+      "signal_type": "missing_data",
+      "result": "regressione",
+      "detail": "verdict=DOWN; items=104; probed=99; reachable=0.0%",
       "metric_value": 99,
-      "suggested_action": "nessuna"
+      "suggested_action": "investigate downtime"
     },
     {
       "source": "dati_senato",
@@ -214,8 +214,8 @@
       "protocol": "sdmx",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=5053; probed=3664; reachable=0.0%",
-      "metric_value": 3664,
+      "detail": "verdict=INVENTORY_CHANGED; items=5066; probed=3674; reachable=0.0%",
+      "metric_value": 3674,
       "suggested_action": "review inventory changes"
     },
     {

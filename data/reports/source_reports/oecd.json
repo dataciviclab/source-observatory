@@ -1,6 +1,6 @@
 {
   "source_id": "oecd",
-  "generated_at": "2026-12-06T09:45:27+00:00",
+  "generated_at": "2026-12-07T13:58:20+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,15 +11,21 @@
     "observation_mode": "radar-only",
     "verdict": "go",
     "note": "Portale SDMX OECD: 1555 dataflow su 52 agenzie (misurato il 2026-12-05 con detail=allstubs, SDMX-ML 2.1). Radar-only: 12 dataset in oecd-benchmark (più 3 in mercati-italia ed esperimenti-locali) leggono dataflow mirati, non serve un inventario completo. Il collector sdmx compone la URL dati come /data/{flow}/ALL?format=TSV: OECD risponde 406 a format=TSV (verificato su SEEA_AEA_A e DSD_STES@DF_FINMARK, con e senza agenzia), quindi il distribution_url sarebbe inutilizzabile. Finché resta radar-only non si materializza; se lo si inventaria, serve un formato accettato (csvfilewithlabels → 200). Licenza da verificare: unknown.",
-    "last_probed": "2026-12-05",
+    "last_probed": "2026-12-07",
     "name": "OECD — SDMX"
+  },
+  "health": {
+    "radar_status": "GREEN",
+    "http_code": "200",
+    "note": null,
+    "ssl_fallback": false
   },
   "inventory": {
     "total_items": 0,
     "active_items": 0,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-12-06T09:39:04+00:00",
+    "captured_at": "2026-12-07T13:51:20+00:00",
     "checked_at": null,
     "freshness_basis": null,
     "baseline_value": null,

@@ -1,6 +1,6 @@
 {
   "source_id": "istat_dbnomics",
-  "generated_at": "2026-12-06T09:45:27+00:00",
+  "generated_at": "2026-12-07T13:58:20+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "radar-only",
     "verdict": "go",
     "note": "ISTAT via DBnomics (API v22). Accesso alternativo ai dataflow ISTAT; radar-only, inventario DBnomics non enumerato dal collector.",
-    "last_probed": "2026-12-05",
+    "last_probed": "2026-12-07",
     "name": "ISTAT — DBnomics"
   },
   "health": {
@@ -25,7 +25,7 @@
     "active_items": 0,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-12-06T09:39:04+00:00",
+    "captured_at": "2026-12-07T13:51:20+00:00",
     "checked_at": null,
     "freshness_basis": null,
     "baseline_value": null,
