@@ -1,13 +1,13 @@
 # Stato Radar
 
-Ultimo run: 2026-12-07
+Ultimo run: 2026-12-08
 
 ## Sommario
 
 - Fonti controllate: 45
-- GREEN: 42
+- GREEN: 41
 - YELLOW: 2
-- RED: 1
+- RED: 2
 
 ## Tipi sorgente
 
@@ -31,7 +31,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 
 | Fonte | Tipo | Protocollo | Modalita' | Stato | HTTP code |
 | --- | --- | --- | --- | --- | --- |
-| istat_sdmx | catalog | sdmx | catalog-watch | GREEN | 200 |
+| istat_sdmx | catalog | sdmx | catalog-watch | RED | 500 |
 | anac | catalog | ckan | catalog-watch | GREEN | 200 |
 | inps | api | rest | radar-only | GREEN | 200 |
 | openbdap | catalog | ckan | catalog-watch | YELLOW | 200 |
@@ -79,6 +79,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 
 ## Note
 
+- `istat_sdmx`: HTTP 500 | content-type: text/plain | url finale: https://esploradati.istat.it/SDMXWS/rest/dataflow/IT1?detail=allstubs | Endpoint SDMX ricco e ad alto valore per scouting e source-check.
 - `openbdap`: HTTP 200 | content-type: text/html | url finale: https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_list?limit=1 | CKAN API returned non-JSON content
 - `dati_camera`: HTTP 503 | content-type: text/plain; charset=utf-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
 - `gse`: Retry timeout/connection: Timeout (ConnectTimeout)
