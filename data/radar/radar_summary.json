@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T19:23:53.478775+00:00",
-  "probe_date": "2026-12-11",
+  "generated_at": "2026-12-12T18:01:28.291828+00:00",
+  "probe_date": "2026-12-12",
   "sources_total": 45,
   "status_counts": {
     "GREEN": 41,
@@ -64,7 +64,7 @@
       "http_code": "503",
       "note": null,
       "ssl_fallback_used": false,
-      "red_streak": 5
+      "red_streak": 6
     },
     {
       "id": "dati_senato",
