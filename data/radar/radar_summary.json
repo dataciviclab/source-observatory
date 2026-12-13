@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-12T18:01:28.291828+00:00",
-  "probe_date": "2026-12-12",
+  "generated_at": "2026-12-13T17:31:26.284018+00:00",
+  "probe_date": "2026-12-13",
   "sources_total": 45,
   "status_counts": {
-    "GREEN": 41,
-    "YELLOW": 3,
-    "RED": 1
+    "GREEN": 33,
+    "YELLOW": 4,
+    "RED": 8
   },
   "persistent_red": 1,
   "sources": [
@@ -19,10 +19,10 @@
     },
     {
       "id": "anac",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "ckan",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
@@ -64,14 +64,14 @@
       "http_code": "503",
       "note": null,
       "ssl_fallback_used": false,
-      "red_streak": 6
+      "red_streak": 7
     },
     {
       "id": "dati_senato",
-      "status": "YELLOW",
+      "status": "RED",
       "protocol": "sparql",
-      "http_code": "403",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
@@ -100,18 +100,18 @@
     },
     {
       "id": "mur_ustat",
-      "status": "GREEN",
+      "status": "YELLOW",
       "protocol": "ckan",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
       "ssl_fallback_used": false
     },
     {
       "id": "opencoesione",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "html",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
@@ -132,10 +132,10 @@
     },
     {
       "id": "mef_tesoro",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "html",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
@@ -148,26 +148,26 @@
     },
     {
       "id": "aifa",
-      "status": "GREEN",
+      "status": "YELLOW",
       "protocol": "html",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Retry timeout/connection: Timeout (ReadTimeout)",
       "ssl_fallback_used": false
     },
     {
       "id": "dait",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "html",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
       "id": "eligendo",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "html",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
@@ -228,10 +228,10 @@
     },
     {
       "id": "noipa_sparql",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "sparql",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
