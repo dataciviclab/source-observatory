@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-13T17:31:26.284018+00:00",
-  "probe_date": "2026-12-13",
+  "generated_at": "2026-12-14T19:01:36.678799+00:00",
+  "probe_date": "2026-12-14",
   "sources_total": 45,
   "status_counts": {
-    "GREEN": 33,
+    "GREEN": 37,
     "YELLOW": 4,
-    "RED": 8
+    "RED": 4
   },
-  "persistent_red": 1,
+  "persistent_red": 4,
   "sources": [
     {
       "id": "istat_sdmx",
@@ -23,7 +23,8 @@
       "protocol": "ckan",
       "http_code": "-",
       "note": "Connection error (ProxyError)",
-      "ssl_fallback_used": false
+      "ssl_fallback_used": false,
+      "red_streak": 2
     },
     {
       "id": "inps",
@@ -64,7 +65,7 @@
       "http_code": "503",
       "note": null,
       "ssl_fallback_used": false,
-      "red_streak": 7
+      "red_streak": 8
     },
     {
       "id": "dati_senato",
@@ -72,7 +73,8 @@
       "protocol": "sparql",
       "http_code": "-",
       "note": "Connection error (ProxyError)",
-      "ssl_fallback_used": false
+      "ssl_fallback_used": false,
+      "red_streak": 2
     },
     {
       "id": "ispra_linked_data",
@@ -112,7 +114,8 @@
       "protocol": "html",
       "http_code": "-",
       "note": "Connection error (ProxyError)",
-      "ssl_fallback_used": false
+      "ssl_fallback_used": false,
+      "red_streak": 2
     },
     {
       "id": "mef_dag",
@@ -132,10 +135,10 @@
     },
     {
       "id": "mef_tesoro",
-      "status": "RED",
+      "status": "GREEN",
       "protocol": "html",
-      "http_code": "-",
-      "note": "Connection error (ProxyError)",
+      "http_code": "200",
+      "note": null,
       "ssl_fallback_used": false
     },
     {
@@ -156,18 +159,18 @@
     },
     {
       "id": "dait",
-      "status": "RED",
+      "status": "GREEN",
       "protocol": "html",
-      "http_code": "-",
-      "note": "Connection error (ProxyError)",
+      "http_code": "200",
+      "note": null,
       "ssl_fallback_used": false
     },
     {
       "id": "eligendo",
-      "status": "RED",
+      "status": "GREEN",
       "protocol": "html",
-      "http_code": "-",
-      "note": "Connection error (ProxyError)",
+      "http_code": "200",
+      "note": null,
       "ssl_fallback_used": false
     },
     {
@@ -228,10 +231,10 @@
     },
     {
       "id": "noipa_sparql",
-      "status": "RED",
+      "status": "GREEN",
       "protocol": "sparql",
-      "http_code": "-",
-      "note": "Connection error (ProxyError)",
+      "http_code": "200",
+      "note": null,
       "ssl_fallback_used": false
     },
     {

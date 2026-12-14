@@ -1,13 +1,13 @@
 # Stato Radar
 
-Ultimo run: 2026-12-13
+Ultimo run: 2026-12-14
 
 ## Sommario
 
 - Fonti controllate: 45
-- GREEN: 33
+- GREEN: 37
 - YELLOW: 4
-- RED: 8
+- RED: 4
 
 ## Tipi sorgente
 
@@ -46,11 +46,11 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | opencoesione | catalog | html | catalog-watch | RED | - |
 | mef_dag | catalog | html | radar-only | GREEN | 200 |
 | mef_finanze | catalog | html | catalog-watch | GREEN | 200 |
-| mef_tesoro | catalog | html | catalog-watch | RED | - |
+| mef_tesoro | catalog | html | catalog-watch | GREEN | 200 |
 | opencivitas | catalog | html | catalog-watch | GREEN | 200 |
 | aifa | catalog | html | catalog-watch | YELLOW | - |
-| dait | catalog | html | radar-only | RED | - |
-| eligendo | catalog | html | radar-only | RED | - |
+| dait | catalog | html | radar-only | GREEN | 200 |
+| eligendo | catalog | html | radar-only | GREEN | 200 |
 | mit_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
 | openga | catalog | ckan | catalog-watch | GREEN | 200 |
 | giustizia_statistiche | catalog | html | catalog-watch | GREEN | 200 |
@@ -58,7 +58,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | terna_opendata | catalog | rest | radar-only | GREEN | 200 |
 | ministero_interno | catalog | ckan | radar-only | GREEN | 200 |
 | agid | catalog | ckan | catalog-watch | GREEN | 200 |
-| noipa_sparql | catalog | sparql | catalog-watch | RED | - |
+| noipa_sparql | catalog | sparql | catalog-watch | GREEN | 200 |
 | mimit_rna | catalog | ckan | catalog-watch | GREEN | 200 |
 | ministero_turismo_opendata | catalog | ckan | radar-only | GREEN | 200 |
 | ministero_salute | catalog | ckan | catalog-watch | GREEN | 200 |
@@ -81,13 +81,9 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 
 - `anac`: Connection error (ProxyError)
 - `openbdap`: HTTP 200 | content-type: text/html | url finale: https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_list?limit=1 | CKAN API returned non-JSON content
-- `dati_camera`: HTTP 503 | content-type: text/html; charset=UTF-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
+- `dati_camera`: HTTP 503 | content-type: text/plain; charset=utf-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
 - `dati_senato`: Connection error (ProxyError)
 - `mur_ustat`: Retry timeout/connection: Timeout (ConnectTimeout)
 - `opencoesione`: Connection error (ProxyError)
-- `mef_tesoro`: Connection error (ProxyError)
 - `aifa`: Retry timeout/connection: Timeout (ReadTimeout)
-- `dait`: Connection error (ProxyError)
-- `eligendo`: Connection error (ProxyError)
-- `noipa_sparql`: Connection error (ProxyError)
 - `gse`: Retry timeout/connection: Timeout (ConnectTimeout)
