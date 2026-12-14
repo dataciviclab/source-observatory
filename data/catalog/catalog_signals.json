@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-07T13:51:20+00:00",
+  "captured_at": "2026-12-14T19:40:39+00:00",
   "sources_checked": 45,
   "signals": [
     {
@@ -7,16 +7,16 @@
       "protocol": "ckan",
       "signal_type": "missing_data",
       "result": "regressione",
-      "detail": "verdict=STALE; items=39",
-      "metric_value": 0,
-      "suggested_action": "refresh inventory"
+      "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
+      "metric_value": 5,
+      "suggested_action": "verify used items"
     },
     {
       "source": "adm_opendata",
       "protocol": "ckan",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.8",
+      "detail": "verdict=INVENTORY_CHANGED; items=33; probed=33; reachable=100.0%; readiness=9.9",
       "metric_value": 33,
       "suggested_action": "review inventory changes"
     },
@@ -50,20 +50,20 @@
     {
       "source": "aifa",
       "protocol": "html",
-      "signal_type": "no signal",
-      "result": "stabile",
-      "detail": "verdict=STABLE; items=36; probed=28; reachable=100.0%; readiness=9.7",
+      "signal_type": "missing_data",
+      "result": "regressione",
+      "detail": "verdict=UNREACHABLE; items=36; probed=28; reachable=3.6%",
       "metric_value": 28,
-      "suggested_action": "nessuna"
+      "suggested_action": "verify used items"
     },
     {
       "source": "anac",
       "protocol": "ckan",
-      "signal_type": "no signal",
-      "result": "stabile",
-      "detail": "verdict=STABLE; items=70; probed=48; reachable=97.9%; readiness=8.4",
+      "signal_type": "missing_data",
+      "result": "regressione",
+      "detail": "verdict=DOWN; items=70; probed=48; reachable=97.9%; readiness=8.4",
       "metric_value": 48,
-      "suggested_action": "nessuna"
+      "suggested_action": "investigate downtime"
     },
     {
       "source": "arera",
@@ -131,11 +131,11 @@
     {
       "source": "dati_senato",
       "protocol": "sparql",
-      "signal_type": "no signal",
-      "result": "stabile",
-      "detail": "verdict=STABLE; items=100; probed=100; reachable=100.0%",
+      "signal_type": "missing_data",
+      "result": "regressione",
+      "detail": "verdict=DOWN; items=100; probed=100; reachable=0.0%",
       "metric_value": 100,
-      "suggested_action": "nessuna"
+      "suggested_action": "investigate downtime"
     },
     {
       "source": "eligendo",
@@ -214,8 +214,8 @@
       "protocol": "sdmx",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=5066; probed=3674; reachable=0.0%",
-      "metric_value": 3674,
+      "detail": "verdict=INVENTORY_CHANGED; items=5097; probed=3701; reachable=0.0%",
+      "metric_value": 3701,
       "suggested_action": "review inventory changes"
     },
     {
@@ -248,11 +248,11 @@
     {
       "source": "mef_tesoro",
       "protocol": "html",
-      "signal_type": "no signal",
-      "result": "stabile",
-      "detail": "verdict=STABLE; items=75; probed=25; reachable=88.0%; readiness=9.0",
-      "metric_value": 25,
-      "suggested_action": "nessuna"
+      "signal_type": "inventory change",
+      "result": "inventory change",
+      "detail": "verdict=INVENTORY_CHANGED; items=78; probed=26; reachable=88.5%; readiness=9.0",
+      "metric_value": 26,
+      "suggested_action": "review inventory changes"
     },
     {
       "source": "mim_opendata",
@@ -311,11 +311,11 @@
     {
       "source": "mur_ustat",
       "protocol": "ckan",
-      "signal_type": "no signal",
-      "result": "stabile",
-      "detail": "verdict=STABLE; items=70; probed=17; reachable=100.0%; readiness=9.6",
+      "signal_type": "inventory change",
+      "result": "inventory change",
+      "detail": "verdict=INVENTORY_CHANGED; items=71; probed=17; reachable=100.0%; readiness=9.6",
       "metric_value": 17,
-      "suggested_action": "nessuna"
+      "suggested_action": "review inventory changes"
     },
     {
       "source": "noipa_sparql",
@@ -356,20 +356,20 @@
     {
       "source": "opencivitas",
       "protocol": "html",
-      "signal_type": "no signal",
-      "result": "stabile",
-      "detail": "verdict=STABLE; items=334; probed=85; reachable=70.6%; readiness=10.0",
+      "signal_type": "inventory change",
+      "result": "inventory change",
+      "detail": "verdict=INVENTORY_CHANGED; items=335; probed=85; reachable=70.6%; readiness=10.0",
       "metric_value": 85,
-      "suggested_action": "nessuna"
+      "suggested_action": "review inventory changes"
     },
     {
       "source": "opencoesione",
       "protocol": "html",
-      "signal_type": "inventory change",
-      "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=402; probed=145; reachable=1.4%; readiness=9.0",
+      "signal_type": "missing_data",
+      "result": "regressione",
+      "detail": "verdict=DOWN; items=402; probed=145; reachable=1.4%; readiness=9.0",
       "metric_value": 145,
-      "suggested_action": "review inventory changes"
+      "suggested_action": "investigate downtime"
     },
     {
       "source": "openga",

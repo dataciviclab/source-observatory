@@ -1,6 +1,6 @@
 {
   "source_id": "opencivitas",
-  "generated_at": "2026-12-07T13:58:20+00:00",
+  "generated_at": "2026-12-14T19:48:44+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Portale OpenCivitas (Liferay, live 2026-06). File su /portale/documents/ con UUID. Inventario via tabella catalogo; il vecchio /it/open-data è 404.",
-    "last_probed": "2026-12-07",
+    "last_probed": "2026-12-14",
     "name": "OpenCivitas"
   },
   "health": {
@@ -21,28 +21,28 @@
     "ssl_fallback": false
   },
   "inventory": {
-    "total_items": 334,
-    "active_items": 334,
+    "total_items": 335,
+    "active_items": 335,
     "stale_items": 0,
     "method": "liferay_catalog_table",
-    "captured_at": "2026-12-07T13:51:20+00:00",
-    "checked_at": "2026-12-07T13:51:20+00:00",
+    "captured_at": "2026-12-14T19:40:39+00:00",
+    "checked_at": "2026-12-14T19:40:39+00:00",
     "freshness_basis": "source",
     "baseline_value": 334,
     "baseline_date": "2026-11-06",
     "freshness_hours": 0.1,
-    "delta": 0,
+    "delta": 1,
     "delta_reason": null,
-    "delta_pct": 0.0,
+    "delta_pct": 0.3,
     "formats": {
-      "XLSX": 123,
+      "XLSX": 124,
       "CSV": 122,
       "UNKNOWN": 59,
       "RDF": 30
     }
   },
   "source_check": {
-    "last_run": "2026-12-07T13:58:20Z",
+    "last_run": "2026-12-14T19:48:44Z",
     "groups_total": 85,
     "groups_checked": 85,
     "groups_probed": 60,
@@ -131,11 +131,11 @@
     }
   },
   "operational_verdict": {
-    "label": "STABLE",
-    "score": "stable",
+    "label": "INVENTORY_CHANGED",
+    "score": "changed",
     "triggers": [
-      "all_green"
+      "inventory_changed"
     ],
-    "next_action": null
+    "next_action": "review inventory changes"
   }
 }

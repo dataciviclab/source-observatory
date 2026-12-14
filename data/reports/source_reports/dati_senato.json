@@ -1,6 +1,6 @@
 {
   "source_id": "dati_senato",
-  "generated_at": "2026-12-07T13:58:20+00:00",
+  "generated_at": "2026-12-14T19:48:44+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,13 +11,13 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Portale Open Data Senato. SPARQL endpoint Virtuoso (GET). Inventory via enumerazione named graphs (~98 grafi categoria/legislatura). Download CSV/JSON via POST form autenticato (non crawlabile). CC BY 3.0. Speculare a dati_camera ma senza DCAT catalog.",
-    "last_probed": "2026-12-07",
+    "last_probed": "2026-12-14",
     "name": "Senato della Repubblica — Linked Data"
   },
   "health": {
-    "radar_status": "GREEN",
-    "http_code": "200",
-    "note": null,
+    "radar_status": "RED",
+    "http_code": "-",
+    "note": "Connection error (ProxyError)",
     "ssl_fallback": false
   },
   "inventory": {
@@ -25,12 +25,12 @@
     "active_items": 100,
     "stale_items": 0,
     "method": "sparql_named_graphs",
-    "captured_at": "2026-12-07T13:51:20+00:00",
+    "captured_at": "2026-12-14T19:40:39+00:00",
     "checked_at": "2026-12-07T13:51:20+00:00",
     "freshness_basis": "source",
     "baseline_value": 98,
     "baseline_date": "2026-05-31",
-    "freshness_hours": 0.1,
+    "freshness_hours": 174.0,
     "delta": null,
     "delta_reason": "method_changed",
     "delta_pct": null,
@@ -39,12 +39,12 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-07T13:58:20Z",
+    "last_run": "2026-12-14T19:48:44Z",
     "groups_total": 100,
     "groups_checked": 100,
     "groups_probed": 100,
-    "groups_reachable": 100,
-    "groups_unreachable": 0,
+    "groups_reachable": 0,
+    "groups_unreachable": 100,
     "groups_not_checked": 0,
     "groups_blocked": 0,
     "groups_skipped": 0,
@@ -55,7 +55,7 @@
     "coverage_anomaly": null,
     "coverage_pct": 100.0,
     "total_scored": 100,
-    "reachable": 100,
+    "reachable": 0,
     "csv_count": 0,
     "with_csv_schema": 0,
     "avg_readiness": null,
@@ -64,38 +64,38 @@
     "top_items": [
       {
         "name": "dati_senato/b3sifp",
-        "score": 3.0,
+        "score": 0,
         "year_range": null,
         "format": "SPARQL_NAMED_GRAPH",
-        "reachable": true
+        "reachable": false
       },
       {
         "name": "dati_senato/b3sonto",
-        "score": 3.0,
+        "score": 0,
         "year_range": null,
         "format": "SPARQL_NAMED_GRAPH",
-        "reachable": true
+        "reachable": false
       },
       {
         "name": "dati_senato/facets",
-        "score": 3.0,
+        "score": 0,
         "year_range": null,
         "format": "SPARQL_NAMED_GRAPH",
-        "reachable": true
+        "reachable": false
       },
       {
         "name": "dati_senato/httpdatisenatoitcomposizione01",
-        "score": 3.0,
+        "score": 0,
         "year_range": null,
         "format": "SPARQL_NAMED_GRAPH",
-        "reachable": true
+        "reachable": false
       },
       {
         "name": "dati_senato/httpdatisenatoitcomposizione02",
-        "score": 3.0,
+        "score": 0,
         "year_range": null,
         "format": "SPARQL_NAMED_GRAPH",
-        "reachable": true
+        "reachable": false
       }
     ],
     "not_checked_non_csv": 0,
@@ -103,21 +103,23 @@
     "validation_skipped": 0,
     "catalog_only": false,
     "probeable_items": 100,
-    "reachability_pct": 100.0,
+    "reachability_pct": 0.0,
     "formato_aperto": {
-      "score": 90.0,
+      "score": 10.0,
       "perc_aperto": 100.0,
-      "perc_reachable": 100.0,
+      "perc_reachable": 0.0,
       "total": 100,
       "fonte": "source_check"
     }
   },
   "operational_verdict": {
-    "label": "STABLE",
-    "score": "stable",
+    "label": "DOWN",
+    "score": "down",
     "triggers": [
-      "all_green"
+      "radar_red",
+      "unreachable",
+      "inventory_stale"
     ],
-    "next_action": null
+    "next_action": "investigate downtime"
   }
 }

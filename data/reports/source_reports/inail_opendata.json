@@ -1,6 +1,6 @@
 {
   "source_id": "inail_opendata",
-  "generated_at": "2026-12-07T13:58:20+00:00",
+  "generated_at": "2026-12-14T19:48:44+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Fonte via dati.gov.it. 102 dataset INAIL su infortuni sul lavoro e malattie professionali. Complementare al portale diretto dati.inail.it (protocollo AEM).",
-    "last_probed": "2026-12-07",
+    "last_probed": "2026-12-14",
     "name": "INAIL — Open Data"
   },
   "health": {
@@ -25,8 +25,8 @@
     "active_items": 102,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-07T13:51:20+00:00",
-    "checked_at": "2026-12-07T13:51:20+00:00",
+    "captured_at": "2026-12-14T19:40:39+00:00",
+    "checked_at": "2026-12-14T19:40:39+00:00",
     "freshness_basis": "source",
     "baseline_value": null,
     "baseline_date": null,
@@ -36,17 +36,17 @@
     "delta_pct": null,
     "formats": {
       "ZIP": 39,
-      "XML,CSV,RDF": 13,
-      "RDF,XML,CSV": 13,
-      "RDF,CSV,XML": 13,
-      "CSV,XML,RDF": 10,
-      "XML,RDF,CSV": 9,
-      "CSV,RDF,XML": 4,
-      "RDF,XML,PDF,CSV": 1
+      "CSV,XML,RDF": 12,
+      "RDF,CSV,XML": 12,
+      "RDF,XML,CSV": 11,
+      "XML,RDF,CSV": 10,
+      "XML,CSV,RDF": 9,
+      "CSV,RDF,XML": 8,
+      "RDF,CSV,XML,PDF": 1
     }
   },
   "source_check": {
-    "last_run": "2026-12-07T13:58:20Z",
+    "last_run": "2026-12-14T19:48:44Z",
     "groups_total": 7,
     "groups_checked": 7,
     "groups_probed": 4,
@@ -80,21 +80,21 @@
         "name": "inail_opendata/malattie-professionali-dati-con-cadenza-mensile-per-data-protocollo",
         "score": 9.0,
         "year_range": null,
-        "format": "xml,rdf,csv",
+        "format": "rdf,xml,csv",
         "reachable": true
       },
       {
         "name": "inail_opendata/malattie-professionali-dati-con-cadenza-semestrale-per-data-decesso",
         "score": 9.0,
         "year_range": null,
-        "format": "xml,csv,rdf",
+        "format": "rdf,xml,csv",
         "reachable": true
       },
       {
         "name": "inail_opendata/malattie-professionali-dati-con-cadenza-semestrale-per-data-protocollo",
         "score": 9.0,
         "year_range": null,
-        "format": "xml,csv,rdf",
+        "format": "csv,xml,rdf",
         "reachable": true
       },
       {
