@@ -1,30 +1,29 @@
 {
-  "generated_at": "2026-12-14T19:01:36.678799+00:00",
-  "probe_date": "2026-12-14",
+  "generated_at": "2026-12-15T23:05:14.205858+00:00",
+  "probe_date": "2026-12-15",
   "sources_total": 45,
   "status_counts": {
-    "GREEN": 37,
+    "GREEN": 40,
     "YELLOW": 4,
-    "RED": 4
+    "RED": 1
   },
-  "persistent_red": 4,
+  "persistent_red": 1,
   "sources": [
     {
       "id": "istat_sdmx",
-      "status": "GREEN",
+      "status": "YELLOW",
       "protocol": "sdmx",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Timeout (ReadTimeout)",
       "ssl_fallback_used": false
     },
     {
       "id": "anac",
-      "status": "RED",
+      "status": "GREEN",
       "protocol": "ckan",
-      "http_code": "-",
-      "note": "Connection error (ProxyError)",
-      "ssl_fallback_used": false,
-      "red_streak": 2
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
     },
     {
       "id": "inps",
@@ -65,16 +64,15 @@
       "http_code": "503",
       "note": null,
       "ssl_fallback_used": false,
-      "red_streak": 8
+      "red_streak": 9
     },
     {
       "id": "dati_senato",
-      "status": "RED",
+      "status": "YELLOW",
       "protocol": "sparql",
-      "http_code": "-",
-      "note": "Connection error (ProxyError)",
-      "ssl_fallback_used": false,
-      "red_streak": 2
+      "http_code": "403",
+      "note": null,
+      "ssl_fallback_used": false
     },
     {
       "id": "ispra_linked_data",
@@ -102,20 +100,19 @@
     },
     {
       "id": "mur_ustat",
-      "status": "YELLOW",
+      "status": "GREEN",
       "protocol": "ckan",
-      "http_code": "-",
-      "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
+      "http_code": "200",
+      "note": null,
       "ssl_fallback_used": false
     },
     {
       "id": "opencoesione",
-      "status": "RED",
+      "status": "GREEN",
       "protocol": "html",
-      "http_code": "-",
-      "note": "Connection error (ProxyError)",
-      "ssl_fallback_used": false,
-      "red_streak": 2
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
     },
     {
       "id": "mef_dag",
@@ -151,10 +148,10 @@
     },
     {
       "id": "aifa",
-      "status": "YELLOW",
+      "status": "GREEN",
       "protocol": "html",
-      "http_code": "-",
-      "note": "Retry timeout/connection: Timeout (ReadTimeout)",
+      "http_code": "200",
+      "note": null,
       "ssl_fallback_used": false
     },
     {
