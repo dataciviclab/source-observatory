@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-16T14:16:47.349321+00:00",
-  "probe_date": "2026-12-16",
+  "generated_at": "2026-12-17T09:44:01.226845+00:00",
+  "probe_date": "2026-12-17",
   "sources_total": 45,
   "status_counts": {
-    "GREEN": 38,
-    "YELLOW": 4,
-    "RED": 3
+    "GREEN": 41,
+    "YELLOW": 2,
+    "RED": 2
   },
   "persistent_red": 1,
   "sources": [
     {
       "id": "istat_sdmx",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "sdmx",
-      "http_code": "200",
+      "http_code": "500",
       "note": null,
       "ssl_fallback_used": false
     },
@@ -37,8 +37,8 @@
       "id": "openbdap",
       "status": "YELLOW",
       "protocol": "ckan",
-      "http_code": "-",
-      "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
+      "http_code": "200",
+      "note": "CKAN API returned non-JSON content",
       "ssl_fallback_used": false
     },
     {
@@ -64,14 +64,14 @@
       "http_code": "503",
       "note": null,
       "ssl_fallback_used": false,
-      "red_streak": 10
+      "red_streak": 11
     },
     {
       "id": "dati_senato",
-      "status": "RED",
+      "status": "GREEN",
       "protocol": "sparql",
-      "http_code": "-",
-      "note": "Connection error (ProxyError)",
+      "http_code": "200",
+      "note": null,
       "ssl_fallback_used": false
     },
     {
@@ -100,18 +100,18 @@
     },
     {
       "id": "mur_ustat",
-      "status": "YELLOW",
+      "status": "GREEN",
       "protocol": "ckan",
-      "http_code": "-",
-      "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
+      "http_code": "200",
+      "note": null,
       "ssl_fallback_used": false
     },
     {
       "id": "opencoesione",
-      "status": "RED",
+      "status": "GREEN",
       "protocol": "html",
-      "http_code": "-",
-      "note": "Connection error (ProxyError)",
+      "http_code": "200",
+      "note": null,
       "ssl_fallback_used": false
     },
     {
@@ -356,10 +356,10 @@
     },
     {
       "id": "normattiva",
-      "status": "YELLOW",
+      "status": "GREEN",
       "protocol": "rest",
-      "http_code": "-",
-      "note": "Timeout (ConnectTimeout)",
+      "http_code": "200",
+      "note": null,
       "ssl_fallback_used": false
     },
     {

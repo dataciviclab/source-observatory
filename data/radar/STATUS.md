@@ -1,13 +1,13 @@
 # Stato Radar
 
-Ultimo run: 2026-12-16
+Ultimo run: 2026-12-17
 
 ## Sommario
 
 - Fonti controllate: 45
-- GREEN: 38
-- YELLOW: 4
-- RED: 3
+- GREEN: 41
+- YELLOW: 2
+- RED: 2
 
 ## Tipi sorgente
 
@@ -31,19 +31,19 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 
 | Fonte | Tipo | Protocollo | Modalita' | Stato | HTTP code |
 | --- | --- | --- | --- | --- | --- |
-| istat_sdmx | catalog | sdmx | catalog-watch | GREEN | 200 |
+| istat_sdmx | catalog | sdmx | catalog-watch | RED | 500 |
 | anac | catalog | ckan | catalog-watch | GREEN | 200 |
 | inps | api | rest | radar-only | GREEN | 200 |
-| openbdap | catalog | ckan | catalog-watch | YELLOW | - |
+| openbdap | catalog | ckan | catalog-watch | YELLOW | 200 |
 | inail_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
 | mim_opendata | catalog | html | catalog-watch | GREEN | 200 |
 | dati_camera | catalog | sparql | catalog-watch | RED | 503 |
-| dati_senato | catalog | sparql | catalog-watch | RED | - |
+| dati_senato | catalog | sparql | catalog-watch | GREEN | 200 |
 | ispra_linked_data | catalog | sparql | catalog-watch | GREEN | 200 |
 | consip_open_data | catalog | ckan | catalog-watch | GREEN | 200 |
 | lavoro_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
-| mur_ustat | catalog | ckan | catalog-watch | YELLOW | - |
-| opencoesione | catalog | html | catalog-watch | RED | - |
+| mur_ustat | catalog | ckan | catalog-watch | GREEN | 200 |
+| opencoesione | catalog | html | catalog-watch | GREEN | 200 |
 | mef_dag | catalog | html | radar-only | GREEN | 200 |
 | mef_finanze | catalog | html | catalog-watch | GREEN | 200 |
 | mef_tesoro | catalog | html | catalog-watch | GREEN | 200 |
@@ -74,15 +74,12 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | gse | catalog | html | radar-only | YELLOW | - |
 | istat_dbnomics | catalog | rest | radar-only | GREEN | 200 |
 | eurostat | api | rest | radar-only | GREEN | 200 |
-| normattiva | api | rest | radar-only | YELLOW | - |
+| normattiva | api | rest | radar-only | GREEN | 200 |
 | oecd | catalog | sdmx | radar-only | GREEN | 200 |
 
 ## Note
 
-- `openbdap`: Retry timeout/connection: Timeout (ConnectTimeout)
-- `dati_camera`: HTTP 503 | content-type: text/html; charset=UTF-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
-- `dati_senato`: Connection error (ProxyError)
-- `mur_ustat`: Retry timeout/connection: Timeout (ConnectTimeout)
-- `opencoesione`: Connection error (ProxyError)
+- `istat_sdmx`: HTTP 500 | content-type: text/plain | url finale: https://esploradati.istat.it/SDMXWS/rest/dataflow/IT1?detail=allstubs | Endpoint SDMX ricco e ad alto valore per scouting e source-check.
+- `openbdap`: HTTP 200 | content-type: text/html | url finale: https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_list?limit=1 | CKAN API returned non-JSON content
+- `dati_camera`: HTTP 503 | content-type: text/plain; charset=utf-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
 - `gse`: Retry timeout/connection: Timeout (ConnectTimeout)
-- `normattiva`: Timeout (ConnectTimeout)
