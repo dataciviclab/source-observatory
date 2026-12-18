@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-17T09:44:01.226845+00:00",
-  "probe_date": "2026-12-17",
+  "generated_at": "2026-12-18T09:29:45.909887+00:00",
+  "probe_date": "2026-12-18",
   "sources_total": 45,
   "status_counts": {
-    "GREEN": 41,
+    "GREEN": 42,
     "YELLOW": 2,
-    "RED": 2
+    "RED": 1
   },
   "persistent_red": 1,
   "sources": [
     {
       "id": "istat_sdmx",
-      "status": "RED",
+      "status": "GREEN",
       "protocol": "sdmx",
-      "http_code": "500",
+      "http_code": "200",
       "note": null,
       "ssl_fallback_used": false
     },
@@ -64,7 +64,7 @@
       "http_code": "503",
       "note": null,
       "ssl_fallback_used": false,
-      "red_streak": 11
+      "red_streak": 12
     },
     {
       "id": "dati_senato",
