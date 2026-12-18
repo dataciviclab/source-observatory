@@ -187,7 +187,7 @@ def test_inventory_search_filters_rows(tmp_path, monkeypatch) -> None:
     assert result["results"][0]["item_id"] == "a"
 
 
-# ─── Tests for new tools (MCP v2) ───────────────────────────────────────────────
+# ─── Tests for artifact query layer ─────────────────────────────────────────────
 
 
 def test_inventory_search_recommend_mode(tmp_path, monkeypatch) -> None:

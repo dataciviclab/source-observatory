@@ -29,7 +29,7 @@ scripts/
 
 **Confine del motore**: `engine/`, `collectors/`, `catalog/` e `pipeline/` sono il
 motore — ciò che un repo dati installa per generare il proprio catalog. Non
-importano moduli del centrale (`_constants`, `radar_check`, `so_mcp`): è il
+importano moduli del centrale (`_constants`, `radar_check`): è il
 centrale a importare dal motore. Il gate è `tests/test_engine_boundary.py`.
 
 **L'uso dei dataset vive in ACB.** `topic_index.usage` e `datasets[source_id]`
@@ -98,7 +98,6 @@ Penalità: sniff fallito su falso CSV (-3), content-type non CSV (-1)
 | Directory | Cosa contiene | Versionato |
 |---|---|---|
 | `scripts/` | Codice runtime e query artifact (`so-source search/check/find-url/scout`) | ✅ |
-| `so_mcp/` | Adapter MCP deprecato (rimozione 2026-12-19) | ✅ |
 | `data/radar/` | Radar summary, history, registry | ✅ |
 | `data/reports/` | Report per fonte + dashboard | ✅ |
 | `data/pipeline/` | validated.parquet, summary.json | ❌ (cache operativa) |
@@ -118,5 +117,5 @@ gs://dataciviclab-clean/catalog_inventory/
 
 ## Dipendenze
 
-- **lab-connectors**: HttpClient, DuckDB + GCS connect, MCP utilities, SPARQL executor
+- **lab-connectors**: HttpClient, DuckDB + GCS connect, SPARQL executor
 - **toolkit**: scout.http (probe, link extractor), scout.infer (granularità e anni), profile.preview (preview URL)

@@ -71,8 +71,7 @@ Colonne chiave:
 
 ## Accesso agli artifact
 
-La CLI `so-source` legge questi artifact senza scaricarli a mano (il layer MCP
-`so_mcp` è deprecato dal 2026-12-05, rimozione 2026-12-19):
+La CLI `so-source` legge questi artifact senza scaricarli a mano:
 - `so-source check` — query validated.parquet con filtri per source e score
 - `so-source check --include-diff` — legge `catalog_inventory_report.json` per lo stato build per fonte
 - `so-source search <query>` — cerca item nell'inventory parquet (full-text o per fonte)

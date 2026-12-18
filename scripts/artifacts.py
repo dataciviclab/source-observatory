@@ -3,7 +3,7 @@ Shared artifact infrastructure for SO query modules.
 
 Path constants, artifact resolution (local/GCS), env loading, and helper
 utilities used by ``scripts/inventory_query.py``, ``scripts/find_url.py`` and
-``scripts/source_check_query.py`` (and by the deprecated ``so_mcp`` adapter).
+``scripts/source_check_query.py``.
 
 Path constants live in ``scripts/paths.py``.
 """
@@ -195,7 +195,7 @@ def _local_artifact_timestamp(artifact: "_ParquetArtifact | _JsonArtifact") -> d
             return None
         if artifact.name == "catalog_inventory_latest.parquet":
             escaped = str(path).replace("'", "''")
-            with safe_connect(client="source-observatory-mcp") as con:
+            with safe_connect(client="so-source") as con:
                 row = con.execute(
                     f"SELECT max(captured_at) FROM read_parquet('{escaped}')"
                 ).fetchone()
@@ -212,7 +212,7 @@ def _local_artifact_timestamp(artifact: "_ParquetArtifact | _JsonArtifact") -> d
 def _probe_local_parquet(path: Path) -> bool:
     try:
         escaped = str(path).replace("'", "''")
-        with safe_connect(client="source-observatory-mcp") as con:
+        with safe_connect(client="so-source") as con:
             con.execute(f"SELECT 1 FROM read_parquet('{escaped}') LIMIT 1").fetchone()
         return True
     except Exception:
@@ -431,7 +431,7 @@ def _download_public_to_temp(uri: str, tmp_path: Path) -> None:
 def _copy_gcs_to_temp(uri: str, artifact_name: str) -> Path:
     suffix = Path(artifact_name).suffix or ".tmp"
     tmp = tempfile.NamedTemporaryFile(
-        prefix=f"so_mcp_{artifact_name}_", suffix=suffix, delete=False
+        prefix=f"so_artifact_{artifact_name}_", suffix=suffix, delete=False
     )
     tmp_path = Path(tmp.name)
     tmp.close()

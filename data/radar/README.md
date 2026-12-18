@@ -29,9 +29,8 @@ Non e' un inventario di resource e non decide se una fonte merita un candidate.
 - runbook: `docs/runbook.md`
 - nota architetturale: `docs/architecture.md`
 
-## Accesso via MCP
+## Accesso
 
-I tool MCP SO forniscono accesso programmatico a questi artifact:
-- `so_radar_summary` — legge `radar_summary.json` (status compatto per fonte; con `include_history=True` include anche la cronologia probe)
-
-GCS latest: `gs://dataciviclab-clean/radar/radar_summary.json`
+- `data/radar/STATUS.md` — vista leggibile dello stato radar
+- `so-source status` — riepilogo di fonti, radar e verdict
+- GCS latest: `gs://dataciviclab-clean/radar/radar_summary.json`

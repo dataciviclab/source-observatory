@@ -10,10 +10,10 @@ Closes #
 
 - [ ] Nuova fonte o modifica registro (sources_registry.yaml)
 - [ ] Source-check o inventory-triage
-- [ ] Modifica script (radar, inventory, source-check, MCP)
+- [ ] Modifica script (radar, inventory, source-check)
 - [ ] Modifica funnel o criteri di osservazione
 - [ ] Workflow CI (radar.yml, observatory.yml)
-- [ ] Skills o MCP tools
+- [ ] Skills o comandi CLI
 - [ ] Documentazione
 - [ ] Altro
 
@@ -25,11 +25,11 @@ Closes #
 - [ ] `observation_mode` impostato correttamente (radar-only / catalog-watch)
 - [ ] Eventuali nuovi protocolli testati manualmente
 
-### Se modifichi script o MCP
+### Se modifichi script o CLI
 
 - [ ] `pytest tests/` passa
 - [ ] `ruff check .` passa
-- [ ] `mypy scripts/ so_mcp/` passa
+- [ ] `mypy scripts/` passa
 - [ ] Comando manuale verificato (es. `python scripts/radar_check.py --source <id>`)
 
 ### Se modifichi il funnel
