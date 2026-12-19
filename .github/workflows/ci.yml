@@ -33,12 +33,12 @@ jobs:
       - name: Python setup
         uses: dataciviclab/.github/actions/python-setup@main
         with:
-          install-extras: "dev,central,mcp"
+          install-extras: "dev,central"
 
       - uses: dataciviclab/.github/actions/python-ci@main
         with:
-          lint_paths: "scripts/ tests/ so_mcp/"
-          mypy_paths: "scripts/ so_mcp/"
+          lint_paths: "scripts/ tests/"
+          mypy_paths: "scripts/"
           test_dir: "tests"
           pytest_args: "-v"
           cov_threshold: "60"

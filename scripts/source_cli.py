@@ -1,6 +1,6 @@
 """CLI del Source Observatory — probe, inventory, report, stato e query artifact.
 
-Interfaccia canonica per umani e agenti (il server MCP è deprecato):
+Interfaccia canonica per umani e agenti:
 
   so-source probe <id>       Probe HTTP di una fonte → GREEN/YELLOW/RED
   so-source inventory <id>   Inventario live della fonte → conteggi, formati

@@ -12,8 +12,8 @@ Regola (verificata da ``tests/test_engine_boundary.py``):
     altro modulo ``scripts.*`` è centrale (``scripts._constants``,
     ``scripts.radar_check``, ``scripts.build_source_reports``, …) e non è
     ammesso;
-  - non importano ``so_mcp`` né librerie pesanti (``duckdb``, ``pandas``,
-    ``pyarrow``, ``ddgs``, ``mcp``).
+  - non importano librerie pesanti (``duckdb``, ``pandas``, ``pyarrow``,
+    ``ddgs``, ``mcp``).
 
 Moduli:
     formats   → scoring dei formati (usato dai collector e dai validatori)

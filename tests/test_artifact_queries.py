@@ -187,7 +187,7 @@ def test_inventory_search_filters_rows(tmp_path, monkeypatch) -> None:
     assert result["results"][0]["item_id"] == "a"
 
 
-# ─── Tests for new tools (MCP v2) ───────────────────────────────────────────────
+# ─── Tests for artifact query layer ─────────────────────────────────────────────
 
 
 def test_inventory_search_recommend_mode(tmp_path, monkeypatch) -> None:
@@ -915,11 +915,6 @@ def test_inventory_search_parquet_not_found(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(_artifact, "_INVENTORY_PARQUET", tmp_path / "nonexistent.parquet")
     result = inventory_search(source_id="inps")
     assert result["error"] == "artifact_not_found"
-
-
-# ---------------------------------------------------------------------------
-# Contract: so_radar_summary include_history
-# ---------------------------------------------------------------------------
 
 
 # ---------------------------------------------------------------------------

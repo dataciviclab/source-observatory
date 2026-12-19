@@ -6,6 +6,8 @@ Stessi input → stesso verdict e stesso stato. Protegge l'orchestrazione, non
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
+
 import pandas as pd
 import pytest
 
@@ -21,7 +23,13 @@ _CFG = {
 }
 
 
+def _recent_iso(hours_ago: int = 1) -> str:
+    return (datetime.now(timezone.utc) - timedelta(hours=hours_ago)).isoformat(timespec="seconds")
+
+
 def _rows(source_id: str, status: str, n: int = 3) -> list[dict]:
+    captured_at = _recent_iso()
+    stale_fetch = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat(timespec="seconds")
     return [
         {
             "source_id": source_id,
@@ -32,10 +40,8 @@ def _rows(source_id: str, status: str, n: int = 3) -> list[dict]:
             "inventory_method": "package_search",
             "source_status": status,
             "stale_reason": "empty_result" if status == "stale" else None,
-            "last_successful_fetch": (
-                "2026-11-09T11:49:40+00:00" if status == "stale" else "2026-12-03T11:00:00+00:00"
-            ),
-            "captured_at": "2026-12-03T11:00:00+00:00",
+            "last_successful_fetch": stale_fetch if status == "stale" else captured_at,
+            "captured_at": captured_at,
         }
         for i in range(n)
     ]
@@ -54,7 +60,7 @@ def _batch(source_id: str, rows: list[dict], results: list[dict], outcome: str) 
         cfg=_CFG,
         radar_result=None,
         rows=rows,
-        captured_at="2026-12-03T11:00:00+00:00",
+        captured_at=_recent_iso(),
         results=results,
         total_groups=len(results) or None,
     )

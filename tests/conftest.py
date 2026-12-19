@@ -1,7 +1,7 @@
 """Conftest per source-observatory.
 
 Fornisce fixture condivise per mock HTTP e artifact locali.
-``scripts`` e ``so_mcp`` sono package installati — nessun sys.path.insert.
+``scripts`` è un package installato — nessun sys.path.insert.
 """
 
 from __future__ import annotations

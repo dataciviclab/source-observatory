@@ -2,8 +2,7 @@
 Canonical artifact paths for SO artifacts.
 
 Fonte unica per tutti i path del repo. ``scripts/_constants.py`` re-esporta
-da qui. I moduli di query (``scripts/artifacts.py``) e l'adapter ``so_mcp``
-importano direttamente.
+da qui. I moduli di query (``scripts/artifacts.py``) importano direttamente.
 """
 
 from pathlib import Path

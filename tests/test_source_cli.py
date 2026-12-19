@@ -153,7 +153,7 @@ class TestRun:
 
 
 class TestArtifactCommands:
-    """I comandi artifact sostituiscono i tool MCP deprecati (2026-12-05)."""
+    """I comandi artifact leggono inventory, validated e report via so-source."""
 
     @pytest.mark.contract
     def test_search_json(self, monkeypatch, capsys):

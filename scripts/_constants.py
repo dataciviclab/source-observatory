@@ -3,7 +3,7 @@
 Le costanti di path sono importate da ``scripts.paths`` (unica fonte).
 Le utility (validate_schema, stale_reason, load/save) rimangono qui.
 
-``so_mcp`` e' un package installato — import diretto, nessun sys.path hack.
+``scripts`` e' un package installato — import diretto, nessun sys.path hack.
 """
 
 from __future__ import annotations

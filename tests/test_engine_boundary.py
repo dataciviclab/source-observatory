@@ -4,15 +4,13 @@ Il motore del Source Observatory (``scripts/engine``, ``scripts/collectors``,
 ``scripts/catalog``, ``scripts/pipeline``) è ciò che un repo dati installa per
 generare il proprio ``registry/catalog.json``. Deve restare autonomo dal
 centrale: prima di questo confine il motore importava ``scripts.radar_check``,
-``scripts.source_report``, ``scripts._constants`` (che a sua volta tirava
-dentro ``so_mcp``).
+``scripts.source_report``, ``scripts._constants``.
 
 Questo test è il gate. Due regole:
 
 1. **Confine dei moduli** — nel motore si importa solo da questi prefissi:
    ``scripts.engine``, ``scripts.collectors``, ``scripts.catalog``,
    ``scripts.pipeline``. Qualsiasi altro modulo ``scripts.*`` è centrale.
-   Vale anche per ``so_mcp``.
 2. **Peso delle dipendenze** — niente ``duckdb``, ``pandas``, ``pyarrow``,
    ``ddgs``, ``mcp``. Le eccezioni note sono elencate e possono solo
    **diminuire** (il confronto è di sottoinsieme): toglierne una passa,
@@ -110,13 +108,10 @@ def _dynamic_import_usages(path: Path) -> list[str]:
 
 
 def test_engine_does_not_import_central_modules() -> None:
-    """Il motore non importa moduli del centrale (né `so_mcp`)."""
+    """Il motore non importa moduli del centrale."""
     violations: list[str] = []
     for path in _engine_files():
         for module in sorted(_imported_modules(path)):
-            if module == "so_mcp" or module.startswith("so_mcp."):
-                violations.append(f"{_rel(path)} → {module}")
-                continue
             if not module.startswith("scripts."):
                 continue
             if not any(

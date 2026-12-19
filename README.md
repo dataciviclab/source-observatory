@@ -59,20 +59,18 @@ so-build-reports
 
 ## Consultare i dati (artifact)
 
-Il server MCP `so_mcp` è **deprecato** dal 2026-12-05 e sarà rimosso il
-2026-12-19. Gli stessi artifact si consultano dalla CLI, senza JSON-RPC:
+Gli artifact si consultano dalla CLI `so-source`, senza JSON-RPC:
 
-| Prima (MCP) | Ora (CLI) |
-|---|---|
-| `so_source_report(id)` | `so-source report <id>` |
-| `so_dashboard()` | `so-source dashboard [--json]` |
-| `so_inventory_search(...)` | `so-source search [query] [--keyword] [--source-id] [--json]` |
-| `so_source_check(...)` | `so-source check [--source-id] [--min-score] [--grouped] [--include-diff]` |
-| `so_find_by_url(url)` | `so-source find-url <url>` |
+```bash
+so-source report <id>
+so-source dashboard [--json]
+so-source search [query] [--keyword] [--source-id] [--json]
+so-source check [--source-id] [--min-score] [--grouped] [--include-diff]
+so-source find-url <url>
+```
 
 Le funzioni di query vivono in `scripts/` (`inventory_query.py`, `find_url.py`,
-`source_check_query.py`, `source_report.py`); `so_mcp/` resta solo l'adapter
-MCP fino alla rimozione.
+`source_check_query.py`, `source_report.py`).
 
 Per un portale **non ancora registrato** c'è `so-source scout <url>`: probe,
 riconoscimento del protocollo (CKAN, SDMX, SPARQL, HTML, file) e conteggio
@@ -118,9 +116,8 @@ operativo degli agenti.
 pip install -e ".[dev]"
 ```
 
-Il pacchetto espone 7 entry point CLI:
-`source-observatory-mcp` (deprecato, rimozione 2026-12-19) · `so-radar-check` ·
-`so-build-reports` · `so-run-pipeline` · `so-source` · `so-catalog` ·
-`so-catalog-coverage`
+Il pacchetto espone 6 entry point CLI:
+`so-radar-check` · `so-build-reports` · `so-run-pipeline` · `so-source` ·
+`so-catalog` · `so-catalog-coverage`
 
 Parte del [DataCivicLab](https://github.com/dataciviclab).

@@ -4,7 +4,7 @@ Unico punto di definizione: usato dal collector CKAN (``_best_resource_url``)
 e dai validatori item-level (``collectors/_validate_base.py``).
 
 Stava in ``scripts/_constants.py`` (modulo del centrale): il motore lo
-importava dal centrale e, per transitività, tirava dentro ``so_mcp``.
+importava dal centrale.
 """
 
 from __future__ import annotations

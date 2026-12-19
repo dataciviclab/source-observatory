@@ -23,7 +23,6 @@ Qui stanno:
 - `scripts/` — radar check, inventory, pipeline, report, query artifact (`so-source`)
 - `scripts/pipeline/` — merge + validate (produce `validated.parquet`)
 - `skills/` — guide operative per agenti (source-check, inventory-triage, portal-scout)
-- `so_mcp/` — adapter MCP deprecato (rimozione 2026-12-19)
 - `data/` — artifact versionati: radar_summary, radar_history
 - workflow CI: `radar.yml` (daily), `observatory.yml` (weekly)
 
@@ -65,7 +64,7 @@ Probe HTTP leggero su ogni fonte. Produce:
 pip install -e ".[dev]"
 ```
 
-Dipende da `lab-connectors` per HTTP client e MCP core. Se lavori su script
+Dipende da `lab-connectors` per HTTP client, DuckDB/GCS e GCS connect. Se lavori su script
 che usano `lab_connectors`, assicurati di averlo installato:
 
 ```bash
@@ -100,7 +99,7 @@ Apri una issue in `source-observatory` se il lavoro riguarda:
 - aggiungere o rimuovere una fonte dal registry
 - modificare il funnel o i criteri di osservazione
 - bug o miglioramenti ai workflow CI (radar, observatory)
-- miglioramenti a script, MCP o skills
+- miglioramenti a script o skills
 
 Template esistenti:
 
