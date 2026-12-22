@@ -41,6 +41,7 @@ licenza».
 | `agenas` | HTML | nessun riferimento sulla pagina |
 | `arera` | HTML | solo «termini e condizioni d'uso» |
 | `dait` | HTML | pagina open data senza licenza |
+| `comune_bologna_opendata` | HTML | termini rimandano ai singoli dataset; catalogo con licenze non unanimi (676 dataset: CC BY 4.0, CC BY 3.0 IT, ODbL, CC BY 1.0, CC BY-NC 3.0 IT, 1 null) |
 | `eligendo` | HTML | pagina `opendata.php` senza licenza |
 | `giustizia_statistiche` | HTML | solo privacy policy |
 | `mef_tesoro` | HTML | note legali copyright: uso per fini di lucro con permesso scritto |
