@@ -19,6 +19,8 @@ pytestmark = pytest.mark.pure_unit
         ("Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)", "cc-by-4.0"),
         ("cc-by", "cc-by"),
         ("CC-BY", "cc-by"),
+        ("CC-BY-3.0", "cc-by-3.0"),
+        ("Creative Commons Attribution 3.0", "cc-by-3.0"),
         ("cc-by-sa-4.0", "cc-by-sa-4.0"),
         ("CC-BY-SA-4.0", "cc-by-sa-4.0"),
         ("cc-zero", "cc0-1.0"),
