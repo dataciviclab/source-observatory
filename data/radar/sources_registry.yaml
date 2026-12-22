@@ -1261,13 +1261,10 @@ comune_bologna_opendata:
   observation_mode: radar-only
   base_url: https://opendata.comune.bologna.it/
   verdict: go
-  license:
-    id: cc-by-4.0
-    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
-    url: https://opendata.comune.bologna.it/terms/terms-and-conditions/
   note: 'Portale Opendatasoft del Comune di Bologna: i termini rimandano ai singoli
-    dataset; i metadati API dei dataset osservati espongono license CC BY 4.0 e
-    license_url creativecommons.org/licenses/by/4.0/.'
+    dataset e il catalogo non ha una licenza unica (666 CC BY 4.0, 4 CC BY 3.0 IT,
+    2 ODbL, 2 CC BY 1.0, 1 CC BY-NC 3.0 IT, 1 null su 676 dataset). Registrata come
+    fonte senza licenza di fonte (unknown): la licenza va letta per singolo dataset.'
 italiadomani:
   name: Italia Domani — Catalogo Open Data PNRR
   publisher: italia_domani
