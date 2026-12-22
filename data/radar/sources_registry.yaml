@@ -203,6 +203,10 @@ dati_senato:
   protocol: sparql
   observation_mode: catalog-watch
   base_url: https://dati.senato.it/sparql
+  license:
+    id: cc-by-3.0
+    title: Creative Commons Attribution 3.0 (CC BY 3.0)
+    url: https://dati.senato.it/sito/19?testo_generico=24
   inventory:
     timeout: 600
     timeout_reason: 99 query SPARQL (1 discover + 98 schema enrich × 15 pred). stimate
@@ -401,6 +405,19 @@ mef_dag:
   note: 'Portale MEF DAG — open data pensioni (Tipo Pensione) e oneri per amministrazione.
     Il download dei file e'' via POST form-encoded, non catalogabile dal radar: il
     probe controlla la pagina di download. Licenza CC BY 4.0 (link nella pagina).'
+mef_de:
+  name: MEF — Dipartimento dell'Economia (attivo patrimonio)
+  publisher: mef
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://www.de.mef.gov.it/it/open_data/index.html
+  verdict: go
+  note: 'Portale Open Data del Dipartimento dell''Economia — patrimonio e partecipazioni
+    delle PA (attivo patrimoniale). Usato da mef-partecipazioni, mef-adempimenti,
+    mef-rappresentanti e mef-patrimonio-* (nota: i dataset che leggono de.mef sono
+    sotto questa fonte). Nessuna licenza aperta dichiarata: note legali copyright
+    (uso per fini di lucro solo con permesso scritto) → unknown.'
 mef_finanze:
   name: MEF — Dipartimento delle Finanze
   publisher: mef
@@ -453,11 +470,10 @@ mef_tesoro:
     per statistica (composizione titoli, scadenze, vita media, rendimenti, emissioni,
     derivati, prestiti istituzioni europee), con file CSV mensili pubblicati sotto
     /export/sites/sitodt/. Nessuna API né sitemap: discovery via area_pages (19 pagine).
-    Usato da debito-pubblico-intelligence e partecipate-monitor (8 dataset): 5 su
-    questo portale, 3 (mef-partecipazioni, mef-adempimenti, mef-rappresentanti) leggono
-    www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/, fuori da queste area_pages:
-    il radar non copre quelle pagine finché non vengono aggiunte. Non monitorato prima
-    di questa entry. Licenza non dichiarata sul portale: unknown.'
+    Usato da debito-pubblico-intelligence (5 dataset: composizione, scadenze ISIN,
+    titoli 12m, vita media, riepilogo emissioni). I dataset che leggono
+    www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/ sono sotto la fonte
+    mef_de. Licenza non dichiarata sul portale (note legali copyright): unknown.'
   html_portal:
     topic_hint: debito-pubblico
     homepage: https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/

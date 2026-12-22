@@ -31,7 +31,7 @@ licenza».
 - **Mai dedurre**: se il valore non è riconosciuto resta `unknown`; un footer
   «©» non è una licenza.
 
-## Fonti ancora `unknown` (verificate al 2026-12-05)
+## Fonti ancora `unknown` (verificate al 2026-12-22)
 
 | Fonte | Accesso | Perché resta unknown |
 |---|---|---|
@@ -41,11 +41,13 @@ licenza».
 | `agenas` | HTML | nessun riferimento sulla pagina |
 | `arera` | HTML | solo «termini e condizioni d'uso» |
 | `dait` | HTML | pagina open data senza licenza |
-| `dati_senato` | SPARQL | 0 statement `dct:license` / `cc:license` / `schema:license` / `dct:rights` |
 | `eligendo` | HTML | pagina `opendata.php` senza licenza |
 | `giustizia_statistiche` | HTML | solo privacy policy |
+| `mef_tesoro` | HTML | note legali copyright: uso per fini di lucro con permesso scritto |
+| `mef_de` | HTML | note legali copyright; pagina Open Data senza licenza esplicita |
 | `mim_opendata` | HTML | catalogo senza licenza |
 | `noipa_sparql` | SPARQL | il nodo `metadata/Licenza` esiste ma non ha label né licenza dereferenziabile |
+| `oecd` | REST/SDMX | licenza non dichiarata sul portale (da verificare) |
 | `opencivitas` | HTML | note legali Sogei: copyright riservato |
 | `terna_opendata` | REST | API senza termini |
 | `istat_dbnomics` | REST | API DBNomics (terza parte); i dati sono ISTAT ma l'accesso no |
@@ -56,5 +58,8 @@ Note specifiche:
   dichiara CC BY 3.0 IT via `dct:license`; i **dataset non hanno licenza
   propria**; i 20 statement CC BY 4.0 sono su nodi `schema:Website`, non sui
   dataset. Dichiarata a livello fonte come CC BY 3.0 IT.
+- **`dati_senato`**: non è più `unknown`. La pagina
+  [Licenza d'uso](https://dati.senato.it/sito/19?testo_generico=24) dichiara
+  CC BY 3.0; registrata come `cc-by-3.0`.
 - **`mur_ustat`**: non è più `unknown`. Dichiarava 40 item «Pubblico Dominio» +
   30 CC BY 4.0: `public-domain` è riconosciuto, quindi la fonte è `mixed`.

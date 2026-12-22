@@ -16,6 +16,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 CC_BY_4 = "https://creativecommons.org/licenses/by/4.0/"
+CC_BY_3 = "https://creativecommons.org/licenses/by/3.0/"
 CC_BY = "https://opendefinition.org/licenses/cc-by/"
 CC_BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0/"
 CC0_1 = "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -49,6 +50,11 @@ _LICENSES: dict[str, License] = {
         id="cc-by",
         title="Creative Commons Attribution (CC BY, versione non dichiarata)",
         url=CC_BY,
+    ),
+    "cc-by-3.0": License(
+        id="cc-by-3.0",
+        title="Creative Commons Attribution 3.0 (CC BY 3.0)",
+        url=CC_BY_3,
     ),
     "cc-by-sa-4.0": License(
         id="cc-by-sa-4.0",
@@ -122,6 +128,19 @@ def normalize_license(raw: str | None) -> License | None:
         return _LICENSES["cc-by-sa-4.0"]
     if "by 4" in value or "by-4" in value or "by4" in value or "attribuzione 4" in value:
         return _LICENSES["cc-by-4.0"]
+    if (
+        value in {"cc-by-3.0-it", "cc by 3.0 it", "cc-by-3-it", "cc by 3 it"}
+        or "by/3.0/it" in value
+        or (
+            ("3.0" in value or "by-3" in value or "by 3" in value)
+            and ("italia" in value or "italy" in value or value.endswith(" it"))
+        )
+    ):
+        return _LICENSES["cc-by-3.0-it"]
+    if value in {"cc-by-3.0", "cc by 3.0", "cc-by-3", "cc by 3"} or (
+        "attribution 3.0" in value and "italia" not in value and "italy" not in value
+    ):
+        return _LICENSES["cc-by-3.0"]
     if value in {"cc-by", "cc by", "creative commons attribution"}:
         return _LICENSES["cc-by"]
     return None
