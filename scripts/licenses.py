@@ -128,6 +128,15 @@ def normalize_license(raw: str | None) -> License | None:
         return _LICENSES["cc-by-sa-4.0"]
     if "by 4" in value or "by-4" in value or "by4" in value or "attribuzione 4" in value:
         return _LICENSES["cc-by-4.0"]
+    if (
+        value in {"cc-by-3.0-it", "cc by 3.0 it", "cc-by-3-it", "cc by 3 it"}
+        or "by/3.0/it" in value
+        or (
+            ("3.0" in value or "by-3" in value or "by 3" in value)
+            and ("italia" in value or "italy" in value or value.endswith(" it"))
+        )
+    ):
+        return _LICENSES["cc-by-3.0-it"]
     if value in {"cc-by-3.0", "cc by 3.0", "cc-by-3", "cc by 3"} or (
         "attribution 3.0" in value and "italia" not in value and "italy" not in value
     ):
