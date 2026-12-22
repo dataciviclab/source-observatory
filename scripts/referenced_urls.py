@@ -17,6 +17,13 @@ separati in categorie:
   (rete/timeout/TLS; con ``error_kind`` per la causa).
 
 Niente download del contenuto; senza validatori non si deduce un cambio.
+
+Scope: i dataset presenti in ACB ``topic_index`` (non tutti i ``dataset.yml``
+del workspace) e, per gli URL con ``{year}`` o ``url_suffix_by_year``,
+soltanto l'anno più recente di ``dataset.years``. La regola
+``url_suffix_by_year`` replica ``toolkit.raw._fetch_utils._format_args``.
+I config sono letti dal workspace locale (``--workspace-root``): il backend
+GitHub per la CI è un passo successivo.
 """
 
 from __future__ import annotations
@@ -33,10 +40,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-import requests
 import yaml
-from lab_connectors.http import CircuitOpenError, HttpClient
-from lab_connectors.http.types import HttpFallbackError
+from lab_connectors.http import HttpClient
+from lab_connectors.http.probe import classify_probe_error, probe_url_headers
 
 from scripts.catalog.upstream import extract_upstream_from_source
 from scripts.paths import REFERENCED_URLS_DIR_PATH
@@ -331,129 +337,6 @@ def resolve_targets(
 # ── Probe HTTP ───────────────────────────────────────────────────────────────
 
 
-def _header(headers: Any, name: str) -> str | None:
-    """Header case-insensitive (requests usa CaseInsensitiveDict, i test dict)."""
-    if headers is None:
-        return None
-    value = headers.get(name)
-    if value is None:
-        lowered = name.lower()
-        for key, candidate in headers.items():
-            if str(key).lower() == lowered:
-                value = candidate
-                break
-    if value is None:
-        return None
-    text = str(value).strip()
-    return text or None
-
-
-def classify_probe_error(exc: BaseException | None) -> str:
-    """Causa leggibile di un errore di probe (per non confondere rete e fonte)."""
-    if exc is None:
-        return "unknown"
-    if isinstance(exc, CircuitOpenError):
-        return "circuit_open"
-    if isinstance(exc, HttpFallbackError):
-        errors = (exc.primary_error, exc.fallback_error)
-        if any(isinstance(e, requests.exceptions.SSLError) for e in errors):
-            return "tls"
-        return classify_probe_error(exc.fallback_error)
-    if isinstance(exc, requests.exceptions.Timeout):
-        return "timeout"
-    if isinstance(exc, requests.exceptions.SSLError):
-        return "tls"
-    if isinstance(exc, requests.exceptions.ConnectionError):
-        text = str(exc).lower()
-        if any(
-            marker in text
-            for marker in (
-                "nameresolution",
-                "name or service not known",
-                "nodename nor servname",
-                "temporary failure in name resolution",
-            )
-        ):
-            return "dns"
-        return "connection"
-    return "other"
-
-
-def _response_probe(resp: Any, method: str) -> dict[str, Any]:
-    headers = getattr(resp, "headers", None)
-    content_length: int | None = None
-    status = int(resp.status_code)
-    if status == 206:
-        content_range = _header(headers, "Content-Range") or ""
-        tail = content_range.split("/")[-1].strip()
-        content_length = int(tail) if tail.isdigit() else None
-    else:
-        raw_len = _header(headers, "Content-Length")
-        content_length = int(raw_len) if raw_len and raw_len.isdigit() else None
-    return {
-        "status_code": status,
-        "method": method,
-        "etag": _header(headers, "ETag"),
-        "last_modified": _header(headers, "Last-Modified"),
-        "content_length": content_length,
-        "content_type": _header(headers, "Content-Type"),
-        "final_url": str(getattr(resp, "url", "") or ""),
-        "error": None,
-        "error_kind": None,
-    }
-
-
-def _close_response(resp: Any) -> None:
-    closer = getattr(resp, "close", None)
-    if callable(closer):
-        closer()
-
-
-def probe_url_validators(
-    url: str,
-    *,
-    timeout: int = PROBE_TIMEOUT,
-    user_agent: str = USER_AGENT,
-) -> dict[str, Any]:
-    """HEAD e fallback GET Range in streaming senza leggere il body.
-
-    Rispetto a ``probe_url_headers`` conserva la causa dell'errore
-    (``error_kind``) e non dipende da un'eccezione generica; il body della
-    risposta GET non viene mai consumato (serve solo per gli header).
-    """
-    client = HttpClient(timeout=timeout, user_agent=user_agent, max_retries=1)
-    try:
-        head_result = client.head(url)
-        head_resp = head_result.response
-        if head_result.is_ok and head_resp is not None:
-            if head_resp.status_code < 400:
-                return _response_probe(head_resp, "head")
-            _close_response(head_resp)
-
-        range_result = client.get(url, headers={"Range": "bytes=0-0"}, stream=True)
-        range_resp = range_result.response
-        if range_result.is_ok and range_resp is not None:
-            try:
-                return _response_probe(range_resp, "get_range")
-            finally:
-                _close_response(range_resp)
-
-        exc = range_result.err or head_result.err
-        return {
-            "status_code": None,
-            "method": None,
-            "etag": None,
-            "last_modified": None,
-            "content_length": None,
-            "content_type": None,
-            "final_url": None,
-            "error": f"{type(exc).__name__}: {exc}"[:200] if exc else "HEAD/GET failed",
-            "error_kind": classify_probe_error(exc),
-        }
-    finally:
-        client.close()
-
-
 def _normalise_probe(info: dict[str, Any]) -> dict[str, Any]:
     return {
         "status_code": info.get("status_code"),
@@ -466,6 +349,35 @@ def _normalise_probe(info: dict[str, Any]) -> dict[str, Any]:
         "error": info.get("error"),
         "error_kind": info.get("error_kind"),
     }
+
+
+def probe_url_validators(
+    url: str,
+    *,
+    timeout: int = PROBE_TIMEOUT,
+    user_agent: str = USER_AGENT,
+) -> dict[str, Any]:
+    """Wrapper su ``probe_url_headers`` (lab-connectors) con causa normalizzata.
+
+    Il probe HTTP (HEAD + GET Range in streaming, validatori, fallback
+    HTTP→HTTPS) vive in lab-connectors; qui si aggiunge solo ``error_kind``
+    dalla causa incatenata all'eccezione.
+    """
+    try:
+        return _normalise_probe(probe_url_headers(url, timeout=timeout, user_agent=user_agent))
+    except Exception as exc:  # noqa: BLE001 — un probe fallito non ferma il batch
+        cause = exc.__cause__ or exc
+        return {
+            "status_code": None,
+            "method": None,
+            "etag": None,
+            "last_modified": None,
+            "content_length": None,
+            "content_type": None,
+            "final_url": None,
+            "error": f"{type(exc).__name__}: {exc}"[:200],
+            "error_kind": classify_probe_error(cause),
+        }
 
 
 def _default_probe(url: str) -> dict[str, Any]:

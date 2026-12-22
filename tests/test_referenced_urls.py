@@ -11,7 +11,6 @@ import pytest
 from scripts.referenced_urls import (
     LocalConfig,
     build_change_log,
-    classify_probe_error,
     compare_validators,
     load_workspace_configs,
     parse_topic_index,
@@ -301,73 +300,50 @@ class TestProbeKind:
 
 class TestProbeErrors:
     @pytest.mark.pure_unit
-    def test_classify_error_causes(self):
-        from lab_connectors.http import CircuitOpenError
-        from lab_connectors.http.types import HttpFallbackError
-        from requests.exceptions import ConnectionError as RequestsConnectionError
-        from requests.exceptions import SSLError, Timeout
-
-        assert classify_probe_error(Timeout("slow")) == "timeout"
-        assert classify_probe_error(SSLError("cert")) == "tls"
-        assert classify_probe_error(RequestsConnectionError("Name or service not known")) == "dns"
-        assert classify_probe_error(RequestsConnectionError("reset by peer")) == "connection"
-        assert classify_probe_error(CircuitOpenError("open")) == "circuit_open"
-        assert (
-            classify_probe_error(HttpFallbackError(SSLError("a"), RequestsConnectionError("b")))
-            == "tls"
-        )
-        assert classify_probe_error(RuntimeError("x")) == "other"
-
-    @pytest.mark.pure_unit
-    def test_probe_falls_back_to_stream_range_without_reading_body(
-        self, monkeypatch: pytest.MonkeyPatch
-    ):
+    def test_wraps_probe_url_headers(self, monkeypatch: pytest.MonkeyPatch):
         import scripts.referenced_urls as ru
 
-        class FakeResponse:
-            def __init__(self, status: int, headers: dict[str, str]):
-                self.status_code = status
-                self.headers = headers
-                self.url = "https://example.test/file.csv"
-                self.closed = False
+        calls: dict[str, Any] = {}
 
-            def close(self) -> None:
-                self.closed = True
+        def fake_probe(url: str, **kwargs: Any) -> dict[str, Any]:
+            calls.update({"url": url, **kwargs})
+            return {
+                "requested_url": url,
+                "final_url": url,
+                "status_code": 206,
+                "content_type": "text/csv",
+                "content_disposition": "attachment",
+                "content_length": 999,
+                "etag": '"abc"',
+                "last_modified": None,
+                "method": "get_range",
+            }
 
-            @property
-            def content(self) -> bytes:
-                raise AssertionError("il body non deve essere letto")
-
-        class FakeResult:
-            def __init__(self, response: FakeResponse | None):
-                self.response = response
-                self.err = None
-                self.is_ok = response is not None
-
-        class FakeClient:
-            def __init__(self, **kwargs: Any):
-                self.get_kwargs: dict[str, Any] = {}
-                self.closed = False
-
-            def head(self, url: str) -> FakeResult:
-                return FakeResult(FakeResponse(404, {}))
-
-            def get(self, url: str, **kwargs: Any) -> FakeResult:
-                self.get_kwargs = kwargs
-                return FakeResult(FakeResponse(200, {"ETag": '"abc"', "Content-Length": "123"}))
-
-            def close(self) -> None:
-                self.closed = True
-
-        fake_client = FakeClient()
-        monkeypatch.setattr(ru, "HttpClient", lambda **kwargs: fake_client)
-        info = probe_url_validators("https://example.test/file.csv")
+        monkeypatch.setattr(ru, "probe_url_headers", fake_probe)
+        info = probe_url_validators("https://example.test/file.csv", timeout=7)
+        assert calls["url"] == "https://example.test/file.csv"
+        assert calls["timeout"] == 7
         assert info["method"] == "get_range"
-        assert info["status_code"] == 200
+        assert info["status_code"] == 206
         assert info["etag"] == '"abc"'
-        assert info["content_length"] == 123
-        assert fake_client.get_kwargs.get("stream") is True
-        assert fake_client.closed is True
+        assert info["content_length"] == 999
+        assert info["error"] is None
+        assert info["error_kind"] is None
+
+    @pytest.mark.pure_unit
+    def test_preserves_error_cause_as_error_kind(self, monkeypatch: pytest.MonkeyPatch):
+        from requests.exceptions import Timeout
+
+        import scripts.referenced_urls as ru
+
+        def fake_probe(url: str, **kwargs: Any) -> dict[str, Any]:
+            raise RuntimeError(f"HEAD failed for {url}") from Timeout("slow")
+
+        monkeypatch.setattr(ru, "probe_url_headers", fake_probe)
+        info = probe_url_validators("https://example.test/file.csv")
+        assert info["status_code"] is None
+        assert info["error_kind"] == "timeout"
+        assert info["error"].startswith("RuntimeError: HEAD failed")
 
 
 class TestChangeLog:
