@@ -1223,3 +1223,63 @@ oecd:
     con e senza agenzia), quindi il distribution_url sarebbe inutilizzabile. Finché
     resta radar-only non si materializza; se lo si inventaria, serve un formato accettato
     (csvfilewithlabels → 200). Licenza da verificare: unknown.'
+camcom_marche:
+  name: Camera di Commercio delle Marche — Open Data
+  publisher: camcom_marche
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://opendata.marche.camcom.it/
+  verdict: go
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://opendata.marche.camcom.it/
+    attribution: 'opendata.marche.camcom.it, CCIAA Marche su dati InfoCamere'
+  note: 'Portale Open Data CCIAA Marche (dati InfoCamere): homepage dichiara dati
+    riutilizzabili con licenza CC-BY 4.0 e attribuzione a opendata.marche.camcom.it,
+    CCIAA Marche su dati InfoCamere.'
+cnel_archivio:
+  name: CNEL — Archivio Contratti (Open Data)
+  publisher: cnel
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://www.cnel.it/archivio-contratti/contratti-open-data
+  verdict: go
+  license:
+    id: iodl-2.0
+    title: Italian Open Data License 2.0 (IODL 2.0)
+    url: https://www.cnel.it/archivio-contratti/contratti-open-data
+  note: 'Pagina Open Data CNEL: dati liberamente utilizzabili, riutilizzabili e
+    redistribuibili secondo Italian Open Data License v2.0.'
+comune_bologna_opendata:
+  name: Comune di Bologna — Open Data
+  publisher: comune_bologna
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://opendata.comune.bologna.it/
+  verdict: go
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://opendata.comune.bologna.it/terms/terms-and-conditions/
+  note: 'Portale Opendatasoft del Comune di Bologna: i termini rimandano ai singoli
+    dataset; i metadati API dei dataset osservati espongono license CC BY 4.0 e
+    license_url creativecommons.org/licenses/by/4.0/.'
+italiadomani:
+  name: Italia Domani — Catalogo Open Data PNRR
+  publisher: italia_domani
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html
+  verdict: go
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html
+  note: 'Catalogo Open Data PNRR (ReGiS/Sogei): le pagine dei dataset dichiarano
+    licenza CC-BY-4.0. Da questa rete il fetch diretto risponde 403 Akamai: il probe
+    radar può richiedere proxy/CI.'
