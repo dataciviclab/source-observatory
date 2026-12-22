@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T21:16:46.138591+00:00",
+  "generated_at": "2026-12-22T09:24:17.571663+00:00",
   "source": "agent-context-builder:context:topic_index.json",
   "stats": {
     "datasets_acb": 568,
@@ -43,7 +43,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Prime%20iscrizioni%20veicoli%20nuovi%20nel%202019%20-%20autovetture%20per%20ente%20",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Prime%20iscrizioni%20veicoli%20nuovi%20nel%202019%20-%20autovetture%20per%20ente%20territoriale%20e%20alimentazione.csv",
         "error_kind": "dns"
       }
     },
@@ -67,7 +67,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Prime%20iscrizioni%20veicoli%20nuovi%20nel%202020%20%E2%80%93%20autovetture%20per%2",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Prime%20iscrizioni%20veicoli%20nuovi%20nel%202020%20%E2%80%93%20autovetture%20per%20ente%20territoriale%20e%20alimentazione.csv",
         "error_kind": "dns"
       }
     },
@@ -91,7 +91,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Prime%20iscrizioni%20veicoli%20nuovi%20nel%202021%20%E2%80%93%20autovetture%20per%2",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Prime%20iscrizioni%20veicoli%20nuovi%20nel%202021%20%E2%80%93%20autovetture%20per%20ente%20territoriale%20e%20alimentazione.csv",
         "error_kind": "dns"
       }
     },
@@ -115,7 +115,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Prime%20iscrizioni%20veicoli%20nuovi%20nel%202022%20%E2%80%93%20autovetture%20per%2",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Prime%20iscrizioni%20veicoli%20nuovi%20nel%202022%20%E2%80%93%20autovetture%20per%20ente%20territoriale%20e%20alimentazione.csv",
         "error_kind": "dns"
       }
     },
@@ -139,7 +139,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Prime%20iscrizioni%20veicoli%20nuovi%20nel%202023%20%E2%80%93%20autovetture%20per%2",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Prime%20iscrizioni%20veicoli%20nuovi%20nel%202023%20%E2%80%93%20autovetture%20per%20ente%20territoriale%20e%20alimentazione.csv",
         "error_kind": "dns"
       }
     },
@@ -163,7 +163,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Prime_iscrizioni_veicoli_nuovi_nel_2017-autovetture_per_ente_territoriale_e_aliment",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Prime_iscrizioni_veicoli_nuovi_nel_2017-autovetture_per_ente_territoriale_e_alimentazione_1.csv",
         "error_kind": "dns"
       }
     },
@@ -187,7 +187,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Prime_iscrizioni_veicoli_nuovi_nel_2018-autovetture_per_ente_territoriale_e_aliment",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Prime_iscrizioni_veicoli_nuovi_nel_2018-autovetture_per_ente_territoriale_e_alimentazione%20.csv",
         "error_kind": "dns"
       }
     },
@@ -211,7 +211,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Radiazioni%20per%20demolizione%20nel%202019%20-%20autovetture%20per%20ente%20territ",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Radiazioni%20per%20demolizione%20nel%202019%20-%20autovetture%20per%20ente%20territoriale%20e%20classe%20euro.csv",
         "error_kind": "dns"
       }
     },
@@ -235,7 +235,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Radiazioni%20per%20demolizione%20nel%202020%20%E2%80%93%20autovetture%20per%20ente%",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Radiazioni%20per%20demolizione%20nel%202020%20%E2%80%93%20autovetture%20per%20ente%20territoriale%20e%20classe%20euro.csv",
         "error_kind": "dns"
       }
     },
@@ -259,7 +259,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Radiazioni%20per%20demolizione%20nel%202021%20%E2%80%93%20autovetture%20per%20ente%",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Radiazioni%20per%20demolizione%20nel%202021%20%E2%80%93%20autovetture%20per%20ente%20territoriale%20e%20classe%20euro.csv",
         "error_kind": "dns"
       }
     },
@@ -283,7 +283,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Radiazioni%20per%20demolizione%20nel%202022%20%E2%80%93%20autovetture%20per%20ente%",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Radiazioni%20per%20demolizione%20nel%202022%20%E2%80%93%20autovetture%20per%20ente%20territoriale%20e%20classe%20euro.csv",
         "error_kind": "dns"
       }
     },
@@ -307,7 +307,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Radiazioni%20per%20demolizione%20nel%202023%20%E2%80%93%20autovetture%20per%20ente%",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Radiazioni%20per%20demolizione%20nel%202023%20%E2%80%93%20autovetture%20per%20ente%20territoriale%20e%20classe%20euro.csv",
         "error_kind": "dns"
       }
     },
@@ -331,7 +331,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Radiazioni_per_demolizione_nel_2017-autovetture_per_ente_territoriale_e_classe_euro",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Radiazioni_per_demolizione_nel_2017-autovetture_per_ente_territoriale_e_classe_euro_2.csv",
         "error_kind": "dns"
       }
     },
@@ -355,7 +355,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/Radiazioni_per_demolizione_nel_2018-autovetture_per_ente_territoriale_e_classe_euro",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/Radiazioni_per_demolizione_nel_2018-autovetture_per_ente_territoriale_e_classe_euro_1.csv",
         "error_kind": "dns"
       }
     },
@@ -379,7 +379,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/statistiche_prime_iscrizioni_2024.csv (Caused by NameResolutionError(\"<urllib3.conn",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/statistiche_prime_iscrizioni_2024.csv",
         "error_kind": "dns"
       }
     },
@@ -403,7 +403,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/statistiche_prime_iscrizioni_2025.csv (Caused by NameResolutionError(\"<urllib3.conn",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/statistiche_prime_iscrizioni_2025.csv",
         "error_kind": "dns"
       }
     },
@@ -427,7 +427,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/statistiche_radiazioni_2024.csv (Caused by NameResolutionError(\"<urllib3.connection",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/statistiche_radiazioni_2024.csv",
         "error_kind": "dns"
       }
     },
@@ -451,7 +451,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectionError: HTTPConnectionPool(host='lod.aci.it', port=80): Max retries exceeded with url: /sites/default/files/statistiche_radiazioni_2025.csv (Caused by NameResolutionError(\"<urllib3.connection",
+        "error": "RuntimeError: HEAD failed for https://lod.aci.it/sites/default/files/statistiche_radiazioni_2025.csv",
         "error_kind": "dns"
       }
     },
@@ -1474,7 +1474,7 @@
         "method": "head",
         "etag": null,
         "last_modified": "Mon, 24 Aug 2026 12:59:49 GMT",
-        "content_length": 3951749,
+        "content_length": 20,
         "content_type": "text/csv",
         "final_url": "https://dait.interno.gov.it/documenti/ammcom.csv",
         "error": null,
@@ -1498,7 +1498,7 @@
         "method": "head",
         "etag": null,
         "last_modified": "Mon, 24 Aug 2026 12:59:49 GMT",
-        "content_length": 20,
+        "content_length": 37019,
         "content_type": "text/csv",
         "final_url": "https://dait.interno.gov.it/documenti/ammprov.csv",
         "error": null,
@@ -1615,7 +1615,7 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "get_range",
+        "method": "head",
         "etag": null,
         "last_modified": "Tue, 27 Oct 2026 09:00:00 GMT",
         "content_length": null,
@@ -1639,7 +1639,7 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "get_range",
+        "method": "head",
         "etag": null,
         "last_modified": "Mon, 30 Nov 2026 12:48:35 GMT",
         "content_length": null,
@@ -1663,7 +1663,7 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "get_range",
+        "method": "head",
         "etag": null,
         "last_modified": "Mon, 30 Nov 2026 12:48:35 GMT",
         "content_length": null,
@@ -1687,7 +1687,7 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "get_range",
+        "method": "head",
         "etag": "\"myra-3423acc8\"",
         "last_modified": "Fri, 6 Nov 2026 09:00:00 GMT",
         "content_length": null,
@@ -1711,7 +1711,7 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "get_range",
+        "method": "head",
         "etag": "\"myra-da779a15\"",
         "last_modified": "Fri, 6 Nov 2026 09:00:00 GMT",
         "content_length": null,
@@ -1735,7 +1735,7 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "get_range",
+        "method": "head",
         "etag": "\"myra-5479b407\"",
         "last_modified": "Wed, 2 Dec 2026 09:00:00 GMT",
         "content_length": null,
@@ -1759,7 +1759,7 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "get_range",
+        "method": "head",
         "etag": "\"myra-d87edcc6\"",
         "last_modified": "Wed, 2 Dec 2026 09:00:00 GMT",
         "content_length": null,
@@ -1782,8 +1782,8 @@
         }
       ],
       "probe": {
-        "status_code": 200,
-        "method": "head",
+        "status_code": 206,
+        "method": "get_range",
         "etag": null,
         "last_modified": null,
         "content_length": 42882577,
@@ -2386,7 +2386,7 @@
         "method": "head",
         "etag": null,
         "last_modified": null,
-        "content_length": 40679682,
+        "content_length": 40745941,
         "content_type": "application/csv",
         "final_url": "https://dati.inail.it/opendata/downloads/datisemestralimalattieprofessionali/csv/DatiSemestraliMalattieProfessionaliDataProtItalia.csv",
         "error": null,
@@ -3325,7 +3325,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='esploradati.istat.it', port=443): Max retries exceeded with url: /SDMXWS/rest/data/IT1,DF_DCSS_ABITAZIONI_TV_1,1.0/A....TOT.ALL.ALL.TOTAL.TOTAL?startPeriod=20",
+        "error": "RuntimeError: HEAD failed for https://esploradati.istat.it/SDMXWS/rest/data/IT1,DF_DCSS_ABITAZIONI_TV_1,1.0/A....TOT.ALL.ALL.TOTAL.TOTAL?startPeriod=2019&endPeriod=2023&format=csv",
         "error_kind": "timeout"
       }
     },
@@ -3349,7 +3349,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='esploradati.istat.it', port=443): Max retries exceeded with url: /SDMXWS/rest/data/IT1,DF_DCSS_ABITAZIONI_TV_2,1.0/A....TOT.ALL.ALL.TOTAL.TOTAL?startPeriod=20",
+        "error": "RuntimeError: HEAD failed for https://esploradati.istat.it/SDMXWS/rest/data/IT1,DF_DCSS_ABITAZIONI_TV_2,1.0/A....TOT.ALL.ALL.TOTAL.TOTAL?startPeriod=2019&endPeriod=2023&format=csv",
         "error_kind": "timeout"
       }
     },
@@ -3373,7 +3373,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='esploradati.istat.it', port=443): Max retries exceeded with url: /databrowser/DWL/PERMPOP/MATPEN/matrix_pendoLAVORO_2021.zip (Caused by ConnectTimeoutError(<u",
+        "error": "RuntimeError: HEAD failed for https://esploradati.istat.it/databrowser/DWL/PERMPOP/MATPEN/matrix_pendoLAVORO_2021.zip",
         "error_kind": "timeout"
       }
     },
@@ -3397,7 +3397,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='esploradati.istat.it', port=443): Max retries exceeded with url: /databrowser/DWL/PERMPOP/MATPEN/matrix_pendoSTUDIO_2021.zip (Caused by ConnectTimeoutError(<u",
+        "error": "RuntimeError: HEAD failed for https://esploradati.istat.it/databrowser/DWL/PERMPOP/MATPEN/matrix_pendoSTUDIO_2021.zip",
         "error_kind": "timeout"
       }
     },
@@ -3417,7 +3417,7 @@
         "status_code": 200,
         "method": "head",
         "etag": "\"48412a1390d75d9798e4074b8839e93bd2bf3517c4863cb4ebd116917d73ec6b\"",
-        "last_modified": "Mon, 21 Dec 2026 21:16:14 GMT",
+        "last_modified": "Tue, 22 Dec 2026 09:23:17 GMT",
         "content_length": 155561608,
         "content_type": "application/octet-stream",
         "final_url": "https://media.githubusercontent.com/media/ericc001/european-bank-regulatory-data/main/dataset.parquet",
@@ -3440,9 +3440,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797826728.8105016-6237540-369826002\"",
-        "last_modified": "Mon, 21 Dec 2026 04:18:48 GMT",
-        "content_length": 6237540,
+        "etag": "\"1797912957.9025614-6239570-369826002\"",
+        "last_modified": "Tue, 22 Dec 2026 04:15:57 GMT",
+        "content_length": 6239570,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/15c8cc52-749a-4f64-9bd1-9c3bb4f6f3df/resource/cdaded04-f84e-4193-a720-47d6d5f422aa/download/aree-organizzative-omogenee.xlsx",
         "error": null,
@@ -3464,8 +3464,8 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797826674.6301894-8250-262347004\"",
-        "last_modified": "Mon, 21 Dec 2026 04:17:54 GMT",
+        "etag": "\"1797912903.961257-8250-262347004\"",
+        "last_modified": "Tue, 22 Dec 2026 04:15:03 GMT",
         "content_length": 8250,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/1c7034cd-8514-485d-8ff7-c72b5cb09a07/resource/84ebb2e7-0e61-427b-a1dd-ab8bb2a84f07/download/categorie-enti.xlsx",
@@ -3488,9 +3488,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797826350.303335-3076678-30546105\"",
-        "last_modified": "Mon, 21 Dec 2026 04:12:30 GMT",
-        "content_length": 3076678,
+        "etag": "\"1797912585.079546-3075277-30546105\"",
+        "last_modified": "Tue, 22 Dec 2026 04:09:45 GMT",
+        "content_length": 3075277,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/2cd86ebc-3b55-462f-9aff-2215a65b1664/resource/0226284e-27e5-4fdd-8bf9-4deba9f4d239/download/domicili-digitali.xlsx",
         "error": null,
@@ -3512,9 +3512,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797826617.3928032-994647-508696986\"",
-        "last_modified": "Mon, 21 Dec 2026 04:16:57 GMT",
-        "content_length": 994647,
+        "etag": "\"1797912846.6178703-994383-508696986\"",
+        "last_modified": "Tue, 22 Dec 2026 04:14:06 GMT",
+        "content_length": 994383,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/8afa9350-34da-4b29-8647-01abcfe9c29c/resource/7ecd6b8e-ede7-41c6-a16d-fe263ac6baf1/download/servizi-digitali.xlsx",
         "error": null,
@@ -3536,9 +3536,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797826391.3683295-6184395-86710269\"",
-        "last_modified": "Mon, 21 Dec 2026 04:13:11 GMT",
-        "content_length": 6184395,
+        "etag": "\"1797912625.8025305-6180517-86710269\"",
+        "last_modified": "Tue, 22 Dec 2026 04:10:25 GMT",
+        "content_length": 6180517,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/afef4784-1e7f-4eaa-8f9f-ad6a0f34689b/resource/c306c72c-77ab-4f37-8a3a-6f7888979003/download/domicili-digitali-delle-unita-organizzative.xlsx",
         "error": null,
@@ -3560,9 +3560,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797826514.0032995-15321817-286333182\"",
-        "last_modified": "Mon, 21 Dec 2026 04:15:14 GMT",
-        "content_length": 15321817,
+        "etag": "\"1797912742.9023623-15329088-286333182\"",
+        "last_modified": "Tue, 22 Dec 2026 04:12:22 GMT",
+        "content_length": 15329088,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/c8d2e2b3-a9f1-4123-bc8b-26315ed20fce/resource/b0aa1f6c-f135-4c8a-b416-396fed4e1a5d/download/unita-organizzative.xlsx",
         "error": null,
@@ -3584,9 +3584,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797826783.0188143-435597-148576410\"",
-        "last_modified": "Mon, 21 Dec 2026 04:19:43 GMT",
-        "content_length": 435597,
+        "etag": "\"1797913010.9858472-435596-148576410\"",
+        "last_modified": "Tue, 22 Dec 2026 04:16:50 GMT",
+        "content_length": 435596,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/d64c149e-a60e-4a10-b9cf-7230b0db8437/resource/aa9a34a8-6e0a-4720-9275-a7b1feb4e3a0/download/servizi-delle-unita-organizzative.xlsx",
         "error": null,
@@ -3608,9 +3608,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797826445.5346413-3144826-4165867438\"",
-        "last_modified": "Mon, 21 Dec 2026 04:14:05 GMT",
-        "content_length": 3144826,
+        "etag": "\"1797912679.6008315-3139037-4165867438\"",
+        "last_modified": "Tue, 22 Dec 2026 04:11:19 GMT",
+        "content_length": 3139037,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/f4f505b7-a86e-44dc-8215-fba0e0c4aac9/resource/41553dea-0701-429e-b906-8b71e441a281/download/responsabili-della-transizione-al-digitale.xlsx",
         "error": null,
@@ -5904,8 +5904,8 @@
         }
       ],
       "probe": {
-        "status_code": 200,
-        "method": "head",
+        "status_code": 206,
+        "method": "get_range",
         "etag": null,
         "last_modified": "Wed, 08 Apr 2026 10:36:57 GMT",
         "content_length": 135156,
@@ -5928,8 +5928,8 @@
         }
       ],
       "probe": {
-        "status_code": 206,
-        "method": "get_range",
+        "status_code": 200,
+        "method": "head",
         "etag": null,
         "last_modified": "Thu, 17 Dec 2026 16:54:12 GMT",
         "content_length": 19417659,
@@ -6151,7 +6151,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='www.opencup.gov.it', port=443): Max retries exceeded with url: /portale/documents/21195/299152/OpendataFontiCopertura.zip/229bb5a8-cb28-cb64-dfd8-44ebac4b3693",
+        "error": "RuntimeError: HEAD failed for https://www.opencup.gov.it/portale/documents/21195/299152/OpendataFontiCopertura.zip/229bb5a8-cb28-cb64-dfd8-44ebac4b3693",
         "error_kind": "timeout"
       }
     },
@@ -6175,7 +6175,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='www.opencup.gov.it', port=443): Max retries exceeded with url: /portale/documents/21195/299152/OpendataLocalizzazione.zip/ac230d13-23a0-5929-8778-d34c21c9a7a4",
+        "error": "RuntimeError: HEAD failed for https://www.opencup.gov.it/portale/documents/21195/299152/OpendataLocalizzazione.zip/ac230d13-23a0-5929-8778-d34c21c9a7a4",
         "error_kind": "timeout"
       }
     },
@@ -6199,7 +6199,7 @@
         "content_length": null,
         "content_type": null,
         "final_url": null,
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='www.opencup.gov.it', port=443): Max retries exceeded with url: /portale/documents/21195/299152/OpendataSoggetti.zip/411e1e80-bce0-d085-bb96-b8036deb590f (Caus",
+        "error": "RuntimeError: HEAD failed for https://www.opencup.gov.it/portale/documents/21195/299152/OpendataSoggetti.zip/411e1e80-bce0-d085-bb96-b8036deb590f",
         "error_kind": "timeout"
       }
     },
