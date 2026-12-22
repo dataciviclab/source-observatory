@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-21T10:54:26+00:00",
-  "sources_checked": 45,
+  "captured_at": "2026-12-22T17:42:15+00:00",
+  "sources_checked": 50,
   "signals": [
     {
       "source": "aci",
@@ -14,11 +14,11 @@
     {
       "source": "adm_opendata",
       "protocol": "ckan",
-      "signal_type": "missing_data",
-      "result": "regressione",
-      "detail": "verdict=STALE; items=33",
-      "metric_value": 0,
-      "suggested_action": "refresh inventory"
+      "signal_type": "inventory change",
+      "result": "inventory change",
+      "detail": "verdict=INVENTORY_CHANGED; items=45; probed=45; reachable=100.0%; readiness=9.7",
+      "metric_value": 45,
+      "suggested_action": "review inventory changes"
     },
     {
       "source": "agcm",
@@ -81,6 +81,33 @@
       "result": "stabile",
       "detail": "verdict=STABLE; items=32; probed=32; reachable=100.0%; readiness=8.7",
       "metric_value": 32,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "camcom_marche",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "cnel_archivio",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "comune_bologna_opendata",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
       "suggested_action": "nessuna"
     },
     {
@@ -219,6 +246,15 @@
       "suggested_action": "review inventory changes"
     },
     {
+      "source": "italiadomani",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
       "source": "lavoro_opendata",
       "protocol": "ckan",
       "signal_type": "missing_data",
@@ -229,6 +265,15 @@
     },
     {
       "source": "mef_dag",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "mef_de",
       "protocol": "html",
       "signal_type": "no signal",
       "result": "stabile",

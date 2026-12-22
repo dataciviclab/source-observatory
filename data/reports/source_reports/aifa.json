@@ -1,6 +1,6 @@
 {
   "source_id": "aifa",
-  "generated_at": "2026-12-21T11:03:54+00:00",
+  "generated_at": "2026-12-22T17:51:03+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Portale Open Data AIFA — CSV scaricabili senza autenticazione. Licenza CC-BY 4.0. Inventory via area_pages (sito principale ha protezioni anti-bot). Dataset: liste farmaci, provvedimenti, sperimentazioni cliniche, farmacovigilanza, incarichi, bandi.\n",
-    "last_probed": "2026-12-21",
+    "last_probed": "2026-12-22",
     "name": "AIFA — Dati"
   },
   "health": {
@@ -25,12 +25,12 @@
     "active_items": 36,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-12-21T10:54:26+00:00",
-    "checked_at": "2026-12-21T10:54:26+00:00",
+    "captured_at": "2026-12-22T17:42:15+00:00",
+    "checked_at": "2026-12-22T17:42:15+00:00",
     "freshness_basis": "source",
     "baseline_value": null,
     "baseline_date": null,
-    "freshness_hours": 0.2,
+    "freshness_hours": 0.1,
     "delta": null,
     "delta_reason": "no_baseline",
     "delta_pct": null,
@@ -44,7 +44,7 @@
     ]
   },
   "source_check": {
-    "last_run": "2026-12-21T11:03:54Z",
+    "last_run": "2026-12-22T17:51:03Z",
     "groups_total": 28,
     "groups_checked": 28,
     "groups_probed": 28,

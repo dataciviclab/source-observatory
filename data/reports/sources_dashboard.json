@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-21T11:03:54+00:00",
+  "generated_at": "2026-12-22T17:51:03+00:00",
   "report_version": 2,
-  "total_sources": 45,
+  "total_sources": 50,
   "summary": {
     "by_verdict": {
       "UNREACHABLE": 3,
-      "STALE": 3,
-      "INVENTORY_CHANGED": 9,
-      "HEALTH_ONLY": 16,
+      "INVENTORY_CHANGED": 10,
+      "HEALTH_ONLY": 21,
       "CATALOG_ONLY": 2,
       "STABLE": 10,
       "NOT_PROBEABLE": 1,
-      "DOWN": 1
+      "DOWN": 1,
+      "STALE": 2
     },
     "by_protocol": {
       "ckan": 19,
-      "html": 15,
+      "html": 20,
       "sparql": 4,
       "rest": 5,
       "sdmx": 2
     },
-    "tot_inventory_items": 13229,
-    "tot_scored_items": 6237,
-    "tot_reachable": 948,
-    "tot_csv_count": 847
+    "tot_inventory_items": 13241,
+    "tot_scored_items": 6282,
+    "tot_reachable": 993,
+    "tot_csv_count": 892
   },
   "sources": [
     {
@@ -54,9 +54,9 @@
       "readiness_applicable": false,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "adm_opendata",
@@ -70,25 +70,25 @@
       "license_attribution": null,
       "license_status": "unknown",
       "radar": "GREEN",
-      "inventory_items": 33,
-      "scored_items": 0,
-      "reachable": 0,
-      "csv_count": 0,
-      "avg_readiness": null,
-      "reachability_pct": null,
-      "coverage_pct": null,
-      "groups_total": null,
-      "groups_probed": 0,
-      "coverage_probed_pct": null,
-      "coverage_validatable_pct": null,
-      "groups_validatable": null,
-      "coverage_status": "unknown_denominator",
-      "readiness_applicable": false,
-      "verdict": "STALE",
-      "verdict_score": "stale",
-      "last_inventory": "2026-12-14T19:40:39+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 159.4
+      "inventory_items": 45,
+      "scored_items": 45,
+      "reachable": 45,
+      "csv_count": 45,
+      "avg_readiness": 9.7,
+      "reachability_pct": 100.0,
+      "coverage_pct": 100.0,
+      "groups_total": 45,
+      "groups_probed": 45,
+      "coverage_probed_pct": 100.0,
+      "coverage_validatable_pct": 100.0,
+      "groups_validatable": 45,
+      "coverage_status": "full",
+      "readiness_applicable": true,
+      "verdict": "INVENTORY_CHANGED",
+      "verdict_score": "changed",
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "agcm",
@@ -118,9 +118,9 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "agenas",
@@ -151,7 +151,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -182,9 +182,9 @@
       "readiness_applicable": false,
       "verdict": "CATALOG_ONLY",
       "verdict_score": "catalog_only",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "aifa",
@@ -214,9 +214,9 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "anac",
@@ -260,9 +260,9 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "arera",
@@ -293,7 +293,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -324,9 +324,105 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
+    },
+    {
+      "source_id": "camcom_marche",
+      "name": "Camera di Commercio delle Marche — Open Data",
+      "protocol": "html",
+      "base_url": "https://opendata.marche.camcom.it/",
+      "portal_url": "https://opendata.marche.camcom.it/",
+      "license": "cc-by-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://opendata.marche.camcom.it/",
+      "license_attribution": "opendata.marche.camcom.it, CCIAA Marche su dati InfoCamere",
+      "license_status": "declared",
+      "radar": null,
+      "inventory_items": 0,
+      "scored_items": 0,
+      "reachable": 0,
+      "csv_count": 0,
+      "avg_readiness": null,
+      "reachability_pct": null,
+      "coverage_pct": null,
+      "groups_total": null,
+      "groups_probed": 0,
+      "coverage_probed_pct": null,
+      "coverage_validatable_pct": null,
+      "groups_validatable": null,
+      "coverage_status": "unknown_denominator",
+      "readiness_applicable": false,
+      "verdict": "HEALTH_ONLY",
+      "verdict_score": "health_only",
+      "last_inventory": null,
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": null
+    },
+    {
+      "source_id": "cnel_archivio",
+      "name": "CNEL — Archivio Contratti (Open Data)",
+      "protocol": "html",
+      "base_url": "https://www.cnel.it/archivio-contratti/contratti-open-data",
+      "portal_url": "https://www.cnel.it/archivio-contratti/contratti-open-data",
+      "license": "iodl-2.0",
+      "license_title": "Italian Open Data License 2.0 (IODL 2.0)",
+      "license_url": "https://www.cnel.it/archivio-contratti/contratti-open-data",
+      "license_attribution": null,
+      "license_status": "declared",
+      "radar": null,
+      "inventory_items": 0,
+      "scored_items": 0,
+      "reachable": 0,
+      "csv_count": 0,
+      "avg_readiness": null,
+      "reachability_pct": null,
+      "coverage_pct": null,
+      "groups_total": null,
+      "groups_probed": 0,
+      "coverage_probed_pct": null,
+      "coverage_validatable_pct": null,
+      "groups_validatable": null,
+      "coverage_status": "unknown_denominator",
+      "readiness_applicable": false,
+      "verdict": "HEALTH_ONLY",
+      "verdict_score": "health_only",
+      "last_inventory": null,
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": null
+    },
+    {
+      "source_id": "comune_bologna_opendata",
+      "name": "Comune di Bologna — Open Data",
+      "protocol": "html",
+      "base_url": "https://opendata.comune.bologna.it/",
+      "portal_url": "https://opendata.comune.bologna.it/",
+      "license": null,
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "license_status": "unknown",
+      "radar": null,
+      "inventory_items": 0,
+      "scored_items": 0,
+      "reachable": 0,
+      "csv_count": 0,
+      "avg_readiness": null,
+      "reachability_pct": null,
+      "coverage_pct": null,
+      "groups_total": null,
+      "groups_probed": 0,
+      "coverage_probed_pct": null,
+      "coverage_validatable_pct": null,
+      "groups_validatable": null,
+      "coverage_status": "unknown_denominator",
+      "readiness_applicable": false,
+      "verdict": "HEALTH_ONLY",
+      "verdict_score": "health_only",
+      "last_inventory": null,
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": null
     },
     {
       "source_id": "consip_open_data",
@@ -356,9 +452,9 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "corte_costituzionale",
@@ -388,9 +484,9 @@
       "readiness_applicable": false,
       "verdict": "NOT_PROBEABLE",
       "verdict_score": "not_probeable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "covip",
@@ -420,9 +516,9 @@
       "readiness_applicable": false,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "dait",
@@ -453,7 +549,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -485,8 +581,8 @@
       "verdict": "DOWN",
       "verdict_score": "down",
       "last_inventory": "2026-12-06T09:39:04+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 361.4
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 392.2
     },
     {
       "source_id": "dati_senato",
@@ -494,11 +590,11 @@
       "protocol": "sparql",
       "base_url": "https://dati.senato.it/sparql",
       "portal_url": "https://dati.senato.it/sparql",
-      "license": null,
-      "license_title": null,
-      "license_url": null,
+      "license": "cc-by-3.0",
+      "license_title": "Creative Commons Attribution 3.0 (CC BY 3.0)",
+      "license_url": "https://dati.senato.it/sito/19?testo_generico=24",
       "license_attribution": null,
-      "license_status": "unknown",
+      "license_status": "declared",
       "radar": "GREEN",
       "inventory_items": 100,
       "scored_items": 0,
@@ -517,8 +613,8 @@
       "verdict": "STALE",
       "verdict_score": "stale",
       "last_inventory": "2026-12-07T13:51:20+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 333.2
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 364.0
     },
     {
       "source_id": "eligendo",
@@ -549,7 +645,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -581,7 +677,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -612,9 +708,9 @@
       "readiness_applicable": false,
       "verdict": "CATALOG_ONLY",
       "verdict_score": "catalog_only",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "gse",
@@ -645,7 +741,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -676,9 +772,9 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "inps",
@@ -723,7 +819,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -754,9 +850,9 @@
       "readiness_applicable": false,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "istat_dbnomics",
@@ -787,7 +883,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -818,9 +914,41 @@
       "readiness_applicable": false,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
+    },
+    {
+      "source_id": "italiadomani",
+      "name": "Italia Domani — Catalogo Open Data PNRR",
+      "protocol": "html",
+      "base_url": "https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html",
+      "portal_url": "https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html",
+      "license": "cc-by-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html",
+      "license_attribution": null,
+      "license_status": "declared",
+      "radar": null,
+      "inventory_items": 0,
+      "scored_items": 0,
+      "reachable": 0,
+      "csv_count": 0,
+      "avg_readiness": null,
+      "reachability_pct": null,
+      "coverage_pct": null,
+      "groups_total": null,
+      "groups_probed": 0,
+      "coverage_probed_pct": null,
+      "coverage_validatable_pct": null,
+      "groups_validatable": null,
+      "coverage_status": "unknown_denominator",
+      "readiness_applicable": false,
+      "verdict": "HEALTH_ONLY",
+      "verdict_score": "health_only",
+      "last_inventory": null,
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": null
     },
     {
       "source_id": "lavoro_opendata",
@@ -850,9 +978,9 @@
       "readiness_applicable": false,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mef_dag",
@@ -883,7 +1011,39 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": null
+    },
+    {
+      "source_id": "mef_de",
+      "name": "MEF — Dipartimento dell'Economia (attivo patrimonio)",
+      "protocol": "html",
+      "base_url": "https://www.de.mef.gov.it/it/open_data/index.html",
+      "portal_url": "https://www.de.mef.gov.it/it/open_data/index.html",
+      "license": null,
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "license_status": "unknown",
+      "radar": null,
+      "inventory_items": 0,
+      "scored_items": 0,
+      "reachable": 0,
+      "csv_count": 0,
+      "avg_readiness": null,
+      "reachability_pct": null,
+      "coverage_pct": null,
+      "groups_total": null,
+      "groups_probed": 0,
+      "coverage_probed_pct": null,
+      "coverage_validatable_pct": null,
+      "groups_validatable": null,
+      "coverage_status": "unknown_denominator",
+      "readiness_applicable": false,
+      "verdict": "HEALTH_ONLY",
+      "verdict_score": "health_only",
+      "last_inventory": null,
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -914,9 +1074,9 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mef_tesoro",
@@ -946,9 +1106,9 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mim_opendata",
@@ -978,9 +1138,9 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mimit_rna",
@@ -1010,9 +1170,9 @@
       "readiness_applicable": false,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "ministero_interno",
@@ -1057,7 +1217,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -1088,9 +1248,9 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "ministero_turismo_opendata",
@@ -1121,7 +1281,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -1178,9 +1338,9 @@
       "readiness_applicable": false,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "mur_ustat",
@@ -1210,9 +1370,9 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "noipa_sparql",
@@ -1242,9 +1402,9 @@
       "readiness_applicable": false,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "normattiva",
@@ -1275,7 +1435,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -1307,7 +1467,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -1339,8 +1499,8 @@
       "verdict": "STALE",
       "verdict_score": "stale",
       "last_inventory": "2026-11-30T13:59:49+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 501.1
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 531.9
     },
     {
       "source_id": "opencivitas",
@@ -1370,9 +1530,9 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "opencoesione",
@@ -1402,9 +1562,9 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "openga",
@@ -1434,9 +1594,9 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-21T10:54:26+00:00",
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
-      "freshness_hours": 0.2
+      "last_inventory": "2026-12-22T17:42:15+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "pagopa",
@@ -1467,7 +1627,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -1499,7 +1659,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     },
     {
@@ -1531,7 +1691,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-21T10:54:26+00:00",
+      "last_inventory_run": "2026-12-22T17:42:15+00:00",
       "freshness_hours": null
     }
   ]

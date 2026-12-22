@@ -1,6 +1,6 @@
 {
   "source_id": "adm_opendata",
-  "generated_at": "2026-12-21T11:03:54+00:00",
+  "generated_at": "2026-12-22T17:51:03+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,7 +11,7 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "Fonte via dati.gov.it (ADM). 31 dataset CSV su vigilanza giochi (scommesse, lotto, bingo, online, apparecchi), fiscalità giochi (raccolta, vincite, spesa), conti gioco attivi per regione/età/genere, vendite tabacchi, rete vendita, accise (energetici, gas, elettricità, alcolici), personale ADM. Copertura 2022-2023, granularità regionale. CSV su dati.gov.it. FOIA #16 aperta per catalogo completo.",
-    "last_probed": "2026-12-21",
+    "last_probed": "2026-12-22",
     "name": "ADM — Open Data"
   },
   "health": {
@@ -21,66 +21,118 @@
     "ssl_fallback": false
   },
   "inventory": {
-    "total_items": 33,
-    "active_items": 0,
-    "stale_items": 33,
+    "total_items": 45,
+    "active_items": 45,
+    "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-21T10:54:26+00:00",
-    "checked_at": "2026-12-14T19:40:39+00:00",
+    "captured_at": "2026-12-22T17:42:15+00:00",
+    "checked_at": "2026-12-22T17:42:15+00:00",
     "freshness_basis": "source",
     "baseline_value": 31,
     "baseline_date": "2026-07-16",
-    "freshness_hours": 159.4,
-    "delta": null,
-    "delta_reason": "stale_rows",
-    "delta_pct": null,
+    "freshness_hours": 0.1,
+    "delta": 14,
+    "delta_reason": null,
+    "delta_pct": 45.2,
     "formats": {
-      "CSV": 33
+      "CSV": 45
     }
   },
   "source_check": {
-    "last_run": null,
-    "groups_total": null,
-    "groups_checked": 0,
-    "groups_probed": 0,
-    "groups_reachable": 0,
+    "last_run": "2026-12-22T17:51:03Z",
+    "groups_total": 45,
+    "groups_checked": 45,
+    "groups_probed": 45,
+    "groups_reachable": 45,
     "groups_unreachable": 0,
     "groups_not_checked": 0,
     "groups_blocked": 0,
     "groups_skipped": 0,
-    "groups_validatable": null,
-    "coverage_probed_pct": null,
-    "coverage_validatable_pct": null,
-    "coverage_status": "unknown_denominator",
+    "groups_validatable": 45,
+    "coverage_probed_pct": 100.0,
+    "coverage_validatable_pct": 100.0,
+    "coverage_status": "full",
     "coverage_anomaly": null,
-    "coverage_pct": null,
-    "total_scored": 0,
-    "reachable": 0,
-    "csv_count": 0,
-    "with_csv_schema": 0,
-    "avg_readiness": null,
-    "readiness_applicable": false,
-    "readiness_basis": null,
-    "top_items": [],
+    "coverage_pct": 100.0,
+    "total_scored": 45,
+    "reachable": 45,
+    "csv_count": 45,
+    "with_csv_schema": 45,
+    "avg_readiness": 9.7,
+    "readiness_applicable": true,
+    "readiness_basis": "csv_schema",
+    "top_items": [
+      {
+        "name": "adm_opendata/accertato-dellaccisa-sui-prodotti-alcolici",
+        "score": 10.0,
+        "year_range": [
+          2022,
+          2024
+        ],
+        "format": "csv",
+        "reachable": true
+      },
+      {
+        "name": "adm_opendata/accertato-dellaccisa-sul-gas-naturale",
+        "score": 10.0,
+        "year_range": [
+          2022,
+          2024
+        ],
+        "format": "csv",
+        "reachable": true
+      },
+      {
+        "name": "adm_opendata/accertato-di-altri-tributi-connessi-accise",
+        "score": 10.0,
+        "year_range": [
+          2022,
+          2024
+        ],
+        "format": "csv",
+        "reachable": true
+      },
+      {
+        "name": "adm_opendata/aree-professionali-di-appartenenza-del-personale-adm",
+        "score": 10.0,
+        "year_range": [
+          2022,
+          2024
+        ],
+        "format": "csv",
+        "reachable": true
+      },
+      {
+        "name": "adm_opendata/autorizzazioni-aeo-revocate-per-tipologia-e-direzione-territoriale",
+        "score": 10.0,
+        "year_range": [
+          2021,
+          2024
+        ],
+        "format": "csv",
+        "reachable": true
+      }
+    ],
     "not_checked_non_csv": 0,
     "blocked_items": 0,
     "validation_skipped": 0,
     "catalog_only": false,
-    "probeable_items": 0,
-    "reachability_pct": null,
+    "probeable_items": 45,
+    "reachability_pct": 100.0,
     "formato_aperto": {
       "score": 90.0,
       "perc_aperto": 100.0,
-      "total": 33,
-      "fonte": "inventory"
+      "perc_reachable": 100.0,
+      "total": 45,
+      "fonte": "source_check"
     }
   },
   "operational_verdict": {
-    "label": "STALE",
-    "score": "stale",
+    "label": "INVENTORY_CHANGED",
+    "score": "changed",
     "triggers": [
-      "stale_rows"
+      "inventory_changed"
     ],
-    "next_action": "refresh inventory"
+    "next_action": "review inventory changes"
   }
 }
