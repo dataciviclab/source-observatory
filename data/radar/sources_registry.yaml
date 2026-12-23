@@ -1322,3 +1322,25 @@ opencup:
     dal gestore. Gli URL dei file non cambiano a ogni aggiornamento: il catalogo segnalerebbe
     file aggiunti o rimossi, non i dati nuovi. Da valutare catalog-watch quando i
     runner raggiungono il portale.'
+conto_annuale:
+  name: MEF — Ragioneria Generale dello Stato (Conto Annuale)
+  publisher: mef
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://contoannuale.rgs.mef.gov.it/web/sicosito/download
+  verdict: go
+  note: 'Portale del Conto Annuale RGS (MEF): dati scaricati come seed locali nel repo
+    open-conto-annuale. Nessuna licenza aperta dichiarata sulle pagine del portale
+    né nei termini e condizioni RGS (solo disclaimer/copyright): unknown.'
+siope:
+  name: Banca d'Italia — SIOPE
+  publisher: banca_ditalia
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://www.siope.it/
+  verdict: go
+  note: 'SIOPE (Sistema Informativo delle Operazioni degli Enti Pubblici): la homepage
+    riporta solo «Copyright 2015 Siope - Banca d''Italia», senza pagina di licenza
+    o termini di riuso; i file open sono sotto /documenti/siope2/open/last/. unknown.'
