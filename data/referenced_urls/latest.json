@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T09:24:17.571663+00:00",
+  "generated_at": "2026-12-23T09:11:17.410210+00:00",
   "source": "agent-context-builder:context:topic_index.json",
   "stats": {
     "datasets_acb": 568,
@@ -10,15 +10,15 @@
   },
   "probe_summary": {
     "states": {
-      "unreachable": 25,
-      "ok_validated": 180,
+      "unreachable": 24,
+      "ok_validated": 179,
       "ok_no_validators": 71,
-      "http_error": 3,
+      "http_error": 5,
       "missing": 4
     },
     "error_kinds": {
       "dns": 18,
-      "timeout": 7
+      "timeout": 6
     }
   },
   "unresolved": [],
@@ -1498,7 +1498,7 @@
         "method": "head",
         "etag": null,
         "last_modified": "Mon, 24 Aug 2026 12:59:49 GMT",
-        "content_length": 37019,
+        "content_length": 20,
         "content_type": "text/csv",
         "final_url": "https://dait.interno.gov.it/documenti/ammprov.csv",
         "error": null,
@@ -1522,7 +1522,7 @@
         "method": "head",
         "etag": null,
         "last_modified": "Mon, 24 Aug 2026 12:59:49 GMT",
-        "content_length": 29606,
+        "content_length": 20,
         "content_type": "text/csv",
         "final_url": "https://dait.interno.gov.it/documenti/ammreg.csv",
         "error": null,
@@ -1536,7 +1536,7 @@
       "datasets": [
         {
           "slug": "sut_codici_comuni",
-          "source_id": "dait_sut",
+          "source_id": "dait",
           "repo": "open-elezioni",
           "config_path": "diritto-legge/open-elezioni/support/sut-codici-comuni/dataset.yml"
         }
@@ -1560,7 +1560,7 @@
       "datasets": [
         {
           "slug": "sut_collegi_camera_comuni",
-          "source_id": "dait_sut",
+          "source_id": "dait",
           "repo": "open-elezioni",
           "config_path": "diritto-legge/open-elezioni/support/sut-collegi-camera-comuni/dataset.yml"
         }
@@ -1584,7 +1584,7 @@
       "datasets": [
         {
           "slug": "sut_collegi_senato_comuni",
-          "source_id": "dait_sut",
+          "source_id": "dait",
           "repo": "open-elezioni",
           "config_path": "diritto-legge/open-elezioni/support/sut-collegi-senato-comuni/dataset.yml"
         }
@@ -1615,7 +1615,7 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "head",
+        "method": "get_range",
         "etag": null,
         "last_modified": "Tue, 27 Oct 2026 09:00:00 GMT",
         "content_length": null,
@@ -1688,7 +1688,7 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"myra-3423acc8\"",
+        "etag": "\"myra-361b1876\"",
         "last_modified": "Fri, 6 Nov 2026 09:00:00 GMT",
         "content_length": null,
         "content_type": "text/csv",
@@ -1710,15 +1710,15 @@
         }
       ],
       "probe": {
-        "status_code": 200,
-        "method": "head",
-        "etag": "\"myra-da779a15\"",
-        "last_modified": "Fri, 6 Nov 2026 09:00:00 GMT",
+        "status_code": null,
+        "method": null,
+        "etag": null,
+        "last_modified": null,
         "content_length": null,
-        "content_type": "text/csv",
-        "final_url": "https://data-api.ecb.europa.eu/service/data/CBD2/Q..W0.11._Z._Z.A..I2003+I2004+I2100+I2410+I3006+I3017+I3160+I3631+I3632+I4001+I4002+I4008._Z._Z._Z._Z._Z._Z.PC?format=csvdata&startPeriod=2015-01",
-        "error": null,
-        "error_kind": null
+        "content_type": null,
+        "final_url": null,
+        "error": "RuntimeError: HEAD failed for https://data-api.ecb.europa.eu/service/data/CBD2/Q..W0.11._Z._Z.A..I2003+I2004+I2100+I2410+I3006+I3017+I3160+I3631+I3632+I4001+I4002+I4008._Z._Z._Z._Z._Z._Z.PC?format=csv",
+        "error_kind": "timeout"
       }
     },
     "https://data-api.ecb.europa.eu/service/data/MIR/M..B.A2C+A2A+A2B+L21+L22+L23.A+F+I+O.R.A+2.2240+2250.EUR.N?format=csvdata&startPeriod=2003-01": {
@@ -1735,8 +1735,8 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "head",
-        "etag": "\"myra-5479b407\"",
+        "method": "get_range",
+        "etag": "\"myra-8e4bf732\"",
         "last_modified": "Wed, 2 Dec 2026 09:00:00 GMT",
         "content_length": null,
         "content_type": "text/csv",
@@ -1759,8 +1759,8 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "head",
-        "etag": "\"myra-d87edcc6\"",
+        "method": "get_range",
+        "etag": "\"myra-1251200e\"",
         "last_modified": "Wed, 2 Dec 2026 09:00:00 GMT",
         "content_length": null,
         "content_type": "text/csv",
@@ -1782,8 +1782,8 @@
         }
       ],
       "probe": {
-        "status_code": 206,
-        "method": "get_range",
+        "status_code": 200,
+        "method": "head",
         "etag": null,
         "last_modified": null,
         "content_length": 42882577,
@@ -3128,9 +3128,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "W/\"7543197-1795768948426\"",
-        "last_modified": "Fri, 27 Nov 2026 08:42:28 GMT",
-        "content_length": 7543197,
+        "etag": "W/\"7639669-1797932430215\"",
+        "last_modified": "Tue, 22 Dec 2026 09:40:30 GMT",
+        "content_length": 7639669,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://datiestatistiche.giustizia.it/cmsresources/cms/documents/Monitoraggio_mensile.xlsx",
         "error": null,
@@ -3318,15 +3318,15 @@
         }
       ],
       "probe": {
-        "status_code": null,
-        "method": null,
+        "status_code": 416,
+        "method": "get_range",
         "etag": null,
         "last_modified": null,
         "content_length": null,
-        "content_type": null,
-        "final_url": null,
-        "error": "RuntimeError: HEAD failed for https://esploradati.istat.it/SDMXWS/rest/data/IT1,DF_DCSS_ABITAZIONI_TV_1,1.0/A....TOT.ALL.ALL.TOTAL.TOTAL?startPeriod=2019&endPeriod=2023&format=csv",
-        "error_kind": "timeout"
+        "content_type": "text/plain",
+        "final_url": "https://esploradati.istat.it/SDMXWS/rest/data/IT1,DF_DCSS_ABITAZIONI_TV_1,1.0/A....TOT.ALL.ALL.TOTAL.TOTAL?startPeriod=2019&endPeriod=2023&format=csv",
+        "error": null,
+        "error_kind": null
       }
     },
     "https://esploradati.istat.it/SDMXWS/rest/data/IT1,DF_DCSS_ABITAZIONI_TV_2,1.0/A....TOT.ALL.ALL.TOTAL.TOTAL?startPeriod=2019&endPeriod=2023&format=csv": {
@@ -3342,15 +3342,15 @@
         }
       ],
       "probe": {
-        "status_code": null,
-        "method": null,
+        "status_code": 416,
+        "method": "get_range",
         "etag": null,
         "last_modified": null,
         "content_length": null,
-        "content_type": null,
-        "final_url": null,
-        "error": "RuntimeError: HEAD failed for https://esploradati.istat.it/SDMXWS/rest/data/IT1,DF_DCSS_ABITAZIONI_TV_2,1.0/A....TOT.ALL.ALL.TOTAL.TOTAL?startPeriod=2019&endPeriod=2023&format=csv",
-        "error_kind": "timeout"
+        "content_type": "text/plain",
+        "final_url": "https://esploradati.istat.it/SDMXWS/rest/data/IT1,DF_DCSS_ABITAZIONI_TV_2,1.0/A....TOT.ALL.ALL.TOTAL.TOTAL?startPeriod=2019&endPeriod=2023&format=csv",
+        "error": null,
+        "error_kind": null
       }
     },
     "https://esploradati.istat.it/databrowser/DWL/PERMPOP/MATPEN/matrix_pendoLAVORO_2021.zip": {
@@ -3366,15 +3366,15 @@
         }
       ],
       "probe": {
-        "status_code": null,
-        "method": null,
-        "etag": null,
-        "last_modified": null,
-        "content_length": null,
-        "content_type": null,
-        "final_url": null,
-        "error": "RuntimeError: HEAD failed for https://esploradati.istat.it/databrowser/DWL/PERMPOP/MATPEN/matrix_pendoLAVORO_2021.zip",
-        "error_kind": "timeout"
+        "status_code": 200,
+        "method": "head",
+        "etag": "\"839cbddc6d33dc1:0\"",
+        "last_modified": "Thu, 02 Oct 2025 07:26:26 GMT",
+        "content_length": 1573552,
+        "content_type": "application/x-zip-compressed",
+        "final_url": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/MATPEN/matrix_pendoLAVORO_2021.zip",
+        "error": null,
+        "error_kind": null
       }
     },
     "https://esploradati.istat.it/databrowser/DWL/PERMPOP/MATPEN/matrix_pendoSTUDIO_2021.zip": {
@@ -3390,15 +3390,15 @@
         }
       ],
       "probe": {
-        "status_code": null,
-        "method": null,
-        "etag": null,
-        "last_modified": null,
-        "content_length": null,
-        "content_type": null,
-        "final_url": null,
-        "error": "RuntimeError: HEAD failed for https://esploradati.istat.it/databrowser/DWL/PERMPOP/MATPEN/matrix_pendoSTUDIO_2021.zip",
-        "error_kind": "timeout"
+        "status_code": 200,
+        "method": "head",
+        "etag": "\"9e1bfd76df45dd1:0\"",
+        "last_modified": "Wed, 16 Sep 2026 13:29:56 GMT",
+        "content_length": 562064,
+        "content_type": "application/x-zip-compressed",
+        "final_url": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/MATPEN/matrix_pendoSTUDIO_2021.zip",
+        "error": null,
+        "error_kind": null
       }
     },
     "https://github.com/ericc001/european-bank-regulatory-data/raw/main/dataset.parquet": {
@@ -3417,7 +3417,7 @@
         "status_code": 200,
         "method": "head",
         "etag": "\"48412a1390d75d9798e4074b8839e93bd2bf3517c4863cb4ebd116917d73ec6b\"",
-        "last_modified": "Tue, 22 Dec 2026 09:23:17 GMT",
+        "last_modified": "Wed, 23 Dec 2026 09:10:20 GMT",
         "content_length": 155561608,
         "content_type": "application/octet-stream",
         "final_url": "https://media.githubusercontent.com/media/ericc001/european-bank-regulatory-data/main/dataset.parquet",
@@ -3440,9 +3440,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797912957.9025614-6239570-369826002\"",
-        "last_modified": "Tue, 22 Dec 2026 04:15:57 GMT",
-        "content_length": 6239570,
+        "etag": "\"1797999355.7879412-6239541-369826002\"",
+        "last_modified": "Wed, 23 Dec 2026 04:15:55 GMT",
+        "content_length": 6239541,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/15c8cc52-749a-4f64-9bd1-9c3bb4f6f3df/resource/cdaded04-f84e-4193-a720-47d6d5f422aa/download/aree-organizzative-omogenee.xlsx",
         "error": null,
@@ -3464,8 +3464,8 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797912903.961257-8250-262347004\"",
-        "last_modified": "Tue, 22 Dec 2026 04:15:03 GMT",
+        "etag": "\"1797999301.8018792-8250-262347004\"",
+        "last_modified": "Wed, 23 Dec 2026 04:15:01 GMT",
         "content_length": 8250,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/1c7034cd-8514-485d-8ff7-c72b5cb09a07/resource/84ebb2e7-0e61-427b-a1dd-ab8bb2a84f07/download/categorie-enti.xlsx",
@@ -3488,9 +3488,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797912585.079546-3075277-30546105\"",
-        "last_modified": "Tue, 22 Dec 2026 04:09:45 GMT",
-        "content_length": 3075277,
+        "etag": "\"1797998982.8105123-3078878-30546105\"",
+        "last_modified": "Wed, 23 Dec 2026 04:09:42 GMT",
+        "content_length": 3078878,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/2cd86ebc-3b55-462f-9aff-2215a65b1664/resource/0226284e-27e5-4fdd-8bf9-4deba9f4d239/download/domicili-digitali.xlsx",
         "error": null,
@@ -3512,9 +3512,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797912846.6178703-994383-508696986\"",
-        "last_modified": "Tue, 22 Dec 2026 04:14:06 GMT",
-        "content_length": 994383,
+        "etag": "\"1797999244.4968133-994355-508696986\"",
+        "last_modified": "Wed, 23 Dec 2026 04:14:04 GMT",
+        "content_length": 994355,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/8afa9350-34da-4b29-8647-01abcfe9c29c/resource/7ecd6b8e-ede7-41c6-a16d-fe263ac6baf1/download/servizi-digitali.xlsx",
         "error": null,
@@ -3536,9 +3536,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797912625.8025305-6180517-86710269\"",
-        "last_modified": "Tue, 22 Dec 2026 04:10:25 GMT",
-        "content_length": 6180517,
+        "etag": "\"1797999023.626559-6179315-86710269\"",
+        "last_modified": "Wed, 23 Dec 2026 04:10:23 GMT",
+        "content_length": 6179315,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/afef4784-1e7f-4eaa-8f9f-ad6a0f34689b/resource/c306c72c-77ab-4f37-8a3a-6f7888979003/download/domicili-digitali-delle-unita-organizzative.xlsx",
         "error": null,
@@ -3560,9 +3560,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797912742.9023623-15329088-286333182\"",
-        "last_modified": "Tue, 22 Dec 2026 04:12:22 GMT",
-        "content_length": 15329088,
+        "etag": "\"1797999140.5946937-15325893-286333182\"",
+        "last_modified": "Wed, 23 Dec 2026 04:12:20 GMT",
+        "content_length": 15325893,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/c8d2e2b3-a9f1-4123-bc8b-26315ed20fce/resource/b0aa1f6c-f135-4c8a-b416-396fed4e1a5d/download/unita-organizzative.xlsx",
         "error": null,
@@ -3584,9 +3584,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797913010.9858472-435596-148576410\"",
-        "last_modified": "Tue, 22 Dec 2026 04:16:50 GMT",
-        "content_length": 435596,
+        "etag": "\"1797999409.337003-435597-148576410\"",
+        "last_modified": "Wed, 23 Dec 2026 04:16:49 GMT",
+        "content_length": 435597,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/d64c149e-a60e-4a10-b9cf-7230b0db8437/resource/aa9a34a8-6e0a-4720-9275-a7b1feb4e3a0/download/servizi-delle-unita-organizzative.xlsx",
         "error": null,
@@ -3608,9 +3608,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797912679.6008315-3139037-4165867438\"",
-        "last_modified": "Tue, 22 Dec 2026 04:11:19 GMT",
-        "content_length": 3139037,
+        "etag": "\"1797999077.6816213-3141618-4165867438\"",
+        "last_modified": "Wed, 23 Dec 2026 04:11:17 GMT",
+        "content_length": 3141618,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/f4f505b7-a86e-44dc-8215-fba0e0c4aac9/resource/41553dea-0701-429e-b906-8b71e441a281/download/responsabili-della-transizione-al-digitale.xlsx",
         "error": null,
@@ -4632,7 +4632,7 @@
       "datasets": [
         {
           "slug": "camcom_stock_italia_6cifre",
-          "source_id": "camcom-marche",
+          "source_id": "camcom_marche",
           "repo": "imprese-italia",
           "config_path": "welfare-lavoro/imprese-italia/datasets/camcom_stock_italia_6cifre/dataset.yml"
         }
@@ -4656,7 +4656,7 @@
       "datasets": [
         {
           "slug": "camcom_stock_marche_6cifre",
-          "source_id": "camcom-marche",
+          "source_id": "camcom_marche",
           "repo": "imprese-italia",
           "config_path": "welfare-lavoro/imprese-italia/datasets/camcom_stock_marche_6cifre/dataset.yml"
         }
@@ -4680,7 +4680,7 @@
       "datasets": [
         {
           "slug": "camcom_cancellazioni",
-          "source_id": "camcom-marche",
+          "source_id": "camcom_marche",
           "repo": "imprese-italia",
           "config_path": "welfare-lavoro/imprese-italia/datasets/camcom_cancellazioni/dataset.yml"
         }
@@ -4704,7 +4704,7 @@
       "datasets": [
         {
           "slug": "camcom_iscrizioni",
-          "source_id": "camcom-marche",
+          "source_id": "camcom_marche",
           "repo": "imprese-italia",
           "config_path": "welfare-lavoro/imprese-italia/datasets/camcom_iscrizioni/dataset.yml"
         }
@@ -4728,7 +4728,7 @@
       "datasets": [
         {
           "slug": "camcom_stock_italia",
-          "source_id": "camcom-marche",
+          "source_id": "camcom_marche",
           "repo": "imprese-italia",
           "config_path": "welfare-lavoro/imprese-italia/datasets/camcom_stock_italia/dataset.yml"
         }
@@ -4752,7 +4752,7 @@
       "datasets": [
         {
           "slug": "camcom_stock_marche",
-          "source_id": "camcom-marche",
+          "source_id": "camcom_marche",
           "repo": "imprese-italia",
           "config_path": "welfare-lavoro/imprese-italia/datasets/camcom_stock_marche/dataset.yml"
         }
@@ -4776,7 +4776,7 @@
       "datasets": [
         {
           "slug": "camcom_variazione",
-          "source_id": "camcom-marche",
+          "source_id": "camcom_marche",
           "repo": "imprese-italia",
           "config_path": "welfare-lavoro/imprese-italia/datasets/camcom_variazione/dataset.yml"
         }
@@ -4808,9 +4808,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "W/\"65c697e523879ba05b3688d968799f62e6a87652d2027650aa060ab9bd1503ad\"",
+        "etag": "W/\"a2f404845d8a800725b624e856077a278953315bdd54b336832ecd5545e6f325\"",
         "last_modified": null,
-        "content_length": 110079,
+        "content_length": 110100,
         "content_type": "text/plain; charset=utf-8",
         "final_url": "https://raw.githubusercontent.com/italia/anpr-opendata/main/data/cambi_residenza.csv",
         "error": null,
@@ -5508,7 +5508,7 @@
       "datasets": [
         {
           "slug": "mef_adempimenti",
-          "source_id": "mef_tesoro",
+          "source_id": "mef_de",
           "repo": "partecipate-monitor",
           "config_path": "pubblica-amministrazione/partecipate-monitor/datasets/mef-adempimenti/dataset.yml"
         }
@@ -5532,7 +5532,7 @@
       "datasets": [
         {
           "slug": "mef_partecipazioni",
-          "source_id": "mef_tesoro",
+          "source_id": "mef_de",
           "repo": "partecipate-monitor",
           "config_path": "pubblica-amministrazione/partecipate-monitor/datasets/mef-partecipazioni/dataset.yml"
         }
@@ -5580,7 +5580,7 @@
       "datasets": [
         {
           "slug": "mef_adempimenti",
-          "source_id": "mef_tesoro",
+          "source_id": "mef_de",
           "repo": "partecipate-monitor",
           "config_path": "pubblica-amministrazione/partecipate-monitor/datasets/mef-adempimenti/dataset.yml"
         }
@@ -5604,7 +5604,7 @@
       "datasets": [
         {
           "slug": "mef_partecipazioni",
-          "source_id": "mef_tesoro",
+          "source_id": "mef_de",
           "repo": "partecipate-monitor",
           "config_path": "pubblica-amministrazione/partecipate-monitor/datasets/mef-partecipazioni/dataset.yml"
         }
@@ -5628,7 +5628,7 @@
       "datasets": [
         {
           "slug": "mef_adempimenti",
-          "source_id": "mef_tesoro",
+          "source_id": "mef_de",
           "repo": "partecipate-monitor",
           "config_path": "pubblica-amministrazione/partecipate-monitor/datasets/mef-adempimenti/dataset.yml"
         }
@@ -5652,7 +5652,7 @@
       "datasets": [
         {
           "slug": "mef_partecipazioni",
-          "source_id": "mef_tesoro",
+          "source_id": "mef_de",
           "repo": "partecipate-monitor",
           "config_path": "pubblica-amministrazione/partecipate-monitor/datasets/mef-partecipazioni/dataset.yml"
         }
@@ -5676,7 +5676,7 @@
       "datasets": [
         {
           "slug": "mef_adempimenti",
-          "source_id": "mef_tesoro",
+          "source_id": "mef_de",
           "repo": "partecipate-monitor",
           "config_path": "pubblica-amministrazione/partecipate-monitor/datasets/mef-adempimenti/dataset.yml"
         }
@@ -5700,7 +5700,7 @@
       "datasets": [
         {
           "slug": "mef_partecipazioni",
-          "source_id": "mef_tesoro",
+          "source_id": "mef_de",
           "repo": "partecipate-monitor",
           "config_path": "pubblica-amministrazione/partecipate-monitor/datasets/mef-partecipazioni/dataset.yml"
         }
@@ -5708,9 +5708,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": null,
-        "last_modified": "Tue, 10 Mar 2026 13:19:23 GMT",
-        "content_length": 7125301,
+        "etag": "\"1773148763:dtagent10351261123132658CUia:dtagent10351261123132658CUia:dtagent10351261123132658CUia\"",
+        "last_modified": "Tue, 10 Mar 2026 13:19:20 GMT",
+        "content_length": 20,
         "content_type": "text/csv;charset=UTF-8",
         "final_url": "https://www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv",
         "error": null,
@@ -5724,7 +5724,7 @@
       "datasets": [
         {
           "slug": "mef_rappresentanti_partecipate",
-          "source_id": "mef_tesoro",
+          "source_id": "mef_de",
           "repo": "partecipate-monitor",
           "config_path": "pubblica-amministrazione/partecipate-monitor/datasets/mef-rappresentanti/dataset.yml"
         }
@@ -5748,7 +5748,7 @@
       "datasets": [
         {
           "slug": "gse_cer_elenco",
-          "source_id": "gse_opendata",
+          "source_id": "gse",
           "repo": "dataset-incubator",
           "config_path": "infra/dataset-incubator/candidates/gse-cer-elenco/dataset.yml"
         }
@@ -5832,15 +5832,15 @@
         }
       ],
       "probe": {
-        "status_code": 200,
-        "method": "head",
-        "etag": "\"65b38a82-1131bb:dtagent10351261123132658gSqf:dtagent10351261123132658gSqf\"",
-        "last_modified": "Fri, 26 Jan 2024 10:33:36 GMT",
-        "content_length": 1126843,
-        "content_type": "application/octet-stream",
-        "final_url": "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv",
-        "error": null,
-        "error_kind": null
+        "status_code": null,
+        "method": null,
+        "etag": null,
+        "last_modified": null,
+        "content_length": null,
+        "content_type": null,
+        "final_url": null,
+        "error": "RuntimeError: HEAD failed for https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv",
+        "error_kind": "timeout"
       }
     },
     "https://www.istat.it/wp-content/uploads/2025/09/Tavole.zip": {
@@ -5856,15 +5856,15 @@
         }
       ],
       "probe": {
-        "status_code": 200,
-        "method": "head",
-        "etag": "\"68ca86e9-3963ab\"",
-        "last_modified": "Wed, 17 Sep 2025 10:01:13 GMT",
-        "content_length": 3761067,
-        "content_type": "application/zip",
-        "final_url": "https://www.istat.it/wp-content/uploads/2025/09/Tavole.zip",
-        "error": null,
-        "error_kind": null
+        "status_code": null,
+        "method": null,
+        "etag": null,
+        "last_modified": null,
+        "content_length": null,
+        "content_type": null,
+        "final_url": null,
+        "error": "RuntimeError: HEAD failed for https://www.istat.it/wp-content/uploads/2025/09/Tavole.zip",
+        "error_kind": "timeout"
       }
     },
     "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata/OpenData_PNRR_QuadroFinProgrammazione.csv": {
@@ -5880,8 +5880,8 @@
         }
       ],
       "probe": {
-        "status_code": 200,
-        "method": "head",
+        "status_code": 206,
+        "method": "get_range",
         "etag": null,
         "last_modified": "Fri, 04 Dec 2026 15:15:34 GMT",
         "content_length": 15538,
@@ -5904,11 +5904,11 @@
         }
       ],
       "probe": {
-        "status_code": 206,
+        "status_code": 200,
         "method": "get_range",
         "etag": null,
-        "last_modified": "Wed, 08 Apr 2026 10:36:57 GMT",
-        "content_length": 135156,
+        "last_modified": "Tue, 22 Dec 2026 15:28:23 GMT",
+        "content_length": null,
         "content_type": "text/csv;charset=utf-8",
         "final_url": "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata/OpenData_PNRR_avanzamento_indicatori_comuni.csv",
         "error": null,
@@ -5952,8 +5952,8 @@
         }
       ],
       "probe": {
-        "status_code": 200,
-        "method": "head",
+        "status_code": 206,
+        "method": "get_range",
         "etag": null,
         "last_modified": "Thu, 17 Dec 2026 17:00:39 GMT",
         "content_length": 6722158,
@@ -5976,11 +5976,11 @@
         }
       ],
       "probe": {
-        "status_code": 200,
-        "method": "head",
+        "status_code": 206,
+        "method": "get_range",
         "etag": null,
-        "last_modified": "Thu, 09 Jul 2026 11:38:48 GMT",
-        "content_length": 21189,
+        "last_modified": "Tue, 22 Dec 2026 15:28:25 GMT",
+        "content_length": 21353,
         "content_type": "text/csv;charset=utf-8",
         "final_url": "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata/TAG_sostegno_clima_digitale.csv",
         "error": null,
@@ -6000,8 +6000,8 @@
         }
       ],
       "probe": {
-        "status_code": 200,
-        "method": "head",
+        "status_code": 206,
+        "method": "get_range",
         "etag": null,
         "last_modified": "Thu, 09 Jul 2026 11:40:24 GMT",
         "content_length": 4369385,
@@ -6024,8 +6024,8 @@
         }
       ],
       "probe": {
-        "status_code": 200,
-        "method": "head",
+        "status_code": 206,
+        "method": "get_range",
         "etag": null,
         "last_modified": "Wed, 02 Sep 2026 09:02:28 GMT",
         "content_length": 22975048,
