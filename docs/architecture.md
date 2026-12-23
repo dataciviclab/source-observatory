@@ -58,7 +58,7 @@ probe (HEAD + GET Range in streaming, niente download del contenuto).
 - **Stati del `change_log`**: categorie `change` (`changed`), `stable`
   (`unchanged`), `config` (`new`/`removed`), `health` (`missing` 404/410,
   `http_error`), `unobserved` (`unknown` senza validatori, `unreachable` con
-  `error_kind`: `timeout`/`dns`/`tls`/`connection`/...).
+  `error_kind`: `timeout`/`dns`/`tls`/`connection`/`circuit_open`/`other`/`unknown`).
 - **Config dei target**: in locale dal workspace (`--workspace-root`); in CI
   serve un backend GitHub (follow-up).
 
