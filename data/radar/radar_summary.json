@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-22T10:04:26.885953+00:00",
-  "probe_date": "2026-12-22",
-  "sources_total": 45,
+  "generated_at": "2026-12-23T09:53:28.066667+00:00",
+  "probe_date": "2026-12-23",
+  "sources_total": 50,
   "status_counts": {
-    "GREEN": 42,
-    "YELLOW": 2,
+    "GREEN": 46,
+    "YELLOW": 3,
     "RED": 1
   },
   "persistent_red": 1,
@@ -116,6 +116,14 @@
     },
     {
       "id": "mef_dag",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "mef_de",
       "status": "GREEN",
       "protocol": "html",
       "http_code": "200",
@@ -367,6 +375,38 @@
       "status": "GREEN",
       "protocol": "sdmx",
       "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "camcom_marche",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "cnel_archivio",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "comune_bologna_opendata",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "italiadomani",
+      "status": "YELLOW",
+      "protocol": "html",
+      "http_code": "403",
       "note": null,
       "ssl_fallback_used": false
     }

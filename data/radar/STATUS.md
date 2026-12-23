@@ -1,19 +1,19 @@
 # Stato Radar
 
-Ultimo run: 2026-12-22
+Ultimo run: 2026-12-23
 
 ## Sommario
 
-- Fonti controllate: 45
-- GREEN: 42
-- YELLOW: 2
+- Fonti controllate: 50
+- GREEN: 46
+- YELLOW: 3
 - RED: 1
 
 ## Tipi sorgente
 
 | Tipo | Conteggio |
 | --- | --- |
-| catalog | 42 |
+| catalog | 47 |
 | portal | 0 |
 | source | 0 |
 
@@ -21,7 +21,7 @@ Ultimo run: 2026-12-22
 
 | Modalita' | Conteggio | Significato |
 | --- | --- | --- |
-| radar-only | 16 | Salute della fonte senza segnali di inventario |
+| radar-only | 21 | Salute della fonte senza segnali di inventario |
 | catalog-watch | 29 | Inventario e drift strutturale del catalogo |
 | monitor-active | 0 | Caso ristretto con monitoraggio piu' vicino alla risorsa |
 
@@ -45,6 +45,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | mur_ustat | catalog | ckan | catalog-watch | GREEN | 200 |
 | opencoesione | catalog | html | catalog-watch | GREEN | 200 |
 | mef_dag | catalog | html | radar-only | GREEN | 200 |
+| mef_de | catalog | html | radar-only | GREEN | 200 |
 | mef_finanze | catalog | html | catalog-watch | GREEN | 200 |
 | mef_tesoro | catalog | html | catalog-watch | GREEN | 200 |
 | opencivitas | catalog | html | catalog-watch | GREEN | 200 |
@@ -76,9 +77,14 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | eurostat | api | rest | radar-only | GREEN | 200 |
 | normattiva | api | rest | radar-only | GREEN | 200 |
 | oecd | catalog | sdmx | radar-only | GREEN | 200 |
+| camcom_marche | catalog | html | radar-only | GREEN | 200 |
+| cnel_archivio | catalog | html | radar-only | GREEN | 200 |
+| comune_bologna_opendata | catalog | html | radar-only | GREEN | 200 |
+| italiadomani | catalog | html | radar-only | YELLOW | 403 |
 
 ## Note
 
 - `openbdap`: HTTP 200 | content-type: text/html | url finale: https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_list?limit=1 | CKAN API returned non-JSON content
 - `dati_camera`: HTTP 503 | content-type: text/plain; charset=utf-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
 - `gse`: Retry timeout/connection: Timeout (ConnectTimeout)
+- `italiadomani`: HTTP 403 | content-type: text/html | url finale: https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html | Catalogo Open Data PNRR (ReGiS/Sogei): le pagine dei dataset dichiarano licenza CC-BY-4.0. Da questa rete il fetch diretto risponde 403 Akamai: il probe radar può richiedere proxy/CI.
