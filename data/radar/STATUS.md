@@ -1,6 +1,6 @@
 # Stato Radar
 
-Ultimo run: 2026-12-23
+Ultimo run: 2026-12-24
 
 ## Sommario
 
