@@ -1,13 +1,13 @@
 # Stato Radar
 
-Ultimo run: 2026-12-24
+Ultimo run: 2026-12-25
 
 ## Sommario
 
 - Fonti controllate: 50
-- GREEN: 46
+- GREEN: 45
 - YELLOW: 3
-- RED: 1
+- RED: 2
 
 ## Tipi sorgente
 
@@ -40,7 +40,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | dati_camera | catalog | sparql | catalog-watch | RED | 503 |
 | dati_senato | catalog | sparql | catalog-watch | GREEN | 200 |
 | ispra_linked_data | catalog | sparql | catalog-watch | GREEN | 200 |
-| consip_open_data | catalog | ckan | catalog-watch | GREEN | 200 |
+| consip_open_data | catalog | ckan | catalog-watch | RED | 503 |
 | lavoro_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
 | mur_ustat | catalog | ckan | catalog-watch | GREEN | 200 |
 | opencoesione | catalog | html | catalog-watch | GREEN | 200 |
@@ -86,5 +86,6 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 
 - `openbdap`: HTTP 200 | content-type: text/html | url finale: https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_list?limit=1 | CKAN API returned non-JSON content
 - `dati_camera`: HTTP 503 | content-type: text/plain; charset=utf-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
+- `consip_open_data`: HTTP 503 | url finale: https://dati.consip.it/api/3/action/package_list?limit=1 | Catalogo CKAN piccolo ma difendibile per catalog-watch. I source-check dataset-specifici hanno confermato che il catalogo contiene almeno due target primari e un support dataset utile per il filone Consip acquisti PA.
 - `gse`: Retry timeout/connection: Timeout (ConnectTimeout)
 - `italiadomani`: HTTP 403 | content-type: text/html | url finale: https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html | Catalogo Open Data PNRR (ReGiS/Sogei): le pagine dei dataset dichiarano licenza CC-BY-4.0. Da questa rete il fetch diretto risponde 403 Akamai: il probe radar può richiedere proxy/CI.

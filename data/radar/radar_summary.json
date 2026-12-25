@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-24T10:12:21.705521+00:00",
-  "probe_date": "2026-12-24",
+  "generated_at": "2026-12-25T10:21:34.400671+00:00",
+  "probe_date": "2026-12-25",
   "sources_total": 50,
   "status_counts": {
-    "GREEN": 46,
+    "GREEN": 45,
     "YELLOW": 3,
-    "RED": 1
+    "RED": 2
   },
   "persistent_red": 1,
   "sources": [
@@ -84,9 +84,9 @@
     },
     {
       "id": "consip_open_data",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "ckan",
-      "http_code": "200",
+      "http_code": "503",
       "note": null,
       "ssl_fallback_used": false
     },
