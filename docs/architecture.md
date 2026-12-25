@@ -38,6 +38,30 @@ dicono quali dataset usano una fonte; SO non tiene più una copia. Il campo
 (artefatto locale del repo, da `registry/registry.json`) e non va confuso con
 l'uso Lab-wide.
 
+## Referenced URLs (probe settimanale, prototipo)
+
+`scripts/referenced_urls.py` controlla se sono cambiati i validatori HTTP
+(`ETag` / `Last-Modified` / `Content-Length`) degli URL dichiarati nei
+`dataset.yml` consumati dal Lab. Riusa `scripts/catalog/upstream.py` per
+estrarre i riferimenti e `lab_connectors.http.probe.probe_url_headers` per il
+probe (HEAD + GET Range in streaming, niente download del contenuto).
+
+- **Scope**: solo i dataset presenti in ACB `topic_index` (branch `context`),
+  non tutti i config del workspace. Per URL con `{year}` o
+  `url_suffix_by_year` si risolve **solo l'anno più recente** di
+  `dataset.years`; gli anni precedenti non sono monitorati.
+- **`url_suffix_by_year`**: stessa regola di
+  `toolkit.raw._fetch_utils._format_args` (suffisso accodato all'URL; se manca
+  l'anno il target resta `unresolved`).
+- **Baseline**: `data/referenced_urls/latest.json` (versionato).
+  `change_log.json` è operativo e gitignored finché non ha un consumer.
+- **Stati del `change_log`**: categorie `change` (`changed`), `stable`
+  (`unchanged`), `config` (`new`/`removed`), `health` (`missing` 404/410,
+  `http_error`), `unobserved` (`unknown` senza validatori, `unreachable` con
+  `error_kind`: `timeout`/`dns`/`tls`/`connection`/`circuit_open`/`other`/`unknown`).
+- **Config dei target**: in locale dal workspace (`--workspace-root`); in CI
+  serve un backend GitHub (follow-up).
+
 ## Funnel attuale
 
 ```
