@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-25T10:21:34.400671+00:00",
-  "probe_date": "2026-12-25",
+  "generated_at": "2026-12-26T09:50:04.913547+00:00",
+  "probe_date": "2026-12-26",
   "sources_total": 50,
   "status_counts": {
     "GREEN": 45,
     "YELLOW": 3,
     "RED": 2
   },
-  "persistent_red": 1,
+  "persistent_red": 2,
   "sources": [
     {
       "id": "istat_sdmx",
@@ -88,7 +88,8 @@
       "protocol": "ckan",
       "http_code": "503",
       "note": null,
-      "ssl_fallback_used": false
+      "ssl_fallback_used": false,
+      "red_streak": 2
     },
     {
       "id": "lavoro_opendata",
