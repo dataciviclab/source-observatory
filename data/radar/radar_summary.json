@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T09:50:04.913547+00:00",
-  "probe_date": "2026-12-26",
+  "generated_at": "2026-12-27T10:09:59.698833+00:00",
+  "probe_date": "2026-12-27",
   "sources_total": 50,
   "status_counts": {
     "GREEN": 45,
@@ -89,7 +89,7 @@
       "http_code": "503",
       "note": null,
       "ssl_fallback_used": false,
-      "red_streak": 2
+      "red_streak": 3
     },
     {
       "id": "lavoro_opendata",
