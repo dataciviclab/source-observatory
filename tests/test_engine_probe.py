@@ -223,3 +223,95 @@ def test_probe_post_config(monkeypatch):
     assert result.status == "GREEN"
     assert calls[0][0] == "https://api.test/x/"
     assert calls[0][1]["json"] == {"id": 1}
+
+
+PAGE = "https://portale.test/open-data"
+FILES = [
+    "https://portale.test/documents/A.zip/uuid-a",
+    "https://portale.test/documents/B.zip/uuid-b",
+]
+
+
+def _probe_with_files(monkeypatch, *, page=None, heads=None, **extra):
+    """Probe con ``resources``: pagina e HEAD finte, un GET sui file è un errore."""
+    calls: list[tuple[str, str]] = []
+
+    class FakeClient:
+        def __init__(self, **kw):
+            pass
+
+        def get(self, url, **kw):
+            assert url == PAGE, f"GET non ammesso su {url}"
+            calls.append(("GET", url))
+            return page or _ok("text/html")
+
+        def head(self, url, **kw):
+            calls.append(("HEAD", url))
+            return (heads or {}).get(url) or _ok("application/zip")
+
+    monkeypatch.setattr(probe, "HttpClient", FakeClient)
+    result = probe.probe_url(PAGE, probe={"expect_status": 200, "resources": FILES, **extra})
+    return result, calls
+
+
+def _ok(content_type: str, status: int = 200) -> HttpResult:
+    return HttpResult(
+        response=fake_response(status, headers={"content-type": content_type}),
+        err=None,
+        ssl_fallback_used=None,
+    )
+
+
+def _failed(exc: Exception) -> HttpResult:
+    return HttpResult(response=None, err=exc, ssl_fallback_used=None)
+
+
+def test_resources_all_available_is_green_without_get(monkeypatch) -> None:
+    result, calls = _probe_with_files(monkeypatch)
+
+    assert result.status == "GREEN"
+    assert calls == [("GET", PAGE), ("HEAD", FILES[0]), ("HEAD", FILES[1])]
+
+
+@pytest.mark.parametrize(
+    ("head", "expected"),
+    [
+        (_ok("text/html", 404), "A.zip: HTTP 404"),
+        (_ok("text/html;charset=UTF-8"), "A.zip: HTML al posto del file"),
+        (_failed(TimeoutError("lento")), "A.zip: nessuna risposta"),
+    ],
+)
+def test_page_200_without_data_is_yellow(monkeypatch, head, expected) -> None:
+    """La pagina risponde 200 ma un file non è confermato: mai GREEN."""
+    result, _ = _probe_with_files(monkeypatch, heads={FILES[0]: head})
+
+    assert result.status == "YELLOW"
+    assert result.http_code == "200"
+    assert "1/2 file" in (result.note or "")
+    assert expected in (result.note or "")
+
+
+@pytest.mark.parametrize("error", ["ConnectTimeout", "ConnectionError"])
+def test_unreachable_note_is_yellow_and_skips_files(monkeypatch, error) -> None:
+    import requests
+
+    exc = getattr(requests.exceptions, error)("runner bloccato")
+    result, calls = _probe_with_files(
+        monkeypatch, page=_failed(exc), unreachable_note="Non prova che la fonte sia dismessa."
+    )
+
+    assert result.status == "YELLOW"
+    assert result.http_code == "-"
+    assert error in (result.note or "")
+    assert "dismessa" in (result.note or "")
+    assert calls == [("GET", PAGE)]
+
+
+def test_connection_error_without_note_stays_red(monkeypatch) -> None:
+    import requests
+
+    result, _ = _probe_with_files(
+        monkeypatch, page=_failed(requests.exceptions.ConnectionError("giù"))
+    )
+
+    assert result.status == "RED"

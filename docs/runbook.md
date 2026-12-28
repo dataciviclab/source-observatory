@@ -28,6 +28,8 @@ Scheduling:
 Comportamento probe:
 
 - non-SDMX portals con timeout/connection error (http_code="-", status YELLOW): retry automatico 1x. Se il retry è GREEN, lo usa; altrimenti annota "Retry timeout/connection: ..." e mantiene YELLOW.
+- `probe.resources` (registry): dopo la pagina, verifica i file dati con sole HEAD. Se un file manca o risponde HTML la fonte è YELLOW con il conteggio dei file confermati: un 200 sulla pagina non basta a dire che i dati ci sono. Vale per qualunque fonte, oggi lo usa `opencup`.
+- `probe.unreachable_note` (registry): se il controllo non riceve risposta (timeout o errore di connessione) lo stato è YELLOW con questa nota, mai RED. Serve quando il blocco può dipendere dalla rete del runner e non dalla fonte.
 - exception isolation: un portal che esplode non ferma il loop — ritorna ProbeResult(RED) e il probe continua con le fonti successive.
 
 Manutenzione del Registry:

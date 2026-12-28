@@ -194,3 +194,19 @@ def test_portal_url_for_eurostat_is_human() -> None:
     cfg = _registry()["eurostat"]
 
     assert "/api/" not in (_portal_url(cfg) or "")
+
+
+def test_opencup_checks_data_files_and_explains_unreachability() -> None:
+    """OpenCUP: chiave uguale al source_id dei dataset, file verificati, licenza dichiarata."""
+    cfg = _registry()["opencup"]
+
+    assert cfg["observation_mode"] == "radar-only"
+    assert cfg["license"]["id"] == "cc-by-4.0"
+    names = {url.split("/")[-2] for url in cfg["probe"]["resources"]}
+    assert names == {
+        "OpendataProgetti.zip",
+        "OpendataLocalizzazione.zip",
+        "OpendataSoggetti.zip",
+        "OpendataFontiCopertura.zip",
+    }
+    assert "dismessa" in cfg["probe"]["unreachable_note"]
