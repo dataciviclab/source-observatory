@@ -42,6 +42,7 @@ licenza».
 | `arera` | HTML | solo «termini e condizioni d'uso» |
 | `dait` | HTML | pagina open data senza licenza |
 | `comune_bologna_opendata` | HTML | termini rimandano ai singoli dataset; catalogo con licenze non unanimi (676 dataset: CC BY 4.0, CC BY 3.0 IT, ODbL, CC BY 1.0, CC BY-NC 3.0 IT, 1 null) |
+| `conto_annuale` | HTML | portale RGS senza licenza aperta né termini di riuso (solo disclaimer/copyright) |
 | `eligendo` | HTML | pagina `opendata.php` senza licenza |
 | `giustizia_statistiche` | HTML | solo privacy policy |
 | `mef_tesoro` | HTML | note legali copyright: uso per fini di lucro con permesso scritto |
@@ -50,6 +51,7 @@ licenza».
 | `noipa_sparql` | SPARQL | il nodo `metadata/Licenza` esiste ma non ha label né licenza dereferenziabile |
 | `oecd` | REST/SDMX | licenza non dichiarata sul portale (da verificare) |
 | `opencivitas` | HTML | note legali Sogei: copyright riservato |
+| `siope` | HTML | homepage solo Copyright Banca d'Italia, nessuna pagina di licenza/termini |
 | `terna_opendata` | REST | API senza termini |
 | `istat_dbnomics` | REST | API DBNomics (terza parte); i dati sono ISTAT ma l'accesso no |
 
