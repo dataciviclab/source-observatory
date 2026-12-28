@@ -50,9 +50,12 @@ probe (HEAD + GET Range in streaming, niente download del contenuto).
   non tutti i config del workspace. Per URL con `{year}` o
   `url_suffix_by_year` si risolve **solo l'anno più recente** di
   `dataset.years`; gli anni precedenti non sono monitorati.
-- **`url_suffix_by_year`**: stessa regola di
-  `toolkit.raw._fetch_utils._format_args` (suffisso accodato all'URL; se manca
-  l'anno il target resta `unresolved`).
+- **`url_suffix_by_year`**: suffisso dell'anno più recente accodato all'URL,
+  come in `toolkit.raw._fetch_utils._format_args`; se manca l'anno o la mappa
+  non ha una voce per l'anno più recente il target resta `unresolved` (motivo
+  `no_suffix_for_year:<anno>`) e non viene probeato. Il toolkit a runtime
+  accoderebbe una stringa vuota, ma il probe non deve misurare la base URL
+  come se fosse il file dell'anno.
 - **Baseline**: `data/referenced_urls/latest.json` (versionato).
   `change_log.json` è operativo e gitignored finché non ha un consumer.
 - **Stati del `change_log`**: categorie `change` (`changed`), `stable`

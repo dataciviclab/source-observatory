@@ -221,6 +221,61 @@ raw:
         assert out["unresolved"][0]["reason"] == "no_year_for_url_suffix"
 
     @pytest.mark.pure_unit
+    def test_two_sources_same_base_url_different_suffix_maps_keep_both(self):
+        text = """
+dataset:
+  name: demo
+  years: [2025]
+raw:
+  sources:
+    - name: a
+      type: http_file
+      args:
+        url: "https://example.test/base/"
+        url_suffix_by_year:
+          2025: "a_2025.csv"
+    - name: b
+      type: http_file
+      args:
+        url: "https://example.test/base/"
+        url_suffix_by_year:
+          2025: "b_2025.csv"
+"""
+        out = resolve_targets(
+            [{"slug": "demo", "source_id": "s", "repo": "repo"}],
+            [_cfg("repo", "demo", text)],
+        )
+        assert sorted(out["targets"]) == [
+            "https://example.test/base/a_2025.csv",
+            "https://example.test/base/b_2025.csv",
+        ]
+        for target in out["targets"].values():
+            assert [d["slug"] for d in target["datasets"]] == ["demo"]
+        assert out["stats"]["datasets_with_url_refs"] == 1
+
+    @pytest.mark.pure_unit
+    def test_url_suffix_missing_year_key_is_unresolved(self):
+        text = """
+dataset:
+  name: demo
+  years: [2025]
+raw:
+  sources:
+    - name: f
+      type: http_file
+      args:
+        url: "https://example.test/base/"
+        url_suffix_by_year:
+          2024: "file_2024.csv"
+"""
+        out = resolve_targets(
+            [{"slug": "demo", "source_id": "s", "repo": "repo"}],
+            [_cfg("repo", "demo", text)],
+        )
+        assert out["targets"] == {}
+        assert out["unresolved"][0]["reason"] == "no_suffix_for_year:2025"
+
+    @pytest.mark.pure_unit
     def test_unresolved_unknown_placeholder(self):
         text = """
 dataset:

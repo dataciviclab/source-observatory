@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T09:11:17.410210+00:00",
+  "generated_at": "2026-12-28T19:21:53.507919+00:00",
   "source": "agent-context-builder:context:topic_index.json",
   "stats": {
     "datasets_acb": 568,
@@ -10,18 +10,40 @@
   },
   "probe_summary": {
     "states": {
-      "unreachable": 24,
-      "ok_validated": 179,
-      "ok_no_validators": 71,
+      "unreachable": 22,
+      "ok_validated": 181,
+      "ok_no_validators": 72,
       "http_error": 5,
       "missing": 4
     },
     "error_kinds": {
       "dns": 18,
-      "timeout": 6
+      "timeout": 4
     }
   },
-  "unresolved": [],
+  "unresolved": [
+    {
+      "template": "https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/datastore/dump/",
+      "reason": "no_suffix_for_year:2026",
+      "dataset": "bdap_ni_azioni",
+      "repo": "bilancio-pubblico",
+      "config_path": "economia-finanza/bilancio-pubblico/datasets/bdap-ni-azioni/dataset.yml"
+    },
+    {
+      "template": "https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/datastore/dump/",
+      "reason": "no_suffix_for_year:2026",
+      "dataset": "bdap_ni_indicatori",
+      "repo": "bilancio-pubblico",
+      "config_path": "economia-finanza/bilancio-pubblico/datasets/bdap-ni-indicatori/dataset.yml"
+    },
+    {
+      "template": "https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/datastore/dump/",
+      "reason": "no_suffix_for_year:2026",
+      "dataset": "bdap_ni_obiettivi",
+      "repo": "bilancio-pubblico",
+      "config_path": "economia-finanza/bilancio-pubblico/datasets/bdap-ni-obiettivi/dataset.yml"
+    }
+  ],
   "urls": {
     "http://lod.aci.it/sites/default/files/Prime%20iscrizioni%20veicoli%20nuovi%20nel%202019%20-%20autovetture%20per%20ente%20territoriale%20e%20alimentazione.csv": {
       "url": "http://lod.aci.it/sites/default/files/Prime%20iscrizioni%20veicoli%20nuovi%20nel%202019%20-%20autovetture%20per%20ente%20territoriale%20e%20alimentazione.csv",
@@ -1193,6 +1215,30 @@
         "error_kind": null
       }
     },
+    "https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/datastore/dump/dc10c7f2-e71d-4814-89c9-174e630a7218.csv": {
+      "url": "https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/datastore/dump/dc10c7f2-e71d-4814-89c9-174e630a7218.csv",
+      "template": "https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/datastore/dump/",
+      "year": 2025,
+      "datasets": [
+        {
+          "slug": "bdap_ni_priorita",
+          "source_id": "openbdap",
+          "repo": "bilancio-pubblico",
+          "config_path": "economia-finanza/bilancio-pubblico/datasets/bdap-ni-priorita/dataset.yml"
+        }
+      ],
+      "probe": {
+        "status_code": 200,
+        "method": "head",
+        "etag": null,
+        "last_modified": null,
+        "content_length": 164954,
+        "content_type": "text/html",
+        "final_url": "https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/datastore/dump/dc10c7f2-e71d-4814-89c9-174e630a7218.csv",
+        "error": null,
+        "error_kind": null
+      }
+    },
     "https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/datastore/dump/e0be9f03-134b-446d-8e6c-cb5c14ddc11c.csv": {
       "url": "https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/datastore/dump/e0be9f03-134b-446d-8e6c-cb5c14ddc11c.csv",
       "template": null,
@@ -1474,7 +1520,7 @@
         "method": "head",
         "etag": null,
         "last_modified": "Mon, 24 Aug 2026 12:59:49 GMT",
-        "content_length": 20,
+        "content_length": 3951749,
         "content_type": "text/csv",
         "final_url": "https://dait.interno.gov.it/documenti/ammcom.csv",
         "error": null,
@@ -1639,7 +1685,7 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "head",
+        "method": "get_range",
         "etag": null,
         "last_modified": "Mon, 30 Nov 2026 12:48:35 GMT",
         "content_length": null,
@@ -1663,7 +1709,7 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "head",
+        "method": "get_range",
         "etag": null,
         "last_modified": "Mon, 30 Nov 2026 12:48:35 GMT",
         "content_length": null,
@@ -1688,7 +1734,7 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"myra-361b1876\"",
+        "etag": "\"myra-77c83f1e\"",
         "last_modified": "Fri, 6 Nov 2026 09:00:00 GMT",
         "content_length": null,
         "content_type": "text/csv",
@@ -1710,15 +1756,15 @@
         }
       ],
       "probe": {
-        "status_code": null,
-        "method": null,
-        "etag": null,
-        "last_modified": null,
+        "status_code": 200,
+        "method": "get_range",
+        "etag": "\"myra-1e1c2c76\"",
+        "last_modified": "Fri, 6 Nov 2026 09:00:00 GMT",
         "content_length": null,
-        "content_type": null,
-        "final_url": null,
-        "error": "RuntimeError: HEAD failed for https://data-api.ecb.europa.eu/service/data/CBD2/Q..W0.11._Z._Z.A..I2003+I2004+I2100+I2410+I3006+I3017+I3160+I3631+I3632+I4001+I4002+I4008._Z._Z._Z._Z._Z._Z.PC?format=csv",
-        "error_kind": "timeout"
+        "content_type": "text/csv",
+        "final_url": "https://data-api.ecb.europa.eu/service/data/CBD2/Q..W0.11._Z._Z.A..I2003+I2004+I2100+I2410+I3006+I3017+I3160+I3631+I3632+I4001+I4002+I4008._Z._Z._Z._Z._Z._Z.PC?format=csvdata&startPeriod=2015-01",
+        "error": null,
+        "error_kind": null
       }
     },
     "https://data-api.ecb.europa.eu/service/data/MIR/M..B.A2C+A2A+A2B+L21+L22+L23.A+F+I+O.R.A+2.2240+2250.EUR.N?format=csvdata&startPeriod=2003-01": {
@@ -1736,7 +1782,7 @@
       "probe": {
         "status_code": 200,
         "method": "get_range",
-        "etag": "\"myra-8e4bf732\"",
+        "etag": "\"myra-981e4665\"",
         "last_modified": "Wed, 2 Dec 2026 09:00:00 GMT",
         "content_length": null,
         "content_type": "text/csv",
@@ -1758,15 +1804,15 @@
         }
       ],
       "probe": {
-        "status_code": 200,
-        "method": "get_range",
-        "etag": "\"myra-1251200e\"",
-        "last_modified": "Wed, 2 Dec 2026 09:00:00 GMT",
+        "status_code": null,
+        "method": null,
+        "etag": null,
+        "last_modified": null,
         "content_length": null,
-        "content_type": "text/csv",
-        "final_url": "https://data-api.ecb.europa.eu/service/data/MIR/M..B.A2C+A2A+A2B.A.B.0+1+2+A.2240+2250.EUR.N?format=csvdata&startPeriod=2003-01",
-        "error": null,
-        "error_kind": null
+        "content_type": null,
+        "final_url": null,
+        "error": "RuntimeError: HEAD failed for https://data-api.ecb.europa.eu/service/data/MIR/M..B.A2C+A2A+A2B.A.B.0+1+2+A.2240+2250.EUR.N?format=csvdata&startPeriod=2003-01",
+        "error_kind": "timeout"
       }
     },
     "https://data.europa.eu/api/hub/store/data/ted-contract-notices-2023.zip": {
@@ -1856,9 +1902,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"6b070483-3d9732\"",
-        "last_modified": "Wed, 25 Nov 2026 15:53:39 GMT",
-        "content_length": 4036402,
+        "etag": "\"6b2c263e-3da517\"",
+        "last_modified": "Wed, 23 Dec 2026 19:51:26 GMT",
+        "content_length": 4039959,
         "content_type": "text/csv",
         "final_url": "https://dati.consip.it/download/dataset/amministrazioni2026.csv",
         "error": null,
@@ -1928,9 +1974,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"6b070575-871b1\"",
-        "last_modified": "Wed, 25 Nov 2026 15:57:41 GMT",
-        "content_length": 553393,
+        "etag": "\"6b2c2645-89f31\"",
+        "last_modified": "Wed, 23 Dec 2026 19:51:33 GMT",
+        "content_length": 565041,
         "content_type": "text/csv",
         "final_url": "https://dati.consip.it/download/dataset/bandiegare2026.csv",
         "error": null,
@@ -1952,9 +1998,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"6b070484-46f5dab\"",
-        "last_modified": "Wed, 25 Nov 2026 15:53:40 GMT",
-        "content_length": 74407339,
+        "etag": "\"6b2c263f-4cedf86\"",
+        "last_modified": "Wed, 23 Dec 2026 19:51:27 GMT",
+        "content_length": 80666502,
         "content_type": "text/csv",
         "final_url": "https://dati.consip.it/download/dataset/cataloghi2026.csv",
         "error": null,
@@ -2024,9 +2070,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"6b070484-f01c0\"",
-        "last_modified": "Wed, 25 Nov 2026 15:53:40 GMT",
-        "content_length": 983488,
+        "etag": "\"6b2c2640-f7a5f\"",
+        "last_modified": "Wed, 23 Dec 2026 19:51:28 GMT",
+        "content_length": 1014367,
         "content_type": "text/csv",
         "final_url": "https://dati.consip.it/download/dataset/consumi-in-convenzione-2026.csv",
         "error": null,
@@ -2096,9 +2142,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"6b070484-cb85c9\"",
-        "last_modified": "Wed, 25 Nov 2026 15:53:40 GMT",
-        "content_length": 13338057,
+        "etag": "\"6b2c2640-cddcae\"",
+        "last_modified": "Wed, 23 Dec 2026 19:51:28 GMT",
+        "content_length": 13491374,
         "content_type": "text/csv",
         "final_url": "https://dati.consip.it/download/dataset/gareasp2026.csv",
         "error": null,
@@ -2168,9 +2214,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"6b070579-37bac74\"",
-        "last_modified": "Wed, 25 Nov 2026 15:57:45 GMT",
-        "content_length": 58436724,
+        "etag": "\"6b2c2648-3852c3a\"",
+        "last_modified": "Wed, 23 Dec 2026 19:51:36 GMT",
+        "content_length": 59059258,
         "content_type": "text/csv",
         "final_url": "https://dati.consip.it/download/dataset/operatori_economici2026.csv",
         "error": null,
@@ -2240,9 +2286,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"6b070484-2a2171\"",
-        "last_modified": "Wed, 25 Nov 2026 15:53:40 GMT",
-        "content_length": 2761073,
+        "etag": "\"6b2c2640-2bd9bf\"",
+        "last_modified": "Wed, 23 Dec 2026 19:51:28 GMT",
+        "content_length": 2873791,
         "content_type": "text/csv",
         "final_url": "https://dati.consip.it/download/dataset/ordini-convenzione-2026.csv",
         "error": null,
@@ -2264,9 +2310,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"6b070484-dc8aaf\"",
-        "last_modified": "Wed, 25 Nov 2026 15:53:40 GMT",
-        "content_length": 14453423,
+        "etag": "\"6b2c2640-eecb30\"",
+        "last_modified": "Wed, 23 Dec 2026 19:51:28 GMT",
+        "content_length": 15649584,
         "content_type": "text/csv",
         "final_url": "https://dati.consip.it/download/dataset/ordini-mepa-2026.csv",
         "error": null,
@@ -2288,9 +2334,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"6b070484-cb8261f\"",
-        "last_modified": "Wed, 25 Nov 2026 15:53:40 GMT",
-        "content_length": 213394975,
+        "etag": "\"6b2c2640-ce236b6\"",
+        "last_modified": "Wed, 23 Dec 2026 19:51:28 GMT",
+        "content_length": 216151734,
         "content_type": "text/csv",
         "final_url": "https://dati.consip.it/download/dataset/partecipazioni2026.csv",
         "error": null,
@@ -2360,9 +2406,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"6b070485-203e62\"",
-        "last_modified": "Wed, 25 Nov 2026 15:53:41 GMT",
-        "content_length": 2113122,
+        "etag": "\"6b2c2641-21c2c3\"",
+        "last_modified": "Wed, 23 Dec 2026 19:51:29 GMT",
+        "content_length": 2212547,
         "content_type": "text/csv",
         "final_url": "https://dati.consip.it/download/dataset/rdo-td-stipulate-mepa-2026.csv",
         "error": null,
@@ -3417,7 +3463,7 @@
         "status_code": 200,
         "method": "head",
         "etag": "\"48412a1390d75d9798e4074b8839e93bd2bf3517c4863cb4ebd116917d73ec6b\"",
-        "last_modified": "Wed, 23 Dec 2026 09:10:20 GMT",
+        "last_modified": "Mon, 28 Dec 2026 19:20:51 GMT",
         "content_length": 155561608,
         "content_type": "application/octet-stream",
         "final_url": "https://media.githubusercontent.com/media/ericc001/european-bank-regulatory-data/main/dataset.parquet",
@@ -3440,9 +3486,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797999355.7879412-6239541-369826002\"",
-        "last_modified": "Wed, 23 Dec 2026 04:15:55 GMT",
-        "content_length": 6239541,
+        "etag": "\"1798431428.2025123-6237175-369826002\"",
+        "last_modified": "Mon, 28 Dec 2026 04:17:08 GMT",
+        "content_length": 6237175,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/15c8cc52-749a-4f64-9bd1-9c3bb4f6f3df/resource/cdaded04-f84e-4193-a720-47d6d5f422aa/download/aree-organizzative-omogenee.xlsx",
         "error": null,
@@ -3464,8 +3510,8 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797999301.8018792-8250-262347004\"",
-        "last_modified": "Wed, 23 Dec 2026 04:15:01 GMT",
+        "etag": "\"1798431370.5464544-8250-262347004\"",
+        "last_modified": "Mon, 28 Dec 2026 04:16:10 GMT",
         "content_length": 8250,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/1c7034cd-8514-485d-8ff7-c72b5cb09a07/resource/84ebb2e7-0e61-427b-a1dd-ab8bb2a84f07/download/categorie-enti.xlsx",
@@ -3488,9 +3534,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797998982.8105123-3078878-30546105\"",
-        "last_modified": "Wed, 23 Dec 2026 04:09:42 GMT",
-        "content_length": 3078878,
+        "etag": "\"1798430983.6900668-3080440-30546105\"",
+        "last_modified": "Mon, 28 Dec 2026 04:09:43 GMT",
+        "content_length": 3080440,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/2cd86ebc-3b55-462f-9aff-2215a65b1664/resource/0226284e-27e5-4fdd-8bf9-4deba9f4d239/download/domicili-digitali.xlsx",
         "error": null,
@@ -3512,9 +3558,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797999244.4968133-994355-508696986\"",
-        "last_modified": "Wed, 23 Dec 2026 04:14:04 GMT",
-        "content_length": 994355,
+        "etag": "\"1798431281.9203658-994356-508696986\"",
+        "last_modified": "Mon, 28 Dec 2026 04:14:41 GMT",
+        "content_length": 994356,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/8afa9350-34da-4b29-8647-01abcfe9c29c/resource/7ecd6b8e-ede7-41c6-a16d-fe263ac6baf1/download/servizi-digitali.xlsx",
         "error": null,
@@ -3536,9 +3582,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797999023.626559-6179315-86710269\"",
-        "last_modified": "Wed, 23 Dec 2026 04:10:23 GMT",
-        "content_length": 6179315,
+        "etag": "\"1798431024.4751077-6179713-86710269\"",
+        "last_modified": "Mon, 28 Dec 2026 04:10:24 GMT",
+        "content_length": 6179713,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/afef4784-1e7f-4eaa-8f9f-ad6a0f34689b/resource/c306c72c-77ab-4f37-8a3a-6f7888979003/download/domicili-digitali-delle-unita-organizzative.xlsx",
         "error": null,
@@ -3560,9 +3606,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797999140.5946937-15325893-286333182\"",
-        "last_modified": "Wed, 23 Dec 2026 04:12:20 GMT",
-        "content_length": 15325893,
+        "etag": "\"1798431147.389231-15323423-286333182\"",
+        "last_modified": "Mon, 28 Dec 2026 04:12:27 GMT",
+        "content_length": 15323423,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/c8d2e2b3-a9f1-4123-bc8b-26315ed20fce/resource/b0aa1f6c-f135-4c8a-b416-396fed4e1a5d/download/unita-organizzative.xlsx",
         "error": null,
@@ -3584,9 +3630,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797999409.337003-435597-148576410\"",
-        "last_modified": "Wed, 23 Dec 2026 04:16:49 GMT",
-        "content_length": 435597,
+        "etag": "\"1798431491.4365757-435596-148576410\"",
+        "last_modified": "Mon, 28 Dec 2026 04:18:11 GMT",
+        "content_length": 435596,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/d64c149e-a60e-4a10-b9cf-7230b0db8437/resource/aa9a34a8-6e0a-4720-9275-a7b1feb4e3a0/download/servizi-delle-unita-organizzative.xlsx",
         "error": null,
@@ -3608,9 +3654,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"1797999077.6816213-3141618-4165867438\"",
-        "last_modified": "Wed, 23 Dec 2026 04:11:17 GMT",
-        "content_length": 3141618,
+        "etag": "\"1798431078.5281618-3140978-4165867438\"",
+        "last_modified": "Mon, 28 Dec 2026 04:11:18 GMT",
+        "content_length": 3140978,
         "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "final_url": "https://indicepa.gov.it/ipa-dati/dataset/f4f505b7-a86e-44dc-8215-fba0e0c4aac9/resource/41553dea-0701-429e-b906-8b71e441a281/download/responsabili-della-transizione-al-digitale.xlsx",
         "error": null,
@@ -4808,9 +4854,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "W/\"a2f404845d8a800725b624e856077a278953315bdd54b336832ecd5545e6f325\"",
+        "etag": "W/\"075e4193bfaa20c72375eaf9c6e415ba42e0d3977966e4c6cff933dc9312c571\"",
         "last_modified": null,
-        "content_length": 110100,
+        "content_length": 110138,
         "content_type": "text/plain; charset=utf-8",
         "final_url": "https://raw.githubusercontent.com/italia/anpr-opendata/main/data/cambi_residenza.csv",
         "error": null,
@@ -5832,15 +5878,15 @@
         }
       ],
       "probe": {
-        "status_code": null,
-        "method": null,
-        "etag": null,
-        "last_modified": null,
-        "content_length": null,
-        "content_type": null,
-        "final_url": null,
-        "error": "RuntimeError: HEAD failed for https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv",
-        "error_kind": "timeout"
+        "status_code": 200,
+        "method": "head",
+        "etag": "\"65b38a82-1131bb:dtagent10351261123132658gSqf\"",
+        "last_modified": "Fri, 26 Jan 2024 10:33:37 GMT",
+        "content_length": 1126843,
+        "content_type": "application/octet-stream",
+        "final_url": "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv",
+        "error": null,
+        "error_kind": null
       }
     },
     "https://www.istat.it/wp-content/uploads/2025/09/Tavole.zip": {
@@ -5856,15 +5902,15 @@
         }
       ],
       "probe": {
-        "status_code": null,
-        "method": null,
-        "etag": null,
-        "last_modified": null,
-        "content_length": null,
-        "content_type": null,
-        "final_url": null,
-        "error": "RuntimeError: HEAD failed for https://www.istat.it/wp-content/uploads/2025/09/Tavole.zip",
-        "error_kind": "timeout"
+        "status_code": 200,
+        "method": "head",
+        "etag": "\"68ca86e9-3963ab\"",
+        "last_modified": "Wed, 17 Sep 2025 10:01:13 GMT",
+        "content_length": 3761067,
+        "content_type": "application/zip",
+        "final_url": "https://www.istat.it/wp-content/uploads/2025/09/Tavole.zip",
+        "error": null,
+        "error_kind": null
       }
     },
     "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata/OpenData_PNRR_QuadroFinProgrammazione.csv": {
@@ -5880,8 +5926,8 @@
         }
       ],
       "probe": {
-        "status_code": 206,
-        "method": "get_range",
+        "status_code": 200,
+        "method": "head",
         "etag": null,
         "last_modified": "Fri, 04 Dec 2026 15:15:34 GMT",
         "content_length": 15538,
@@ -5905,10 +5951,10 @@
       ],
       "probe": {
         "status_code": 200,
-        "method": "get_range",
+        "method": "head",
         "etag": null,
-        "last_modified": "Tue, 22 Dec 2026 15:28:23 GMT",
-        "content_length": null,
+        "last_modified": "Wed, 23 Dec 2026 11:48:01 GMT",
+        "content_length": 153308,
         "content_type": "text/csv;charset=utf-8",
         "final_url": "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata/OpenData_PNRR_avanzamento_indicatori_comuni.csv",
         "error": null,
@@ -5952,8 +5998,8 @@
         }
       ],
       "probe": {
-        "status_code": 206,
-        "method": "get_range",
+        "status_code": 200,
+        "method": "head",
         "etag": null,
         "last_modified": "Thu, 17 Dec 2026 17:00:39 GMT",
         "content_length": 6722158,
@@ -5976,8 +6022,8 @@
         }
       ],
       "probe": {
-        "status_code": 206,
-        "method": "get_range",
+        "status_code": 200,
+        "method": "head",
         "etag": null,
         "last_modified": "Tue, 22 Dec 2026 15:28:25 GMT",
         "content_length": 21353,
@@ -6000,8 +6046,8 @@
         }
       ],
       "probe": {
-        "status_code": 206,
-        "method": "get_range",
+        "status_code": 200,
+        "method": "head",
         "etag": null,
         "last_modified": "Thu, 09 Jul 2026 11:40:24 GMT",
         "content_length": 4369385,
@@ -6218,9 +6264,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"d24a8-662f97b0c8658\"",
-        "last_modified": "Sat, 19 Dec 2026 09:45:11 GMT",
-        "content_length": 861352,
+        "etag": "\"d254d-6636716bf020f\"",
+        "last_modified": "Thu, 24 Dec 2026 20:31:14 GMT",
+        "content_length": 861517,
         "content_type": "application/zip",
         "final_url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ANAGRAFICHE.zip",
         "error": null,
@@ -6272,9 +6318,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"d24a8-662f97b0c8658\"",
-        "last_modified": "Sat, 19 Dec 2026 09:45:11 GMT",
-        "content_length": 861352,
+        "etag": "\"d254d-6636716bf020f\"",
+        "last_modified": "Thu, 24 Dec 2026 20:31:14 GMT",
+        "content_length": 861517,
         "content_type": "application/zip",
         "final_url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ANAGRAFICHE.zip",
         "error": null,
@@ -6296,9 +6342,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"24a3193-662f97b131220\"",
-        "last_modified": "Sat, 19 Dec 2026 09:45:11 GMT",
-        "content_length": 38416787,
+        "etag": "\"26057dd-6636716c65cde\"",
+        "last_modified": "Thu, 24 Dec 2026 20:31:15 GMT",
+        "content_length": 39868381,
         "content_type": "application/zip",
         "final_url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ENTRATE.2026.zip",
         "error": null,
@@ -6320,9 +6366,9 @@
       "probe": {
         "status_code": 200,
         "method": "head",
-        "etag": "\"4ab89c4-662f97b1aa788\"",
-        "last_modified": "Sat, 19 Dec 2026 09:45:11 GMT",
-        "content_length": 78350788,
+        "etag": "\"4d0aed3-6636716cf2eae\"",
+        "last_modified": "Thu, 24 Dec 2026 20:31:15 GMT",
+        "content_length": 80785107,
         "content_type": "application/zip",
         "final_url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_USCITE.2026.zip",
         "error": null,

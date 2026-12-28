@@ -21,9 +21,11 @@ Niente download del contenuto; senza validatori non si deduce un cambio.
 Scope: i dataset presenti in ACB ``topic_index`` (non tutti i ``dataset.yml``
 del workspace) e, per gli URL con ``{year}`` o ``url_suffix_by_year``,
 soltanto l'anno più recente di ``dataset.years``. La regola
-``url_suffix_by_year`` replica ``toolkit.raw._fetch_utils._format_args``.
-I config sono letti dal workspace locale (``--workspace-root``): il backend
-GitHub per la CI è un passo successivo.
+``url_suffix_by_year`` segue ``toolkit.raw._fetch_utils._format_args`` per il
+suffisso; se l'anno più recente non è nella mappa il target resta
+``unresolved`` invece di probeare la base URL. I config sono letti dal
+workspace locale (``--workspace-root``): il backend GitHub per la CI è un
+passo successivo.
 """
 
 from __future__ import annotations
@@ -221,19 +223,22 @@ def _resolve_source_url(
 ) -> tuple[str | None, str | None]:
     """Come il toolkit: ``url`` (+ ``{year}``) più ``url_suffix_by_year[anno]``.
 
-    Regola di ``toolkit.raw._fetch_utils._format_args``: il suffisso dell'anno
-    va accodato all'URL; se manca per quell'anno il suffisso è vuoto. Senza un
-    anno non si può scegliere il suffisso: meglio ``unresolved`` che probeare
-    la base URL sbagliata (404 garantito su questi portali).
+    Il suffisso dell'anno va accodato all'URL. Se la mappa esiste ma non ha una
+    voce per l'anno più recente, il target resta ``unresolved``: il probe non
+    deve misurare la base URL come se fosse il file dell'anno. Senza un anno
+    non si può scegliere il suffisso: anche in quel caso ``unresolved``.
     """
     suffix_map = args.get("url_suffix_by_year")
-    if isinstance(suffix_map, dict) and latest_year is None:
-        return None, "no_year_for_url_suffix"
+    if isinstance(suffix_map, dict):
+        if latest_year is None:
+            return None, "no_year_for_url_suffix"
+        if latest_year not in suffix_map:
+            return None, f"no_suffix_for_year:{latest_year}"
     resolved, reason = _resolve_url_template(template, latest_year)
     if resolved is None:
         return None, reason
     if isinstance(suffix_map, dict):
-        suffix = suffix_map.get(latest_year, "")
+        suffix = suffix_map[latest_year]
         if isinstance(suffix, str):
             resolved += suffix
     return resolved, None
@@ -272,7 +277,7 @@ def resolve_targets(
         latest_year = _latest_year(raw_cfg)
         raw_sources = (raw_cfg.get("raw") or {}).get("sources") or []
         url_refs: list[tuple[str, str | None, str | None]] = []
-        seen_refs: set[tuple[str, str]] = set()
+        seen_refs: set[tuple[str, ...]] = set()
         for source in raw_sources if isinstance(raw_sources, list) else []:
             if not isinstance(source, dict):
                 continue
@@ -283,14 +288,20 @@ def resolve_targets(
                 if ref.get("kind") != "url":
                     continue
                 template = str(ref.get("id") or "")
-                ref_key = (stype, template)
-                if not template or ref_key in seen_refs:
+                if not template:
                     continue
-                seen_refs.add(ref_key)
                 if stype in ("http_file", "http_post_file"):
                     resolved, reason = _resolve_source_url(template, args, latest_year)
                 else:
                     resolved, reason = _resolve_url_template(template, latest_year)
+                ref_key = (
+                    ("url", resolved)
+                    if resolved is not None
+                    else ("unresolved", template, reason or "")
+                )
+                if ref_key in seen_refs:
+                    continue
+                seen_refs.add(ref_key)
                 url_refs.append((template, resolved, reason))
         if not url_refs:
             stats["no_url_refs"] += 1
