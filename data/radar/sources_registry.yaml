@@ -1183,10 +1183,17 @@ ecb:
   protocol: sdmx
   observation_mode: catalog-watch
   base_url: https://data-api.ecb.europa.eu/service/dataflow/all/all/latest
+  license:
+    id: ecb-statistics-reuse
+    title: Policy regarding the reuse of ESCB statistics (citazione fonte, nessuna modifica)
+    url: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html
+    attribution: 'Source: ECB statistics.'
   verdict: go
   note: 'Catalogo SDMX della Banca Centrale Europea (data-api.ecb.europa.eu). 4
-    dataflow usati da sistema-bancario (BLS, BSI, CBD2, MIR). Licenza da verificare:
-    unknown.'
+    dataflow usati da sistema-bancario (BLS, BSI, CBD2, MIR). Riuso gratuito
+    delle statistiche ESCB con citazione della fonte e senza modifiche (policy
+    ESCB, non licenza Creative Commons); il contenuto editoriale del sito è
+    soggetto a disclaimer/copyright BCE.'
 normattiva:
   name: Normattiva — Banca dati normativa
   publisher: normattiva
@@ -1344,3 +1351,191 @@ siope:
   note: 'SIOPE (Sistema Informativo delle Operazioni degli Enti Pubblici): la homepage
     riporta solo «Copyright 2015 Siope - Banca d''Italia», senza pagina di licenza
     o termini di riuso; i file open sono sotto /documenti/siope2/open/last/. unknown.'
+ec_ameco:
+  name: Commissione europea — AMECO (DG ECFIN)
+  publisher: commissione_europea
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database_en
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://commission.europa.eu/legal-notice_en
+    attribution: 'Fonte: Commissione europea — AMECO database'
+  verdict: go
+  note: 'AMECO, banca dati macroeconomica annuale della DG ECFIN. La pagina
+    ufficiale dichiara i dati disponibili gratuitamente; il legal notice della
+    Commissione (linkato nel footer) dichiara i contenuti UE su commission.europa.eu
+    in CC BY 4.0 salvo diversa indicazione. Il dataset ameco legge ameco0_csv.zip
+    (URL ufficiale ec.europa.eu/economy_finance/db_indicators/ameco/documents/).'
+fts:
+  name: Commissione europea — Financial Transparency System (FTS)
+  publisher: commissione_europea
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://ec.europa.eu/budget/financial-transparency-system/
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://commission.europa.eu/legal-notice_en
+    attribution: 'Fonte: Commissione europea — Financial Transparency System (FTS)'
+  verdict: go
+  note: 'FTS: beneficiari dei fondi del bilancio UE gestiti direttamente dalla
+    Commissione europea. Il sito ufficiale (ec.europa.eu/budget/financial-transparency-system)
+    linka il legal notice della Commissione (contenuti UE CC BY 4.0 salvo diversa
+    indicazione). I dataset annuali sono XLSX su .../download/{year}_FTS_dataset_en.xlsx.
+    La scheda data.europa.eu del catalogo DG BUDG non riporta licenza: non usata
+    come fonte di licenza.'
+ted:
+  name: TED — Tenders Electronic Daily (bandi UE)
+  publisher: ufficio_pubblicazioni_ue
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://ted.europa.eu/en/
+  license:
+    id: eu-reuse-2011-833
+    title: Riuso dei documenti UE con citazione della fonte (Decisione 2011/833/UE)
+    url: https://ted.europa.eu/en/legal-notice
+    attribution: 'Fonte: TED — Tenders Electronic Daily, Supplemento alla Gazzetta ufficiale dell''Unione europea'
+  verdict: go
+  note: 'TED, gestito dall''Ufficio delle pubblicazioni dell''UE. Il legal notice
+    di TED dichiara che gli avvisi di appalto pubblicati nel Supplemento alla
+    Gazzetta ufficiale UE possono essere riutilizzati liberamente, anche commercialmente,
+    ai sensi della Decisione 2011/833/UE; il contenuto editoriale del sito è CC BY
+    4.0. Il dataset ted_contract_notices legge gli ZIP su data.europa.eu/api/hub/store/data/.
+    Il sito TED risponde 202 a GET senza browser (probe GREEN).'
+istat_demo:
+  name: ISTAT — Demo (demografia in cifre)
+  publisher: istat
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://demo.istat.it/
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://www.istat.it/it/note-legali
+  verdict: go
+  note: 'Portale ISTAT Demo (proiezioni demografiche, bilancio della popolazione).
+    Il footer della pagina linka «Note legali» alle Note legali Istat, che dichiarano
+    CC BY 4.0 salvo diversa indicazione. Il dataset istat_proiezioni_demografiche
+    legge lo ZIP ufficiale su demo.istat.it.'
+istat_situas:
+  name: ISTAT — SITUAS (Sistema Informativo Territoriale)
+  publisher: istat
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://situas.istat.it/web/
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://www.istat.it/it/note-legali
+  verdict: go
+  note: 'SITUAS, report territoriali Istat (usati dai dataset istat_elenco_comuni
+    e comuni_master). L''app su situas.istat.it/web/ ha nel footer «Note legali»
+    il link alle Note legali Istat (CC BY 4.0 salvo diversa indicazione). I dati
+    sono scaricati via opensituas (licenza MIT del software, non dei dati);
+    l''endpoint situas-servizi.istat.it risponde 403 ai client non browser.'
+istat_excel:
+  name: ISTAT — Tavole Excel (portale Istat)
+  publisher: istat
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://www.istat.it/
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://www.istat.it/it/note-legali
+  verdict: go
+  note: 'source_id legacy «istat_excel» (metodo di accesso, non un portale):
+    il dataset istat_non_profit_2023 deriva da Tavole_nonprofit_2023.xlsx (fogli
+    1, 2, 22) pubblicato da Istat nel comunicato «Struttura e profili del settore
+    non profit – Anno 2023» (www.istat.it/wp-content/uploads/2025/10/Tavole_nonprofit_2023.xlsx).
+    Le Note legali Istat dichiarano CC BY 4.0 salvo diversa indicazione.'
+senato_akn:
+  name: Senato della Repubblica — Akoma Ntoso Bulk Data
+  publisher: senato
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://github.com/SenatoDellaRepubblica/AkomaNtosoBulkData
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://github.com/SenatoDellaRepubblica/AkomaNtosoBulkData/blob/master/LICENSE.MD
+  verdict: go
+  note: 'Corpus Akoma Ntoso del Senato (repo GitHub upstream, clonato via git).
+    LICENSE.MD upstream e licenza GitHub: CC BY 4.0. Il README e project.yml del
+    repo locale senato-akn citano ancora CC BY 3.0 (licenza di dati.senato.it):
+    da riconciliare. I dataset local_file derivano da questo corpus.'
+eba:
+  name: European Bank Regulatory Data (repo terzo ericc001, dati EBA)
+  publisher: terzi
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://github.com/ericc001/european-bank-regulatory-data
+  verdict: go
+  note: 'ATTENZIONE: il source_id eba è fuorviante. Il dataset eba_panel legge
+    dataset.parquet dal repo GitHub terzo ericc001/european-bank-regulatory-data
+    (rielaborazione dei dati EBA Transparency Exercise), pubblicato anche su Zenodo
+    (DOI 10.5281/zenodo.19109425). Né il repo GitHub né il record Zenodo dichiarano
+    una licenza: unknown.'
+ispra_indicatori:
+  name: ISPRA — Indicatori ambientali
+  publisher: ispra
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://indicatoriambientali.isprambiente.it/
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://indicatoriambientali.isprambiente.it/it/energia/emissioni-di-gas-serra-da-processi-energetici-settore-economico
+  verdict: go
+  note: 'Portale ISPRA Indicatori ambientali: il footer dichiara che i dati e
+    le informazioni del portale, dove non diversamente specificato, sono forniti
+    con licenza CC BY 4.0. Usato dal dataset ispra_emissioni_ghg (ex source_id
+    ispra).'
+ispra_snpa:
+  name: SNPA — Sistema Nazionale per la Protezione dell'Ambiente
+  publisher: ispra
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://www.snpambiente.it/
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://www.snpambiente.it/wp-content/uploads/2026/10/Rapporto_consumo_suolo_2026.pdf
+    attribution: 'Fonte: SNPA — Consumo di suolo, ecosistemi urbani e stato del territorio. Edizione 2026'
+  verdict: go
+  note: 'Portale SNPA. Il sito non dichiara una licenza generale (solo privacy);
+    la licenza dei dati usati dal Lab (Report SNPA 50/2026 «Consumo di suolo,
+    ecosistemi urbani e stato del territorio»: p. 5 «Dati e cartografia (in licenza
+    CC BY 4.0 IT)», p. 37 cartografia e indicatori derivati CC BY 4.0 IT) è
+    dichiarata nel PDF del report. Usato dal dataset ispra_consumo_suolo (ex
+    source_id ispra).'
+ispra_idrogeo:
+  name: ISPRA — IdroGEO (inventario IFFI)
+  publisher: ispra
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://idrogeo.isprambiente.it/
+  license:
+    id: cc-by-sa-4.0
+    title: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+    url: https://www.progettoiffi.isprambiente.it/?page_id=68
+    attribution: 'Fonte: ISPRA – Regione/Provincia Autonoma. Inventario dei Fenomeni Franosi in Italia – IFFI. idrogeo.isprambiente.it'
+  verdict: go
+  note: 'Piattaforma IdroGEO e API IFFI (idrogeo.isprambiente.it/api, sorgente
+    del dataset ispra_iffi, ex source_id ispra). I dati IFFI sono distribuiti
+    con licenza CC BY-SA 4.0: lo dichiarano i documenti «Licenza e condizioni
+    d''uso» ospitati su idrogeo (es. Regione Campania) e i termini di progettoiffi.
+    L''openAPI dell''API cita AGPL-3.0 solo per il software.'

@@ -99,6 +99,14 @@ _LICENSES: dict[str, License] = {
         title="Riuso dei documenti UE con citazione della fonte (Decisione 2011/833/UE)",
         url="https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
     ),
+    "ecb-statistics-reuse": License(
+        id="ecb-statistics-reuse",
+        title=("Policy regarding the reuse of ESCB statistics (citazione fonte, nessuna modifica)"),
+        url=(
+            "https://www.ecb.europa.eu/stats/ecb_statistics/"
+            "governance_and_quality_framework/html/usage_policy.en.html"
+        ),
+    ),
 }
 
 
