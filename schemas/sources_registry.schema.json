@@ -57,7 +57,20 @@
         "license": {"$ref": "#/$defs/license"},
         "probe": {
           "type": "object",
-          "description": "Override del probe (method/path/json/expect) per fonti che non rispondono a un GET."
+          "description": "Override del probe (method/path/json/expect) per fonti che non rispondono a un GET o la cui pagina non basta a confermare i dati.",
+          "properties": {
+            "resources": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "string", "pattern": "^https?://"},
+              "description": "File dati da verificare con HEAD dopo la pagina: se uno manca o risponde HTML, la fonte è YELLOW."
+            },
+            "unreachable_note": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Contesto aggiunto quando il controllo non riceve risposta: lo stato è YELLOW, non RED."
+            }
+          }
         }
       }
     }

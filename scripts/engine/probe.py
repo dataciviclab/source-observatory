@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from typing import Any, Literal
+from urllib.parse import urlsplit
 
 import requests
 from lab_connectors.discovery.classify import is_sdmx_url
@@ -194,6 +195,35 @@ def _probe_once(
     return _probe_from_http_result(base_url, result)
 
 
+def _check_resources(client: HttpClient, resources: list[str], page: ProbeResult) -> ProbeResult:
+    """Verifica i file dati dietro una pagina raggiungibile, con sole HEAD.
+
+    Un 200 sulla pagina non prova che i dati siano disponibili: il file può
+    mancare o il WAF può rispondere 200 con una pagina HTML di blocco. Mai GET:
+    i file possono pesare GB e alcuni server ignorano ``Range``.
+    """
+    problems: list[str] = []
+    for url in resources:
+        name = next((p for p in urlsplit(url).path.split("/") if "." in p), url)
+        response = getattr(client.head(url, allow_redirects=True), "response", None)
+        if response is None:
+            problems.append(f"{name}: nessuna risposta")
+            continue
+        content_type = (response.headers.get("content-type") or "").lower()
+        if not 200 <= response.status_code < 300:
+            problems.append(f"{name}: HTTP {response.status_code}")
+        elif "text/html" in content_type:
+            problems.append(f"{name}: HTML al posto del file")
+    if problems:
+        page.status = "YELLOW"
+        detail = "; ".join(problems)
+        page.note = (
+            f"Pagina raggiungibile, dati non confermati "
+            f"({len(resources) - len(problems)}/{len(resources)} file): {detail}"
+        )
+    return page
+
+
 def _probe_request(
     base_url: str,
     probe: dict[str, Any],
@@ -202,11 +232,16 @@ def _probe_request(
 ) -> ProbeResult:
     """Probe configurato per fonte (method/path/json/expect) via HttpClient.
 
-    Serve alle API che non rispondono a un GET (es. INPS ``getStrutturaOsservatorio``).
+    Serve alle API che non rispondono a un GET (es. INPS ``getStrutturaOsservatorio``)
+    e alle fonti in cui la pagina da sola non basta: ``resources`` elenca i file
+    dati da verificare con HEAD, ``unreachable_note`` spiega un'assenza di
+    risposta che dipende dalla rete del controllo (YELLOW, mai RED).
     """
     method = str(probe.get("method") or "GET").upper()
     path = str(probe.get("path") or "")
-    url = str(probe.get("url") or (base_url.rstrip("/") + "/" + path.lstrip("/")))
+    # Senza ``path`` si interroga ``base_url`` così com'è, senza slash aggiunto.
+    joined = base_url.rstrip("/") + "/" + path.lstrip("/") if path else base_url
+    url = str(probe.get("url") or joined)
     effective_timeout = int(probe.get("timeout") or timeout)
     headers = dict(probe.get("headers") or {})
     json_body = probe.get("json")
@@ -247,12 +282,21 @@ def _probe_request(
                 content_type=response.headers.get("content-type"),
                 final_url=str(response.url),
             )
-        return _build_probe_result(
+        page = _build_probe_result(
             url,
             response,
             ssl_failure=getattr(result, "ssl_fallback_used", None) or None,
         )
-    return _error_result(getattr(result, "err", None))
+        resources = probe.get("resources") or []
+        if resources and page.status == "GREEN":
+            return _check_resources(client, resources, page)
+        return page
+    failure = _error_result(getattr(result, "err", None))
+    unreachable_note = probe.get("unreachable_note")
+    if unreachable_note:
+        failure.status = "YELLOW"
+        failure.note = f"{failure.note}. {unreachable_note}"
+    return failure
 
 
 def probe_url(

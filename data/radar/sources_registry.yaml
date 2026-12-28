@@ -1285,3 +1285,36 @@ italiadomani:
     CC-BY-4.0. Da questa rete il fetch diretto risponde 403 Akamai: il probe radar
     può richiedere proxy/CI.'
   last_probed: '2026-12-28'
+opencup:
+  name: OpenCUP — Open Data
+  publisher: dipe
+  source_kind: catalog
+  protocol: html
+  observation_mode: radar-only
+  base_url: https://www.opencup.gov.it/portale/web/opencup/accesso-agli-open-data
+  probe:
+    expect_status: 200
+    expect_content_type: html
+    timeout: 30
+    resources:
+      - https://www.opencup.gov.it/portale/documents/21195/299152/OpendataProgetti.zip/7384382b-679a-0380-c750-ce40779b59d7
+      - https://www.opencup.gov.it/portale/documents/21195/299152/OpendataLocalizzazione.zip/ac230d13-23a0-5929-8778-d34c21c9a7a4
+      - https://www.opencup.gov.it/portale/documents/21195/299152/OpendataSoggetti.zip/411e1e80-bce0-d085-bb96-b8036deb590f
+      - https://www.opencup.gov.it/portale/documents/21195/299152/OpendataFontiCopertura.zip/229bb5a8-cb28-cb64-dfd8-44ebac4b3693
+    unreachable_note: 'Possibile blocco della rete del controllo (runner fuori Italia):
+      non prova che la fonte sia dismessa o che i dati manchino.'
+  verdict: go
+  license:
+    id: cc-by-4.0
+    title: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    url: https://www.opencup.gov.it/portale/web/opencup/licenza-cc-by
+  note: 'Anagrafe dei progetti di investimento pubblico (CUP), aggiornata ogni mese.
+    Usata da 4 dataset di opere-pubbliche con source_id opencup: opencup_progetti,
+    opencup_localizzazione, opencup_soggetti, opencup_fonti (op_cup_lab è un compose).
+    Il probe legge la pagina open data e verifica i 4 ZIP con HEAD: mai GET sui file,
+    il server ignora Range e Progetti pesa 2,25 GB. Radar-only: il 2026-12-28 il collector
+    html ha letto la pagina da una rete italiana (10 file), ma i runner GitHub vanno
+    in timeout, anche con proxy; il blocco degli IP esteri è un''ipotesi non confermata
+    dal gestore. Gli URL dei file non cambiano a ogni aggiornamento: il catalogo segnalerebbe
+    file aggiunti o rimossi, non i dati nuovi. Da valutare catalog-watch quando i
+    runner raggiungono il portale.'
