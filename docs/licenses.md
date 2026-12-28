@@ -86,8 +86,8 @@ Note specifiche:
   comunicato Istat «Struttura e profili del settore non profit – Anno 2023».
 - **`senato_akn`**: il repo upstream
   `SenatoDellaRepubblica/AkomaNtosoBulkData` ha `LICENSE.MD` e licenza GitHub
-  CC BY 4.0; il README e `project.yml` del repo locale `senato-akn` citano
-  ancora CC BY 3.0 (dati.senato.it) e vanno riconciliati.
+  CC BY 4.0; il README e `project.yml` del repo locale `senato-akn` sono
+  allineati a CC BY 4.0 (`senato-akn#61`).
 - **`ispra_indicatori`, `ispra_snpa`, `ispra_idrogeo`** (ex `source_id` ACB
   `ispra`): licenza per portale. `indicatoriambientali.isprambiente.it` dichiara
   CC BY 4.0 nel footer; il Report SNPA 50/2026 dichiara CC BY 4.0 IT per dati e

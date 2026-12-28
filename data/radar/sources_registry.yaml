@@ -1471,8 +1471,8 @@ senato_akn:
   verdict: go
   note: 'Corpus Akoma Ntoso del Senato (repo GitHub upstream, clonato via git).
     LICENSE.MD upstream e licenza GitHub: CC BY 4.0. Il README e project.yml del
-    repo locale senato-akn citano ancora CC BY 3.0 (licenza di dati.senato.it):
-    da riconciliare. I dataset local_file derivano da questo corpus.'
+    repo locale senato-akn sono allineati a CC BY 4.0 (senato-akn#61). I dataset
+    local_file derivano da questo corpus.'
 eba:
   name: European Bank Regulatory Data (repo terzo ericc001, dati EBA)
   publisher: terzi
