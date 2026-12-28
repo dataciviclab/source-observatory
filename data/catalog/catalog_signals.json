@@ -1,24 +1,24 @@
 {
-  "captured_at": "2026-12-28T11:54:47+00:00",
-  "sources_checked": 50,
+  "captured_at": "2026-12-28T17:17:57+00:00",
+  "sources_checked": 52,
   "signals": [
     {
       "source": "aci",
       "protocol": "ckan",
       "signal_type": "missing_data",
       "result": "regressione",
-      "detail": "verdict=STALE; items=39",
-      "metric_value": 0,
-      "suggested_action": "refresh inventory"
+      "detail": "verdict=UNREACHABLE; items=39; probed=5; reachable=0.0%",
+      "metric_value": 5,
+      "suggested_action": "verify used items"
     },
     {
       "source": "adm_opendata",
       "protocol": "ckan",
-      "signal_type": "inventory change",
-      "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=45; probed=45; reachable=100.0%; readiness=9.8",
-      "metric_value": 45,
-      "suggested_action": "review inventory changes"
+      "signal_type": "missing_data",
+      "result": "regressione",
+      "detail": "verdict=STALE; items=45",
+      "metric_value": 0,
+      "suggested_action": "refresh inventory"
     },
     {
       "source": "agcm",
@@ -165,6 +165,15 @@
       "suggested_action": "refresh inventory"
     },
     {
+      "source": "ecb",
+      "protocol": "sdmx",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=STABLE; items=216; probed=191; reachable=100.0%",
+      "metric_value": 191,
+      "suggested_action": "nessuna"
+    },
+    {
       "source": "eligendo",
       "protocol": "html",
       "signal_type": "no signal",
@@ -175,11 +184,11 @@
     },
     {
       "source": "eurostat",
-      "protocol": "rest",
+      "protocol": "sdmx",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=HEALTH_ONLY",
-      "metric_value": 0,
+      "detail": "verdict=STABLE; items=8317; probed=6758; reachable=100.0%",
+      "metric_value": 6758,
       "suggested_action": "nessuna"
     },
     {
@@ -241,8 +250,8 @@
       "protocol": "sdmx",
       "signal_type": "inventory change",
       "result": "inventory change",
-      "detail": "verdict=INVENTORY_CHANGED; items=5099; probed=3702; reachable=0.0%",
-      "metric_value": 3702,
+      "detail": "verdict=INVENTORY_CHANGED; items=5105; probed=3708; reachable=0.0%",
+      "metric_value": 3708,
       "suggested_action": "review inventory changes"
     },
     {
@@ -385,8 +394,8 @@
       "protocol": "sdmx",
       "signal_type": "no signal",
       "result": "stabile",
-      "detail": "verdict=HEALTH_ONLY",
-      "metric_value": 0,
+      "detail": "verdict=STABLE; items=1576; probed=1539; reachable=100.0%",
+      "metric_value": 1539,
       "suggested_action": "nessuna"
     },
     {
@@ -415,6 +424,15 @@
       "detail": "verdict=INVENTORY_CHANGED; items=402; probed=145; reachable=1.4%; readiness=9.0",
       "metric_value": 145,
       "suggested_action": "review inventory changes"
+    },
+    {
+      "source": "opencup",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
     },
     {
       "source": "openga",

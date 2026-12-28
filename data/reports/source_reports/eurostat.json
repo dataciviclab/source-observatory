@@ -1,16 +1,16 @@
 {
   "source_id": "eurostat",
-  "generated_at": "2026-12-28T12:01:09+00:00",
+  "generated_at": "2026-12-28T17:25:28+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
     "source_id": "eurostat",
-    "protocol": "rest",
-    "base_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/",
-    "source_kind": "api",
-    "observation_mode": "radar-only",
+    "protocol": "sdmx",
+    "base_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/all/latest",
+    "source_kind": "catalog",
+    "observation_mode": "catalog-watch",
     "verdict": "go",
-    "note": "Statistiche UE, fuori dal perimetro italiano: aggiunta perché è la fonte più usata dai dataset del Lab (58). Riuso autorizzato con citazione della fonte (Decisione 2011/833/UE); i contenuti editoriali del sito sono CC BY 4.0. Probe sull'API JSON-stat: il dataflow SDMX completo pesa 38 MB e non è un health check.",
+    "note": "Statistiche UE, fuori dal perimetro italiano: fonte più usata dai dataset del Lab (58). Riuso autorizzato con citazione della fonte (Decisione 2011/833/UE). Catalog-watch sul catalogo SDMX ESTAT (dataflow, detail=allstubs).",
     "last_probed": "2026-12-28",
     "name": "Eurostat — Ufficio statistico dell'Unione europea"
   },
@@ -21,61 +21,102 @@
     "ssl_fallback": false
   },
   "inventory": {
-    "total_items": 0,
-    "active_items": 0,
+    "total_items": 8317,
+    "active_items": 8317,
     "stale_items": 0,
-    "method": null,
-    "captured_at": "2026-12-28T11:54:47+00:00",
-    "checked_at": null,
-    "freshness_basis": null,
+    "method": "dataflow_count",
+    "captured_at": "2026-12-28T17:17:57+00:00",
+    "checked_at": "2026-12-28T17:17:57+00:00",
+    "freshness_basis": "source",
     "baseline_value": null,
     "baseline_date": null,
+    "freshness_hours": 0.1,
     "delta": null,
     "delta_reason": "no_baseline",
-    "delta_pct": null
+    "delta_pct": null,
+    "formats": {
+      "SDMX": 8317
+    }
   },
   "source_check": {
-    "last_run": null,
-    "groups_total": null,
-    "groups_checked": 0,
-    "groups_probed": 0,
-    "groups_reachable": 0,
+    "last_run": "2026-12-28T17:25:28Z",
+    "groups_total": 6758,
+    "groups_checked": 6758,
+    "groups_probed": 6758,
+    "groups_reachable": 6758,
     "groups_unreachable": 0,
     "groups_not_checked": 0,
     "groups_blocked": 0,
     "groups_skipped": 0,
-    "groups_validatable": null,
-    "coverage_probed_pct": null,
-    "coverage_validatable_pct": null,
-    "coverage_status": "unknown_denominator",
+    "groups_validatable": 6758,
+    "coverage_probed_pct": 100.0,
+    "coverage_validatable_pct": 100.0,
+    "coverage_status": "full",
     "coverage_anomaly": null,
-    "coverage_pct": null,
-    "total_scored": 0,
-    "reachable": 0,
+    "coverage_pct": 100.0,
+    "total_scored": 6758,
+    "reachable": 6758,
     "csv_count": 0,
     "with_csv_schema": 0,
     "avg_readiness": null,
     "readiness_applicable": false,
     "readiness_basis": null,
-    "top_items": [],
+    "top_items": [
+      {
+        "name": "eurostat/3-month-interest-rate",
+        "score": 5.0,
+        "year_range": null,
+        "format": "SDMX",
+        "reachable": true
+      },
+      {
+        "name": "eurostat/3-month-rates-for-euro-area-countries-annual-data",
+        "score": 5.0,
+        "year_range": null,
+        "format": "SDMX",
+        "reachable": true
+      },
+      {
+        "name": "eurostat/3-month-rates-for-euro-area-countries-monthly-data",
+        "score": 5.0,
+        "year_range": null,
+        "format": "SDMX",
+        "reachable": true
+      },
+      {
+        "name": "eurostat/3-month-rates-for-euro-area-countries-quarterly-data",
+        "score": 5.0,
+        "year_range": null,
+        "format": "SDMX",
+        "reachable": true
+      },
+      {
+        "name": "eurostat/3d-printing-and-robotics-by-nace-rev-2-activity",
+        "score": 5.0,
+        "year_range": null,
+        "format": "SDMX",
+        "reachable": true
+      }
+    ],
     "not_checked_non_csv": 0,
     "blocked_items": 0,
     "validation_skipped": 0,
     "catalog_only": false,
-    "probeable_items": 0,
-    "reachability_pct": null,
+    "probeable_items": 6758,
+    "reachability_pct": 100.0,
     "formato_aperto": {
-      "score": 0.0,
+      "score": 5.0,
       "perc_aperto": 0.0,
-      "total": 0,
-      "fonte": "missing"
+      "perc_reachable": 100.0,
+      "total": 6758,
+      "fonte": "source_check"
     }
   },
   "operational_verdict": {
-    "label": "HEALTH_ONLY",
-    "score": "health_only",
+    "label": "STABLE",
+    "score": "stable",
     "triggers": [
-      "health_only"
+      "all_green"
     ],
     "next_action": null
   }

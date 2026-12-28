@@ -1,16 +1,16 @@
 {
   "source_id": "oecd",
-  "generated_at": "2026-12-28T12:01:09+00:00",
+  "generated_at": "2026-12-28T17:25:28+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
     "source_id": "oecd",
     "protocol": "sdmx",
-    "base_url": "https://sdmx.oecd.org/public/rest/dataflow/all",
+    "base_url": "https://sdmx.oecd.org/public/rest/dataflow/all/all/latest",
     "source_kind": "catalog",
-    "observation_mode": "radar-only",
+    "observation_mode": "catalog-watch",
     "verdict": "go",
-    "note": "Portale SDMX OECD: 1555 dataflow su 52 agenzie (misurato il 2026-12-05 con detail=allstubs, SDMX-ML 2.1). Radar-only: 12 dataset in oecd-benchmark (più 3 in mercati-italia ed esperimenti-locali) leggono dataflow mirati, non serve un inventario completo. Il collector sdmx compone la URL dati come /data/{flow}/ALL?format=TSV: OECD risponde 406 a format=TSV (verificato su SEEA_AEA_A e DSD_STES@DF_FINMARK, con e senza agenzia), quindi il distribution_url sarebbe inutilizzabile. Finché resta radar-only non si materializza; se lo si inventaria, serve un formato accettato (csvfilewithlabels → 200). Licenza da verificare: unknown.",
+    "note": "Portale SDMX OECD: 1555 dataflow su 52 agenzie (misurato il 2026-12-05 con detail=allstubs, SDMX-ML 2.1). Catalog-watch sul catalogo SDMX per tutti gli usi del Lab (12 dataset in oecd-benchmark, più 3 in mercati-italia ed esperimenti-locali). Il collector sdmx compone la URL dati come /data/{flow}/ALL?format=TSV: OECD risponde 406 a format=TSV (verificato su SEEA_AEA_A e DSD_STES@DF_FINMARK, con e senza agenzia), quindi il distribution_url resta inutilizzabile per un validate HTTP. Licenza da verificare: unknown.",
     "last_probed": "2026-12-28",
     "name": "OECD — SDMX"
   },
@@ -21,61 +21,102 @@
     "ssl_fallback": false
   },
   "inventory": {
-    "total_items": 0,
-    "active_items": 0,
+    "total_items": 1576,
+    "active_items": 1576,
     "stale_items": 0,
-    "method": null,
-    "captured_at": "2026-12-28T11:54:47+00:00",
-    "checked_at": null,
-    "freshness_basis": null,
+    "method": "dataflow_count",
+    "captured_at": "2026-12-28T17:17:57+00:00",
+    "checked_at": "2026-12-28T17:17:57+00:00",
+    "freshness_basis": "source",
     "baseline_value": null,
     "baseline_date": null,
+    "freshness_hours": 0.1,
     "delta": null,
     "delta_reason": "no_baseline",
-    "delta_pct": null
+    "delta_pct": null,
+    "formats": {
+      "SDMX": 1576
+    }
   },
   "source_check": {
-    "last_run": null,
-    "groups_total": null,
-    "groups_checked": 0,
-    "groups_probed": 0,
-    "groups_reachable": 0,
+    "last_run": "2026-12-28T17:25:28Z",
+    "groups_total": 1539,
+    "groups_checked": 1539,
+    "groups_probed": 1539,
+    "groups_reachable": 1539,
     "groups_unreachable": 0,
     "groups_not_checked": 0,
     "groups_blocked": 0,
     "groups_skipped": 0,
-    "groups_validatable": null,
-    "coverage_probed_pct": null,
-    "coverage_validatable_pct": null,
-    "coverage_status": "unknown_denominator",
+    "groups_validatable": 1539,
+    "coverage_probed_pct": 100.0,
+    "coverage_validatable_pct": 100.0,
+    "coverage_status": "full",
     "coverage_anomaly": null,
-    "coverage_pct": null,
-    "total_scored": 0,
-    "reachable": 0,
+    "coverage_pct": 100.0,
+    "total_scored": 1539,
+    "reachable": 1539,
     "csv_count": 0,
     "with_csv_schema": 0,
     "avg_readiness": null,
     "readiness_applicable": false,
     "readiness_basis": null,
-    "top_items": [],
+    "top_items": [
+      {
+        "name": "oecd/access-to-public-transport-fuas",
+        "score": 5.0,
+        "year_range": null,
+        "format": "SDMX",
+        "reachable": true
+      },
+      {
+        "name": "oecd/access-to-services-fuas",
+        "score": 5.0,
+        "year_range": null,
+        "format": "SDMX",
+        "reachable": true
+      },
+      {
+        "name": "oecd/access-to-social-protection",
+        "score": 5.0,
+        "year_range": null,
+        "format": "SDMX",
+        "reachable": true
+      },
+      {
+        "name": "oecd/accounting-and-reporting-for-the-fiscal-costs-of-natural-disasters",
+        "score": 5.0,
+        "year_range": null,
+        "format": "SDMX",
+        "reachable": true
+      },
+      {
+        "name": "oecd/actual-salaries-of-teachers-and-school-heads-full-dataset",
+        "score": 5.0,
+        "year_range": null,
+        "format": "SDMX",
+        "reachable": true
+      }
+    ],
     "not_checked_non_csv": 0,
     "blocked_items": 0,
     "validation_skipped": 0,
     "catalog_only": false,
-    "probeable_items": 0,
-    "reachability_pct": null,
+    "probeable_items": 1539,
+    "reachability_pct": 100.0,
     "formato_aperto": {
-      "score": 0.0,
+      "score": 5.0,
       "perc_aperto": 0.0,
-      "total": 0,
-      "fonte": "missing"
+      "perc_reachable": 100.0,
+      "total": 1539,
+      "fonte": "source_check"
     }
   },
   "operational_verdict": {
-    "label": "HEALTH_ONLY",
-    "score": "health_only",
+    "label": "STABLE",
+    "score": "stable",
     "triggers": [
-      "health_only"
+      "all_green"
     ],
     "next_action": null
   }

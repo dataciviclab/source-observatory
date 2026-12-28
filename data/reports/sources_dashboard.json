@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-28T12:01:09+00:00",
+  "generated_at": "2026-12-28T17:25:28+00:00",
   "report_version": 2,
-  "total_sources": 50,
+  "total_sources": 52,
   "summary": {
     "by_verdict": {
+      "UNREACHABLE": 3,
       "STALE": 4,
-      "INVENTORY_CHANGED": 10,
-      "HEALTH_ONLY": 21,
+      "INVENTORY_CHANGED": 9,
+      "HEALTH_ONLY": 20,
       "CATALOG_ONLY": 2,
-      "STABLE": 9,
+      "STABLE": 12,
       "NOT_PROBEABLE": 1,
-      "UNREACHABLE": 2,
       "DOWN": 1
     },
     "by_protocol": {
       "ckan": 19,
-      "html": 20,
+      "html": 21,
       "sparql": 4,
-      "rest": 5,
-      "sdmx": 2
+      "sdmx": 4,
+      "rest": 4
     },
-    "tot_inventory_items": 13244,
-    "tot_scored_items": 6179,
-    "tot_reachable": 994,
-    "tot_csv_count": 891
+    "tot_inventory_items": 23359,
+    "tot_scored_items": 14633,
+    "tot_reachable": 9437,
+    "tot_csv_count": 848
   },
   "sources": [
     {
@@ -39,6 +39,38 @@
       "license_status": "unknown",
       "radar": "GREEN",
       "inventory_items": 39,
+      "scored_items": 5,
+      "reachable": 0,
+      "csv_count": 2,
+      "avg_readiness": null,
+      "reachability_pct": 0.0,
+      "coverage_pct": 40.0,
+      "groups_total": 5,
+      "groups_probed": 2,
+      "coverage_probed_pct": 40.0,
+      "coverage_validatable_pct": 100.0,
+      "groups_validatable": 2,
+      "coverage_status": "partial",
+      "readiness_applicable": false,
+      "verdict": "UNREACHABLE",
+      "verdict_score": "unreachable",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
+      "freshness_hours": 0.1
+    },
+    {
+      "source_id": "adm_opendata",
+      "name": "ADM — Open Data",
+      "protocol": "ckan",
+      "base_url": "https://dati.gov.it/opendata/api/3/action/package_list?limit=1",
+      "portal_url": "https://dati.gov.it/opendata",
+      "license": null,
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "license_status": "unknown",
+      "radar": "GREEN",
+      "inventory_items": 45,
       "scored_items": 0,
       "reachable": 0,
       "csv_count": 0,
@@ -54,41 +86,9 @@
       "readiness_applicable": false,
       "verdict": "STALE",
       "verdict_score": "stale",
-      "last_inventory": "2026-12-22T17:42:15+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
-      "freshness_hours": 138.3
-    },
-    {
-      "source_id": "adm_opendata",
-      "name": "ADM — Open Data",
-      "protocol": "ckan",
-      "base_url": "https://dati.gov.it/opendata/api/3/action/package_list?limit=1",
-      "portal_url": "https://dati.gov.it/opendata",
-      "license": null,
-      "license_title": null,
-      "license_url": null,
-      "license_attribution": null,
-      "license_status": "unknown",
-      "radar": "GREEN",
-      "inventory_items": 45,
-      "scored_items": 45,
-      "reachable": 45,
-      "csv_count": 45,
-      "avg_readiness": 9.8,
-      "reachability_pct": 100.0,
-      "coverage_pct": 100.0,
-      "groups_total": 45,
-      "groups_probed": 45,
-      "coverage_probed_pct": 100.0,
-      "coverage_validatable_pct": 100.0,
-      "groups_validatable": 45,
-      "coverage_status": "full",
-      "readiness_applicable": true,
-      "verdict": "INVENTORY_CHANGED",
-      "verdict_score": "changed",
       "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
-      "freshness_hours": 0.1
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
+      "freshness_hours": 5.5
     },
     {
       "source_id": "agcm",
@@ -118,8 +118,8 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -151,7 +151,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -182,8 +182,8 @@
       "readiness_applicable": false,
       "verdict": "CATALOG_ONLY",
       "verdict_score": "catalog_only",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -214,8 +214,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -260,8 +260,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -293,7 +293,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -324,8 +324,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -357,7 +357,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -389,7 +389,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -421,7 +421,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -452,8 +452,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -484,8 +484,8 @@
       "readiness_applicable": false,
       "verdict": "NOT_PROBEABLE",
       "verdict_score": "not_probeable",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -516,8 +516,8 @@
       "readiness_applicable": false,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -549,7 +549,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -581,8 +581,8 @@
       "verdict": "STALE",
       "verdict_score": "stale",
       "last_inventory": "2026-12-06T09:39:04+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
-      "freshness_hours": 530.4
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
+      "freshness_hours": 535.8
     },
     {
       "source_id": "dati_senato",
@@ -613,8 +613,40 @@
       "verdict": "STALE",
       "verdict_score": "stale",
       "last_inventory": "2026-12-07T13:51:20+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
-      "freshness_hours": 502.2
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
+      "freshness_hours": 507.6
+    },
+    {
+      "source_id": "ecb",
+      "name": "Banca Centrale Europea — SDMX",
+      "protocol": "sdmx",
+      "base_url": "https://data-api.ecb.europa.eu/service/dataflow/all/all/latest",
+      "portal_url": "https://data-api.ecb.europa.eu/service/dataflow/all/all/latest",
+      "license": null,
+      "license_title": null,
+      "license_url": null,
+      "license_attribution": null,
+      "license_status": "unknown",
+      "radar": null,
+      "inventory_items": 216,
+      "scored_items": 191,
+      "reachable": 191,
+      "csv_count": 0,
+      "avg_readiness": null,
+      "reachability_pct": 100.0,
+      "coverage_pct": 100.0,
+      "groups_total": 191,
+      "groups_probed": 191,
+      "coverage_probed_pct": 100.0,
+      "coverage_validatable_pct": 100.0,
+      "groups_validatable": 191,
+      "coverage_status": "full",
+      "readiness_applicable": false,
+      "verdict": "STABLE",
+      "verdict_score": "stable",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "eligendo",
@@ -645,14 +677,14 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
       "source_id": "eurostat",
       "name": "Eurostat — Ufficio statistico dell'Unione europea",
-      "protocol": "rest",
-      "base_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/",
+      "protocol": "sdmx",
+      "base_url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/all/latest",
       "portal_url": "https://ec.europa.eu",
       "license": "eu-reuse-2011-833",
       "license_title": "Riuso dei documenti UE con citazione della fonte (Decisione 2011/833/UE)",
@@ -660,25 +692,25 @@
       "license_attribution": "Fonte: Eurostat, [dataset], [data di accesso]",
       "license_status": "declared",
       "radar": "GREEN",
-      "inventory_items": 0,
-      "scored_items": 0,
-      "reachable": 0,
+      "inventory_items": 8317,
+      "scored_items": 6758,
+      "reachable": 6758,
       "csv_count": 0,
       "avg_readiness": null,
-      "reachability_pct": null,
-      "coverage_pct": null,
-      "groups_total": null,
-      "groups_probed": 0,
-      "coverage_probed_pct": null,
-      "coverage_validatable_pct": null,
-      "groups_validatable": null,
-      "coverage_status": "unknown_denominator",
+      "reachability_pct": 100.0,
+      "coverage_pct": 100.0,
+      "groups_total": 6758,
+      "groups_probed": 6758,
+      "coverage_probed_pct": 100.0,
+      "coverage_validatable_pct": 100.0,
+      "groups_validatable": 6758,
+      "coverage_status": "full",
       "readiness_applicable": false,
-      "verdict": "HEALTH_ONLY",
-      "verdict_score": "health_only",
-      "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
-      "freshness_hours": null
+      "verdict": "STABLE",
+      "verdict_score": "stable",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "giustizia_statistiche",
@@ -708,8 +740,8 @@
       "readiness_applicable": false,
       "verdict": "CATALOG_ONLY",
       "verdict_score": "catalog_only",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -741,7 +773,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -772,8 +804,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -819,7 +851,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -850,8 +882,8 @@
       "readiness_applicable": false,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -883,7 +915,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -898,14 +930,14 @@
       "license_attribution": null,
       "license_status": "declared",
       "radar": "GREEN",
-      "inventory_items": 5099,
-      "scored_items": 3702,
+      "inventory_items": 5105,
+      "scored_items": 3708,
       "reachable": 0,
       "csv_count": 0,
       "avg_readiness": null,
       "reachability_pct": null,
       "coverage_pct": 0.0,
-      "groups_total": 3702,
+      "groups_total": 3708,
       "groups_probed": 0,
       "coverage_probed_pct": 0.0,
       "coverage_validatable_pct": null,
@@ -914,8 +946,8 @@
       "readiness_applicable": false,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -947,7 +979,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -978,8 +1010,8 @@
       "readiness_applicable": false,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1011,7 +1043,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -1043,7 +1075,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -1074,8 +1106,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1106,8 +1138,8 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1138,8 +1170,8 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1170,8 +1202,8 @@
       "readiness_applicable": false,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1217,7 +1249,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -1248,8 +1280,8 @@
       "readiness_applicable": true,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1281,7 +1313,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -1338,8 +1370,8 @@
       "readiness_applicable": false,
       "verdict": "UNREACHABLE",
       "verdict_score": "unreachable",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1370,8 +1402,8 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1402,8 +1434,8 @@
       "readiness_applicable": false,
       "verdict": "STABLE",
       "verdict_score": "stable",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1435,40 +1467,40 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
       "source_id": "oecd",
       "name": "OECD — SDMX",
       "protocol": "sdmx",
-      "base_url": "https://sdmx.oecd.org/public/rest/dataflow/all",
-      "portal_url": "https://sdmx.oecd.org/public/rest/dataflow/all",
+      "base_url": "https://sdmx.oecd.org/public/rest/dataflow/all/all/latest",
+      "portal_url": "https://sdmx.oecd.org/public/rest/dataflow/all/all/latest",
       "license": null,
       "license_title": null,
       "license_url": null,
       "license_attribution": null,
       "license_status": "unknown",
       "radar": "GREEN",
-      "inventory_items": 0,
-      "scored_items": 0,
-      "reachable": 0,
+      "inventory_items": 1576,
+      "scored_items": 1539,
+      "reachable": 1539,
       "csv_count": 0,
       "avg_readiness": null,
-      "reachability_pct": null,
-      "coverage_pct": null,
-      "groups_total": null,
-      "groups_probed": 0,
-      "coverage_probed_pct": null,
-      "coverage_validatable_pct": null,
-      "groups_validatable": null,
-      "coverage_status": "unknown_denominator",
+      "reachability_pct": 100.0,
+      "coverage_pct": 100.0,
+      "groups_total": 1539,
+      "groups_probed": 1539,
+      "coverage_probed_pct": 100.0,
+      "coverage_validatable_pct": 100.0,
+      "groups_validatable": 1539,
+      "coverage_status": "full",
       "readiness_applicable": false,
-      "verdict": "HEALTH_ONLY",
-      "verdict_score": "health_only",
-      "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
-      "freshness_hours": null
+      "verdict": "STABLE",
+      "verdict_score": "stable",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
+      "freshness_hours": 0.1
     },
     {
       "source_id": "openbdap",
@@ -1499,8 +1531,8 @@
       "verdict": "STALE",
       "verdict_score": "stale",
       "last_inventory": "2026-11-30T13:59:49+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
-      "freshness_hours": 670.0
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
+      "freshness_hours": 675.4
     },
     {
       "source_id": "opencivitas",
@@ -1530,8 +1562,8 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
     },
     {
@@ -1562,9 +1594,41 @@
       "readiness_applicable": true,
       "verdict": "INVENTORY_CHANGED",
       "verdict_score": "changed",
-      "last_inventory": "2026-12-28T11:54:47+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory": "2026-12-28T17:17:57+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": 0.1
+    },
+    {
+      "source_id": "opencup",
+      "name": "OpenCUP — Open Data",
+      "protocol": "html",
+      "base_url": "https://www.opencup.gov.it/portale/web/opencup/accesso-agli-open-data",
+      "portal_url": "https://www.opencup.gov.it/portale/web/opencup/accesso-agli-open-data",
+      "license": "cc-by-4.0",
+      "license_title": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://www.opencup.gov.it/portale/web/opencup/licenza-cc-by",
+      "license_attribution": null,
+      "license_status": "declared",
+      "radar": null,
+      "inventory_items": 0,
+      "scored_items": 0,
+      "reachable": 0,
+      "csv_count": 0,
+      "avg_readiness": null,
+      "reachability_pct": null,
+      "coverage_pct": null,
+      "groups_total": null,
+      "groups_probed": 0,
+      "coverage_probed_pct": null,
+      "coverage_validatable_pct": null,
+      "groups_validatable": null,
+      "coverage_status": "unknown_denominator",
+      "readiness_applicable": false,
+      "verdict": "HEALTH_ONLY",
+      "verdict_score": "health_only",
+      "last_inventory": null,
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
+      "freshness_hours": null
     },
     {
       "source_id": "openga",
@@ -1595,8 +1659,8 @@
       "verdict": "DOWN",
       "verdict_score": "down",
       "last_inventory": "2026-12-22T17:42:15+00:00",
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
-      "freshness_hours": 138.3
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
+      "freshness_hours": 143.7
     },
     {
       "source_id": "pagopa",
@@ -1627,7 +1691,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -1659,7 +1723,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     },
     {
@@ -1691,7 +1755,7 @@
       "verdict": "HEALTH_ONLY",
       "verdict_score": "health_only",
       "last_inventory": null,
-      "last_inventory_run": "2026-12-28T11:54:47+00:00",
+      "last_inventory_run": "2026-12-28T17:17:57+00:00",
       "freshness_hours": null
     }
   ]

@@ -1,27 +1,51 @@
 {
   "pipeline_version": 1,
-  "generated_at": "2026-12-28T12:01:07Z",
-  "total_groups": 6179,
-  "groups_total": 6179,
-  "reachable": 994,
-  "unreachable": 46,
-  "not_checked": 1278,
+  "generated_at": "2026-12-28T17:25:26Z",
+  "total_groups": 14633,
+  "groups_total": 14633,
+  "reachable": 9437,
+  "unreachable": 48,
+  "not_checked": 1281,
   "blocked": 83,
-  "skipped": 3778,
-  "csv_with_schema": 761,
-  "duration_seconds": 2229.8,
+  "skipped": 3784,
+  "csv_with_schema": 716,
+  "duration_seconds": 2607.1,
   "by_source": {
+    "eurostat": {
+      "total": 6758,
+      "reachable": 6758,
+      "csv": 0,
+      "unreachable": 0,
+      "not_checked": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "duration_seconds": 1.1,
+      "groups_total": 6758,
+      "avg_seconds_per_group": 0.0
+    },
     "istat_sdmx": {
-      "total": 3702,
+      "total": 3708,
       "reachable": 0,
       "csv": 0,
       "unreachable": 0,
       "not_checked": 0,
       "blocked": 0,
-      "skipped": 3702,
+      "skipped": 3708,
       "duration_seconds": 0.0,
-      "groups_total": 3702,
+      "groups_total": 3708,
       "avg_seconds_per_group": null
+    },
+    "oecd": {
+      "total": 1539,
+      "reachable": 1539,
+      "csv": 0,
+      "unreachable": 0,
+      "not_checked": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "duration_seconds": 0.4,
+      "groups_total": 1539,
+      "avg_seconds_per_group": 0.0
     },
     "agcm": {
       "total": 1086,
@@ -31,9 +55,9 @@
       "not_checked": 1081,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 6.6,
+      "duration_seconds": 15.4,
       "groups_total": 1086,
-      "avg_seconds_per_group": 0.006
+      "avg_seconds_per_group": 0.014
     },
     "openga": {
       "total": 405,
@@ -43,9 +67,21 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 714.1,
+      "duration_seconds": 854.5,
       "groups_total": 405,
-      "avg_seconds_per_group": 1.763
+      "avg_seconds_per_group": 2.11
+    },
+    "ecb": {
+      "total": 191,
+      "reachable": 191,
+      "csv": 0,
+      "unreachable": 0,
+      "not_checked": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "duration_seconds": 0.0,
+      "groups_total": 191,
+      "avg_seconds_per_group": 0.0
     },
     "opencoesione": {
       "total": 145,
@@ -55,9 +91,9 @@
       "not_checked": 143,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 2.2,
+      "duration_seconds": 2.3,
       "groups_total": 145,
-      "avg_seconds_per_group": 0.015
+      "avg_seconds_per_group": 0.016
     },
     "ispra_linked_data": {
       "total": 133,
@@ -67,9 +103,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 0.7,
+      "duration_seconds": 0.8,
       "groups_total": 133,
-      "avg_seconds_per_group": 0.005
+      "avg_seconds_per_group": 0.006
     },
     "noipa_sparql": {
       "total": 99,
@@ -79,9 +115,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 4.2,
+      "duration_seconds": 5.4,
       "groups_total": 99,
-      "avg_seconds_per_group": 0.042
+      "avg_seconds_per_group": 0.055
     },
     "opencivitas": {
       "total": 85,
@@ -91,9 +127,9 @@
       "not_checked": 25,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 380.8,
+      "duration_seconds": 469.8,
       "groups_total": 85,
-      "avg_seconds_per_group": 4.48
+      "avg_seconds_per_group": 5.527
     },
     "lavoro_opendata": {
       "total": 83,
@@ -103,9 +139,9 @@
       "not_checked": 0,
       "blocked": 83,
       "skipped": 0,
-      "duration_seconds": 47.6,
+      "duration_seconds": 61.9,
       "groups_total": 83,
-      "avg_seconds_per_group": 0.573
+      "avg_seconds_per_group": 0.746
     },
     "mit_opendata": {
       "total": 56,
@@ -115,9 +151,9 @@
       "not_checked": 10,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 17.2,
+      "duration_seconds": 12.4,
       "groups_total": 56,
-      "avg_seconds_per_group": 0.307
+      "avg_seconds_per_group": 0.221
     },
     "anac": {
       "total": 48,
@@ -127,21 +163,9 @@
       "not_checked": 1,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 74.9,
+      "duration_seconds": 94.7,
       "groups_total": 48,
-      "avg_seconds_per_group": 1.56
-    },
-    "adm_opendata": {
-      "total": 45,
-      "reachable": 45,
-      "csv": 45,
-      "unreachable": 0,
-      "not_checked": 0,
-      "blocked": 0,
-      "skipped": 0,
-      "duration_seconds": 41.0,
-      "groups_total": 45,
-      "avg_seconds_per_group": 0.911
+      "avg_seconds_per_group": 1.973
     },
     "mimit_rna": {
       "total": 44,
@@ -163,9 +187,9 @@
       "not_checked": 4,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 277.1,
+      "duration_seconds": 346.6,
       "groups_total": 44,
-      "avg_seconds_per_group": 6.298
+      "avg_seconds_per_group": 7.877
     },
     "art_opendata": {
       "total": 32,
@@ -175,9 +199,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 13.9,
+      "duration_seconds": 19.3,
       "groups_total": 32,
-      "avg_seconds_per_group": 0.434
+      "avg_seconds_per_group": 0.603
     },
     "aifa": {
       "total": 28,
@@ -187,9 +211,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 31.8,
+      "duration_seconds": 37.0,
       "groups_total": 28,
-      "avg_seconds_per_group": 1.136
+      "avg_seconds_per_group": 1.321
     },
     "mim_opendata": {
       "total": 28,
@@ -199,9 +223,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 140.8,
+      "duration_seconds": 172.3,
       "groups_total": 28,
-      "avg_seconds_per_group": 5.029
+      "avg_seconds_per_group": 6.154
     },
     "agid": {
       "total": 27,
@@ -223,9 +247,9 @@
       "not_checked": 3,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 18.9,
+      "duration_seconds": 24.7,
       "groups_total": 26,
-      "avg_seconds_per_group": 0.727
+      "avg_seconds_per_group": 0.95
     },
     "consip_open_data": {
       "total": 17,
@@ -235,9 +259,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 19.5,
+      "duration_seconds": 20.6,
       "groups_total": 17,
-      "avg_seconds_per_group": 1.147
+      "avg_seconds_per_group": 1.212
     },
     "mur_ustat": {
       "total": 17,
@@ -247,9 +271,9 @@
       "not_checked": 0,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 410.2,
+      "duration_seconds": 427.0,
       "groups_total": 17,
-      "avg_seconds_per_group": 24.129
+      "avg_seconds_per_group": 25.118
     },
     "mef_finanze": {
       "total": 11,
@@ -259,9 +283,9 @@
       "not_checked": 2,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 11.6,
+      "duration_seconds": 11.2,
       "groups_total": 11,
-      "avg_seconds_per_group": 1.055
+      "avg_seconds_per_group": 1.018
     },
     "inail_opendata": {
       "total": 7,
@@ -271,9 +295,21 @@
       "not_checked": 3,
       "blocked": 0,
       "skipped": 0,
-      "duration_seconds": 16.7,
+      "duration_seconds": 26.1,
       "groups_total": 7,
-      "avg_seconds_per_group": 2.386
+      "avg_seconds_per_group": 3.729
+    },
+    "aci": {
+      "total": 5,
+      "reachable": 0,
+      "csv": 0,
+      "unreachable": 2,
+      "not_checked": 3,
+      "blocked": 0,
+      "skipped": 0,
+      "duration_seconds": 3.6,
+      "groups_total": 5,
+      "avg_seconds_per_group": 0.72
     },
     "corte_costituzionale": {
       "total": 5,
