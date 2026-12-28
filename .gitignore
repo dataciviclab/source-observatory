@@ -22,6 +22,9 @@ Thumbs.db
 # Runtime monitor outputs
 data/monitor/reports/diff_summary.json
 
+# Referenced URLs: baseline versionato, change log operativo (finché senza consumer)
+data/referenced_urls/change_log.json
+
 # Local artifacts (parquet, reports)
 data/catalog_inventory/generated/
 data/portal_scout/*

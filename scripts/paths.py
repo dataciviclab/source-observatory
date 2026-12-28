@@ -33,5 +33,8 @@ CATALOG_SIGNALS_PATH = _REPO_ROOT / "data" / "catalog" / "catalog_signals.json"
 SOURCE_REPORTS_DIR = _REPO_ROOT / "data" / "reports" / "source_reports"
 DASHBOARD_PATH = _REPO_ROOT / "data" / "reports" / "sources_dashboard.json"
 
+# ── Referenced URLs (probe centralizzato dei dataset.yml) ────────────────────
+REFERENCED_URLS_DIR_PATH = _REPO_ROOT / "data" / "referenced_urls"
+
 # ── Schemas ───────────────────────────────────────────────────────────────────
 SCHEMA_DIR_PATH = _REPO_ROOT / "schemas"
