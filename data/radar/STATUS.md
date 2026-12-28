@@ -1,13 +1,13 @@
 # Stato Radar
 
-Ultimo run: 2026-12-27
+Ultimo run: 2026-12-28
 
 ## Sommario
 
 - Fonti controllate: 50
 - GREEN: 45
-- YELLOW: 3
-- RED: 2
+- YELLOW: 4
+- RED: 1
 
 ## Tipi sorgente
 
@@ -37,10 +37,10 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | openbdap | catalog | ckan | catalog-watch | YELLOW | 200 |
 | inail_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
 | mim_opendata | catalog | html | catalog-watch | GREEN | 200 |
-| dati_camera | catalog | sparql | catalog-watch | RED | 503 |
+| dati_camera | catalog | sparql | catalog-watch | YELLOW | 404 |
 | dati_senato | catalog | sparql | catalog-watch | GREEN | 200 |
 | ispra_linked_data | catalog | sparql | catalog-watch | GREEN | 200 |
-| consip_open_data | catalog | ckan | catalog-watch | RED | 503 |
+| consip_open_data | catalog | ckan | catalog-watch | GREEN | 200 |
 | lavoro_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
 | mur_ustat | catalog | ckan | catalog-watch | GREEN | 200 |
 | opencoesione | catalog | html | catalog-watch | GREEN | 200 |
@@ -53,7 +53,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | dait | catalog | html | radar-only | GREEN | 200 |
 | eligendo | catalog | html | radar-only | GREEN | 200 |
 | mit_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
-| openga | catalog | ckan | catalog-watch | GREEN | 200 |
+| openga | catalog | ckan | catalog-watch | RED | 502 |
 | giustizia_statistiche | catalog | html | catalog-watch | GREEN | 200 |
 | corte_costituzionale | catalog | html | catalog-watch | GREEN | 200 |
 | terna_opendata | catalog | rest | radar-only | GREEN | 200 |
@@ -85,7 +85,8 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 ## Note
 
 - `openbdap`: HTTP 200 | content-type: text/html | url finale: https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_list?limit=1 | CKAN API returned non-JSON content
-- `dati_camera`: HTTP 503 | content-type: text/plain; charset=utf-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
-- `consip_open_data`: HTTP 503 | url finale: https://dati.consip.it/api/3/action/package_list?limit=1 | Catalogo CKAN piccolo ma difendibile per catalog-watch. I source-check dataset-specifici hanno confermato che il catalogo contiene almeno due target primari e un support dataset utile per il filone Consip acquisti PA.
+- `dati_camera`: HTTP 404 | content-type: text/html; charset=utf-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
+- `openga`: HTTP 502 | content-type: text/html | url finale: https://openga.giustizia-amministrativa.it/api/3/action/package_list?limit=1 | Portale CKAN Giustizia Amministrativa — ~270 dataset su ricorsi TAR+CDS, sentenze, ordinanze, pareri. CC-BY 4.0. Aggiornamento mensile. Si incastra con civile_flussi (giustizia ordinaria).
+
 - `gse`: Retry timeout/connection: Timeout (ConnectTimeout)
 - `italiadomani`: HTTP 403 | content-type: text/html | url finale: https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html | Catalogo Open Data PNRR (ReGiS/Sogei): le pagine dei dataset dichiarano licenza CC-BY-4.0. Da questa rete il fetch diretto risponde 403 Akamai: il probe radar può richiedere proxy/CI.

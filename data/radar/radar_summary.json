@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-27T10:09:59.698833+00:00",
-  "probe_date": "2026-12-27",
+  "generated_at": "2026-12-28T11:16:36.301726+00:00",
+  "probe_date": "2026-12-28",
   "sources_total": 50,
   "status_counts": {
     "GREEN": 45,
-    "YELLOW": 3,
-    "RED": 2
+    "YELLOW": 4,
+    "RED": 1
   },
-  "persistent_red": 2,
+  "persistent_red": 0,
   "sources": [
     {
       "id": "istat_sdmx",
@@ -59,12 +59,11 @@
     },
     {
       "id": "dati_camera",
-      "status": "RED",
+      "status": "YELLOW",
       "protocol": "sparql",
-      "http_code": "503",
+      "http_code": "404",
       "note": null,
-      "ssl_fallback_used": false,
-      "red_streak": 14
+      "ssl_fallback_used": false
     },
     {
       "id": "dati_senato",
@@ -84,12 +83,11 @@
     },
     {
       "id": "consip_open_data",
-      "status": "RED",
+      "status": "GREEN",
       "protocol": "ckan",
-      "http_code": "503",
+      "http_code": "200",
       "note": null,
-      "ssl_fallback_used": false,
-      "red_streak": 3
+      "ssl_fallback_used": false
     },
     {
       "id": "lavoro_opendata",
@@ -189,9 +187,9 @@
     },
     {
       "id": "openga",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "ckan",
-      "http_code": "200",
+      "http_code": "502",
       "note": null,
       "ssl_fallback_used": false
     },
