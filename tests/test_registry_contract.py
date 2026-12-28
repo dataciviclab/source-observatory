@@ -185,8 +185,8 @@ def test_eurostat_is_registered_with_license() -> None:
     """La fonte più usata dal Lab deve essere monitorata e avere una licenza."""
     cfg = _registry()["eurostat"]
 
-    assert cfg["protocol"] == "rest"
-    assert cfg["observation_mode"] == "radar-only"
+    assert cfg["protocol"] == "sdmx"
+    assert cfg["observation_mode"] == "catalog-watch"
     assert cfg["license"]["id"]
 
 
