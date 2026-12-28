@@ -1162,15 +1162,10 @@ istat_dbnomics:
 eurostat:
   name: Eurostat — Ufficio statistico dell'Unione europea
   publisher: eurostat
-  source_kind: api
-  protocol: rest
-  observation_mode: radar-only
-  base_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/
-  probe:
-    path: nama_10_gdp?geo=IT&time=2023
-    expect_status: 200
-    expect_content_type: json
-    timeout: 30
+  source_kind: catalog
+  protocol: sdmx
+  observation_mode: catalog-watch
+  base_url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/all/latest
   license:
     id: eu-reuse-2011-833
     title: Riuso dei documenti UE con citazione della fonte (Decisione 2011/833/UE)
@@ -1178,10 +1173,20 @@ eurostat:
     attribution: 'Fonte: Eurostat, [dataset], [data di accesso]'
   last_probed: '2026-12-28'
   verdict: go
-  note: 'Statistiche UE, fuori dal perimetro italiano: aggiunta perché è la fonte
-    più usata dai dataset del Lab (58). Riuso autorizzato con citazione della fonte
-    (Decisione 2011/833/UE); i contenuti editoriali del sito sono CC BY 4.0. Probe
-    sull''API JSON-stat: il dataflow SDMX completo pesa 38 MB e non è un health check.'
+  note: 'Statistiche UE, fuori dal perimetro italiano: fonte più usata dai dataset
+    del Lab (58). Riuso autorizzato con citazione della fonte (Decisione 2011/833/UE).
+    Catalog-watch sul catalogo SDMX ESTAT (dataflow, detail=allstubs).'
+ecb:
+  name: Banca Centrale Europea — SDMX
+  publisher: ecb
+  source_kind: catalog
+  protocol: sdmx
+  observation_mode: catalog-watch
+  base_url: https://data-api.ecb.europa.eu/service/dataflow/all/all/latest
+  verdict: go
+  note: 'Catalogo SDMX della Banca Centrale Europea (data-api.ecb.europa.eu). 4
+    dataflow usati da sistema-bancario (BLS, BSI, CBD2, MIR). Licenza da verificare:
+    unknown.'
 normattiva:
   name: Normattiva — Banca dati normativa
   publisher: normattiva
@@ -1212,18 +1217,17 @@ oecd:
   publisher: oecd
   source_kind: catalog
   protocol: sdmx
-  observation_mode: radar-only
-  base_url: https://sdmx.oecd.org/public/rest/dataflow/all
+  observation_mode: catalog-watch
+  base_url: https://sdmx.oecd.org/public/rest/dataflow/all/all/latest
   last_probed: '2026-12-28'
   verdict: go
   note: 'Portale SDMX OECD: 1555 dataflow su 52 agenzie (misurato il 2026-12-05 con
-    detail=allstubs, SDMX-ML 2.1). Radar-only: 12 dataset in oecd-benchmark (più 3
-    in mercati-italia ed esperimenti-locali) leggono dataflow mirati, non serve un
-    inventario completo. Il collector sdmx compone la URL dati come /data/{flow}/ALL?format=TSV:
-    OECD risponde 406 a format=TSV (verificato su SEEA_AEA_A e DSD_STES@DF_FINMARK,
-    con e senza agenzia), quindi il distribution_url sarebbe inutilizzabile. Finché
-    resta radar-only non si materializza; se lo si inventaria, serve un formato accettato
-    (csvfilewithlabels → 200). Licenza da verificare: unknown.'
+    detail=allstubs, SDMX-ML 2.1). Catalog-watch sul catalogo SDMX per tutti gli usi
+    del Lab (12 dataset in oecd-benchmark, più 3 in mercati-italia ed esperimenti-locali).
+    Il collector sdmx compone la URL dati come /data/{flow}/ALL?format=TSV: OECD risponde
+    406 a format=TSV (verificato su SEEA_AEA_A e DSD_STES@DF_FINMARK, con e senza
+    agenzia), quindi il distribution_url resta inutilizzabile per un validate HTTP.
+    Licenza da verificare: unknown.'
 camcom_marche:
   name: Camera di Commercio delle Marche — Open Data
   publisher: camcom_marche
