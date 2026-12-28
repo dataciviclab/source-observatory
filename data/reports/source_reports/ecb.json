@@ -1,6 +1,6 @@
 {
   "source_id": "ecb",
-  "generated_at": "2026-12-28T17:25:28+00:00",
+  "generated_at": "2026-12-28T19:45:54+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -10,7 +10,7 @@
     "source_kind": "catalog",
     "observation_mode": "catalog-watch",
     "verdict": "go",
-    "note": "Catalogo SDMX della Banca Centrale Europea (data-api.ecb.europa.eu). 4 dataflow usati da sistema-bancario (BLS, BSI, CBD2, MIR). Licenza da verificare: unknown.",
+    "note": "Catalogo SDMX della Banca Centrale Europea (data-api.ecb.europa.eu). 4 dataflow usati da sistema-bancario (BLS, BSI, CBD2, MIR). Riuso gratuito delle statistiche ESCB con citazione della fonte e senza modifiche (policy ESCB, non licenza Creative Commons); il contenuto editoriale del sito è soggetto a disclaimer/copyright BCE.",
     "last_probed": null,
     "name": "Banca Centrale Europea — SDMX"
   },
@@ -19,8 +19,8 @@
     "active_items": 216,
     "stale_items": 0,
     "method": "dataflow_count",
-    "captured_at": "2026-12-28T17:17:57+00:00",
-    "checked_at": "2026-12-28T17:17:57+00:00",
+    "captured_at": "2026-12-28T19:37:43+00:00",
+    "checked_at": "2026-12-28T19:37:43+00:00",
     "freshness_basis": "source",
     "baseline_value": null,
     "baseline_date": null,
@@ -33,7 +33,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-28T17:25:28Z",
+    "last_run": "2026-12-28T19:45:54Z",
     "groups_total": 191,
     "groups_checked": 191,
     "groups_probed": 191,

@@ -1,0 +1,76 @@
+{
+  "source_id": "ted",
+  "generated_at": "2026-12-28T19:45:54+00:00",
+  "report_version": 1,
+  "timing": {},
+  "identity": {
+    "source_id": "ted",
+    "protocol": "html",
+    "base_url": "https://ted.europa.eu/en/",
+    "source_kind": "catalog",
+    "observation_mode": "radar-only",
+    "verdict": "go",
+    "note": "TED, gestito dall'Ufficio delle pubblicazioni dell'UE. Il legal notice di TED dichiara che gli avvisi di appalto pubblicati nel Supplemento alla Gazzetta ufficiale UE possono essere riutilizzati liberamente, anche commercialmente, ai sensi della Decisione 2011/833/UE; il contenuto editoriale del sito è CC BY 4.0. Il dataset ted_contract_notices legge gli ZIP su data.europa.eu/api/hub/store/data/. Il sito TED risponde 202 a GET senza browser (probe GREEN).",
+    "last_probed": null,
+    "name": "TED — Tenders Electronic Daily (bandi UE)"
+  },
+  "inventory": {
+    "total_items": 0,
+    "active_items": 0,
+    "stale_items": 0,
+    "method": null,
+    "captured_at": "2026-12-28T19:37:43+00:00",
+    "checked_at": null,
+    "freshness_basis": null,
+    "baseline_value": null,
+    "baseline_date": null,
+    "delta": null,
+    "delta_reason": "no_baseline",
+    "delta_pct": null
+  },
+  "source_check": {
+    "last_run": null,
+    "groups_total": null,
+    "groups_checked": 0,
+    "groups_probed": 0,
+    "groups_reachable": 0,
+    "groups_unreachable": 0,
+    "groups_not_checked": 0,
+    "groups_blocked": 0,
+    "groups_skipped": 0,
+    "groups_validatable": null,
+    "coverage_probed_pct": null,
+    "coverage_validatable_pct": null,
+    "coverage_status": "unknown_denominator",
+    "coverage_anomaly": null,
+    "coverage_pct": null,
+    "total_scored": 0,
+    "reachable": 0,
+    "csv_count": 0,
+    "with_csv_schema": 0,
+    "avg_readiness": null,
+    "readiness_applicable": false,
+    "readiness_basis": null,
+    "top_items": [],
+    "not_checked_non_csv": 0,
+    "blocked_items": 0,
+    "validation_skipped": 0,
+    "catalog_only": false,
+    "probeable_items": 0,
+    "reachability_pct": null,
+    "formato_aperto": {
+      "score": 0.0,
+      "perc_aperto": 0.0,
+      "total": 0,
+      "fonte": "missing"
+    }
+  },
+  "operational_verdict": {
+    "label": "HEALTH_ONLY",
+    "score": "health_only",
+    "triggers": [
+      "health_only"
+    ],
+    "next_action": null
+  }
+}

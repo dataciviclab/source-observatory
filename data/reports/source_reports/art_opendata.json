@@ -1,6 +1,6 @@
 {
   "source_id": "art_opendata",
-  "generated_at": "2026-12-28T17:25:28+00:00",
+  "generated_at": "2026-12-28T19:45:54+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -25,8 +25,8 @@
     "active_items": 32,
     "stale_items": 0,
     "method": "package_search",
-    "captured_at": "2026-12-28T17:17:57+00:00",
-    "checked_at": "2026-12-28T17:17:57+00:00",
+    "captured_at": "2026-12-28T19:37:43+00:00",
+    "checked_at": "2026-12-28T19:37:43+00:00",
     "freshness_basis": "source",
     "baseline_value": 32,
     "baseline_date": "2026-07-16",
@@ -39,7 +39,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-12-28T17:25:28Z",
+    "last_run": "2026-12-28T19:45:54Z",
     "groups_total": 32,
     "groups_checked": 32,
     "groups_probed": 32,

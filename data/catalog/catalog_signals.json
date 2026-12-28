@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-28T17:17:57+00:00",
-  "sources_checked": 52,
+  "captured_at": "2026-12-28T19:37:43+00:00",
+  "sources_checked": 65,
   "signals": [
     {
       "source": "aci",
@@ -14,11 +14,11 @@
     {
       "source": "adm_opendata",
       "protocol": "ckan",
-      "signal_type": "missing_data",
-      "result": "regressione",
-      "detail": "verdict=STALE; items=45",
-      "metric_value": 0,
-      "suggested_action": "refresh inventory"
+      "signal_type": "inventory change",
+      "result": "inventory change",
+      "detail": "verdict=INVENTORY_CHANGED; items=45; probed=45; reachable=100.0%; readiness=9.8",
+      "metric_value": 45,
+      "suggested_action": "review inventory changes"
     },
     {
       "source": "agcm",
@@ -120,6 +120,15 @@
       "suggested_action": "nessuna"
     },
     {
+      "source": "conto_annuale",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
       "source": "corte_costituzionale",
       "protocol": "html",
       "signal_type": "no signal",
@@ -165,6 +174,24 @@
       "suggested_action": "refresh inventory"
     },
     {
+      "source": "eba",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "ec_ameco",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
       "source": "ecb",
       "protocol": "sdmx",
       "signal_type": "no signal",
@@ -189,6 +216,15 @@
       "result": "stabile",
       "detail": "verdict=STABLE; items=8317; probed=6758; reachable=100.0%",
       "metric_value": 6758,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "fts",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
       "suggested_action": "nessuna"
     },
     {
@@ -228,6 +264,24 @@
       "suggested_action": "nessuna"
     },
     {
+      "source": "ispra_idrogeo",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "ispra_indicatori",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
       "source": "ispra_linked_data",
       "protocol": "sparql",
       "signal_type": "no signal",
@@ -237,8 +291,35 @@
       "suggested_action": "nessuna"
     },
     {
+      "source": "ispra_snpa",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
       "source": "istat_dbnomics",
       "protocol": "rest",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "istat_demo",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "istat_excel",
+      "protocol": "html",
       "signal_type": "no signal",
       "result": "stabile",
       "detail": "verdict=HEALTH_ONLY",
@@ -253,6 +334,15 @@
       "detail": "verdict=INVENTORY_CHANGED; items=5105; probed=3708; reachable=0.0%",
       "metric_value": 3708,
       "suggested_action": "review inventory changes"
+    },
+    {
+      "source": "istat_situas",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
     },
     {
       "source": "italiadomani",
@@ -446,6 +536,33 @@
     {
       "source": "pagopa",
       "protocol": "ckan",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "senato_akn",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "siope",
+      "protocol": "html",
+      "signal_type": "no signal",
+      "result": "stabile",
+      "detail": "verdict=HEALTH_ONLY",
+      "metric_value": 0,
+      "suggested_action": "nessuna"
+    },
+    {
+      "source": "ted",
+      "protocol": "html",
       "signal_type": "no signal",
       "result": "stabile",
       "detail": "verdict=HEALTH_ONLY",
