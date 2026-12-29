@@ -5,9 +5,9 @@ Ultimo run: 2026-12-29
 ## Sommario
 
 - Fonti controllate: 65
-- GREEN: 51
+- GREEN: 59
 - YELLOW: 5
-- RED: 9
+- RED: 1
 
 ## Tipi sorgente
 
@@ -32,7 +32,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | Fonte | Tipo | Protocollo | Modalita' | Stato | HTTP code |
 | --- | --- | --- | --- | --- | --- |
 | istat_sdmx | catalog | sdmx | catalog-watch | GREEN | 200 |
-| anac | catalog | ckan | catalog-watch | RED | - |
+| anac | catalog | ckan | catalog-watch | GREEN | 200 |
 | inps | api | rest | radar-only | GREEN | 200 |
 | openbdap | catalog | ckan | catalog-watch | YELLOW | 200 |
 | inail_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
@@ -42,16 +42,16 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | ispra_linked_data | catalog | sparql | catalog-watch | GREEN | 200 |
 | consip_open_data | catalog | ckan | catalog-watch | GREEN | 200 |
 | lavoro_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
-| mur_ustat | catalog | ckan | catalog-watch | YELLOW | - |
-| opencoesione | catalog | html | catalog-watch | RED | - |
+| mur_ustat | catalog | ckan | catalog-watch | GREEN | 200 |
+| opencoesione | catalog | html | catalog-watch | GREEN | 200 |
 | mef_dag | catalog | html | radar-only | GREEN | 200 |
-| mef_de | catalog | html | radar-only | RED | - |
+| mef_de | catalog | html | radar-only | GREEN | 200 |
 | mef_finanze | catalog | html | catalog-watch | GREEN | 200 |
-| mef_tesoro | catalog | html | catalog-watch | RED | - |
+| mef_tesoro | catalog | html | catalog-watch | GREEN | 200 |
 | opencivitas | catalog | html | catalog-watch | GREEN | 200 |
 | aifa | catalog | html | catalog-watch | GREEN | 200 |
-| dait | catalog | html | radar-only | RED | - |
-| eligendo | catalog | html | radar-only | RED | - |
+| dait | catalog | html | radar-only | GREEN | 200 |
+| eligendo | catalog | html | radar-only | GREEN | 200 |
 | mit_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
 | openga | catalog | ckan | catalog-watch | GREEN | 200 |
 | giustizia_statistiche | catalog | html | catalog-watch | GREEN | 200 |
@@ -59,7 +59,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | terna_opendata | catalog | rest | radar-only | GREEN | 200 |
 | ministero_interno | catalog | ckan | radar-only | GREEN | 200 |
 | agid | catalog | ckan | catalog-watch | GREEN | 200 |
-| noipa_sparql | catalog | sparql | catalog-watch | RED | - |
+| noipa_sparql | catalog | sparql | catalog-watch | GREEN | 200 |
 | mimit_rna | catalog | ckan | catalog-watch | GREEN | 200 |
 | ministero_turismo_opendata | catalog | ckan | radar-only | GREEN | 200 |
 | ministero_salute | catalog | ckan | catalog-watch | GREEN | 200 |
@@ -81,7 +81,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | camcom_marche | catalog | html | radar-only | GREEN | 200 |
 | cnel_archivio | catalog | html | radar-only | GREEN | 200 |
 | comune_bologna_opendata | catalog | html | radar-only | GREEN | 200 |
-| italiadomani | catalog | html | radar-only | RED | - |
+| italiadomani | catalog | html | radar-only | YELLOW | 403 |
 | opencup | catalog | html | radar-only | YELLOW | - |
 | conto_annuale | catalog | html | radar-only | GREEN | 200 |
 | siope | catalog | html | radar-only | GREEN | 200 |
@@ -99,17 +99,9 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 
 ## Note
 
-- `anac`: Connection error (ProxyError)
 - `openbdap`: HTTP 200 | content-type: text/html | url finale: https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_list?limit=1 | CKAN API returned non-JSON content
-- `dati_camera`: HTTP 503 | content-type: text/html; charset=UTF-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
-- `mur_ustat`: Retry timeout/connection: Timeout (ConnectTimeout)
-- `opencoesione`: Connection error (ProxyError)
-- `mef_de`: Connection error (ProxyError)
-- `mef_tesoro`: Connection error (ProxyError)
-- `dait`: Connection error (ProxyError)
-- `eligendo`: Connection error (ProxyError)
-- `noipa_sparql`: Connection error (ProxyError)
+- `dati_camera`: HTTP 503 | content-type: text/plain; charset=utf-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
 - `gse`: Retry timeout/connection: Timeout (ConnectTimeout)
-- `italiadomani`: Connection error (ProxyError)
+- `italiadomani`: HTTP 403 | content-type: text/html | url finale: https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html | Catalogo Open Data PNRR (ReGiS/Sogei): le pagine dei dataset dichiarano licenza CC-BY-4.0. Da questa rete il fetch diretto risponde 403 Akamai: il probe radar può richiedere proxy/CI.
 - `opencup`: Timeout (ConnectTimeout). Possibile blocco della rete del controllo (runner fuori Italia): non prova che la fonte sia dismessa o che i dati manchino.
-- `ispra_snpa`: Retry timeout/connection: Connection error (ConnectionError)
+- `ispra_snpa`: Retry timeout/connection: Timeout (ReadTimeout)
