@@ -52,7 +52,7 @@ def test_query_inventory_filters_and_orders(tmp_path, monkeypatch) -> None:
 
 
 def test_query_inventory_falls_back_to_local_when_remote_unreachable(tmp_path, monkeypatch) -> None:
-    """Parquet con auto backend, S3 non raggiungibile → fallback a locale."""
+    """Parquet con auto backend, GCS non raggiungibile → fallback a locale."""
     parquet_path = tmp_path / "validated_groups.parquet"
     _write_parquet(
         parquet_path,
@@ -62,7 +62,7 @@ def test_query_inventory_falls_back_to_local_when_remote_unreachable(tmp_path, m
 
     monkeypatch.setenv("SO_ARTIFACT_BACKEND", "auto")
     monkeypatch.setenv("CATALOG_INVENTORY_GCS_PREFIX", "gs://any-bucket")
-    monkeypatch.setattr(_artifact, "_probe_s3_parquet", lambda _: False)
+    monkeypatch.setattr(_artifact, "_probe_gcs_parquet", lambda _: False)
     monkeypatch.setattr(
         _artifact, "_local_artifact_timestamp", lambda _a: datetime.now(timezone.utc)
     )
@@ -75,7 +75,7 @@ def test_query_inventory_falls_back_to_local_when_remote_unreachable(tmp_path, m
 
 
 def test_resolved_parquet_gcs_direct_no_download(tmp_path, monkeypatch) -> None:
-    """Parquet artifact con GCS backend → S3 URI diretto, nessun download."""
+    """Parquet artifact con GCS backend → URL HTTPS diretto, nessun download."""
     validated_path = tmp_path / "validated.parquet"
     validated_path.write_text("dummy")
     monkeypatch.setattr(_artifact, "_VALIDATED_PARQUET", validated_path)
@@ -85,25 +85,36 @@ def test_resolved_parquet_gcs_direct_no_download(tmp_path, monkeypatch) -> None:
     artifact = _artifact._source_check_parquet()
     with _artifact._resolved_parquet(artifact) as (path, cache):
         assert cache["source"] == "gcs_direct"
-        assert str(path) == "s3://test-bucket/pipeline/validated.parquet"
-        assert "S3" in cache["note"]
+        assert str(path) == "https://storage.googleapis.com/test-bucket/pipeline/validated.parquet"
+        assert "HTTPS" in cache["note"]
 
 
-def test_gs_to_s3_conversion() -> None:
-    """_gs_to_s3 converte correttamente URI."""
-    assert _artifact._gs_to_s3("gs://bucket/key.parquet") == "s3://bucket/key.parquet"
-    assert (
-        _artifact._gs_to_s3("gs://dataciviclab-clean/source-check/check.parquet")
-        == "s3://dataciviclab-clean/source-check/check.parquet"
-    )
+def test_download_public_to_temp_uses_lc_download(tmp_path, monkeypatch) -> None:
+    """Il download JSON passa da lab_connectors.http.download con URL HTTPS pubblico."""
+    calls: dict[str, object] = {}
+
+    def fake_download(url: str, *, timeout: int = 60) -> bytes:
+        calls["url"] = url
+        calls["timeout"] = timeout
+        return b'{"ok": true}'
+
+    monkeypatch.setattr(_artifact, "download", fake_download)
+    out = tmp_path / "artifact.json"
+    _artifact._download_public_to_temp("gs://bucket/catalog_inventory_report.json", out)
+
+    assert calls == {
+        "url": "https://storage.googleapis.com/bucket/catalog_inventory_report.json",
+        "timeout": 120,
+    }
+    assert out.read_bytes() == b'{"ok": true}'
 
 
 def test_direct_cache_info() -> None:
-    """_direct_cache_info restituisce source gcs_direct con URI."""
-    info = _artifact._direct_cache_info("s3://bucket/test.parquet")
+    """_direct_cache_info restituisce source gcs_direct con URI HTTPS."""
+    info = _artifact._direct_cache_info("https://storage.googleapis.com/bucket/test.parquet")
     assert info["source"] == "gcs_direct"
-    assert info["uri"] == "s3://bucket/test.parquet"
-    assert "S3" in info["note"]
+    assert info["uri"] == "https://storage.googleapis.com/bucket/test.parquet"
+    assert "HTTPS" in info["note"]
 
 
 def test_inventory_status_summarizes_report(tmp_path, monkeypatch) -> None:
@@ -931,6 +942,28 @@ def _artifact_with_dummy(tmp_path, monkeypatch):
     return _artifact._source_check_parquet()
 
 
+def test_auto_gcs_only_when_local_missing(tmp_path, monkeypatch) -> None:
+    missing = tmp_path / "missing.parquet"
+    monkeypatch.setattr(_artifact, "_VALIDATED_PARQUET", missing)
+    monkeypatch.setattr(_artifact, "_CHECK_PARQUET", missing)
+    monkeypatch.setenv("SO_ARTIFACT_BACKEND", "auto")
+    monkeypatch.setenv("CATALOG_INVENTORY_GCS_PREFIX", "gs://test-bucket")
+    monkeypatch.setattr(
+        _artifact,
+        "_gcs_object_info",
+        lambda _uri: {"last_modified": "Mon, 01 Jan 2026 00:00:00 GMT"},
+    )
+    monkeypatch.setattr(_artifact, "_probe_gcs_parquet", lambda _uri: True)
+
+    artifact = _artifact._source_check_parquet()
+    with _artifact._resolved_parquet(artifact) as (path, cache):
+        assert (
+            str(path)
+            == "https://storage.googleapis.com/test-bucket/source-check/source_check_results.parquet"
+        )
+        assert cache["selected_reason"] == "gcs_only"
+
+
 def test_auto_prefers_gcs_when_local_is_older(tmp_path, monkeypatch) -> None:
     artifact = _artifact_with_dummy(tmp_path, monkeypatch)
     now = datetime.now(timezone.utc)
@@ -940,11 +973,11 @@ def test_auto_prefers_gcs_when_local_is_older(tmp_path, monkeypatch) -> None:
         "_gcs_object_info",
         lambda _uri: {"last_modified": now.strftime("%a, %d %b %Y %H:%M:%S GMT")},
     )
-    monkeypatch.setattr(_artifact, "_probe_s3_parquet", lambda _uri: True)
+    monkeypatch.setattr(_artifact, "_probe_gcs_parquet", lambda _uri: True)
     monkeypatch.setattr(_artifact, "_probe_local_parquet", lambda _p: True)
 
     with _artifact._resolved_parquet(artifact) as (path, cache):
-        assert str(path).startswith("s3://test-bucket/")
+        assert str(path).startswith("https://storage.googleapis.com/test-bucket/")
         assert cache["source"] == "gcs_direct"
         assert cache["selected_reason"] == "gcs_newer"
 

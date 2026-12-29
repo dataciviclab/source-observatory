@@ -1,11 +1,11 @@
 """Test delle funzioni pure per collector HTML (nessun HTTP).
 
-Il motore di estrazione link è in ``lab_connectors.discovery.links``.
+Il motore di estrazione link è in ``lab_connectors.discovery``.
 Qui testiamo l'orchestrazione SO e le deleghe.
 """
 
 import pytest
-from lab_connectors.discovery.links import DataLink
+from lab_connectors.discovery import DataLink
 
 from scripts.collectors.html import (
     _build_row,
@@ -198,7 +198,7 @@ def _dl(url: str, fmt: str = "CSV") -> DataLink:
     from urllib.parse import urlparse
 
     filename = urlparse(url).path.rsplit("/", 1)[-1].rsplit(".", 1)[0]
-    from lab_connectors.discovery.links import extract_prefix, extract_years
+    from lab_connectors.discovery import extract_prefix, extract_years
 
     return DataLink(
         url=url,
@@ -480,7 +480,7 @@ def test_scan_area_pages_records_page_stats(monkeypatch):
 
 def test_scan_area_pages_records_http_403_response(monkeypatch):
     """Un 403 reale (response presente, err=None) è un fetch fallito, non una pagina vuota."""
-    from lab_connectors.http.types import HttpResult
+    from lab_connectors.http import HttpResult
 
     from scripts.collectors.html import _scan_area_pages
 
