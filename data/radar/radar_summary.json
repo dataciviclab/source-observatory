@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T11:16:36.301726+00:00",
-  "probe_date": "2026-12-28",
-  "sources_total": 50,
+  "generated_at": "2026-12-29T10:51:56.778029+00:00",
+  "probe_date": "2026-12-29",
+  "sources_total": 65,
   "status_counts": {
-    "GREEN": 45,
-    "YELLOW": 4,
-    "RED": 1
+    "GREEN": 51,
+    "YELLOW": 5,
+    "RED": 9
   },
   "persistent_red": 0,
   "sources": [
@@ -19,10 +19,10 @@
     },
     {
       "id": "anac",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "ckan",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
@@ -59,9 +59,9 @@
     },
     {
       "id": "dati_camera",
-      "status": "YELLOW",
+      "status": "RED",
       "protocol": "sparql",
-      "http_code": "404",
+      "http_code": "503",
       "note": null,
       "ssl_fallback_used": false
     },
@@ -99,18 +99,18 @@
     },
     {
       "id": "mur_ustat",
-      "status": "GREEN",
+      "status": "YELLOW",
       "protocol": "ckan",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
       "ssl_fallback_used": false
     },
     {
       "id": "opencoesione",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "html",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
@@ -123,10 +123,10 @@
     },
     {
       "id": "mef_de",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "html",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
@@ -139,10 +139,10 @@
     },
     {
       "id": "mef_tesoro",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "html",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
@@ -163,18 +163,18 @@
     },
     {
       "id": "dait",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "html",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
       "id": "eligendo",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "html",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
@@ -187,9 +187,9 @@
     },
     {
       "id": "openga",
-      "status": "RED",
+      "status": "GREEN",
       "protocol": "ckan",
-      "http_code": "502",
+      "http_code": "200",
       "note": null,
       "ssl_fallback_used": false
     },
@@ -235,10 +235,10 @@
     },
     {
       "id": "noipa_sparql",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "sparql",
-      "http_code": "200",
-      "note": null,
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
       "ssl_fallback_used": false
     },
     {
@@ -356,7 +356,15 @@
     {
       "id": "eurostat",
       "status": "GREEN",
-      "protocol": "rest",
+      "protocol": "sdmx",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "ecb",
+      "status": "GREEN",
+      "protocol": "sdmx",
       "http_code": "200",
       "note": null,
       "ssl_fallback_used": false
@@ -403,9 +411,121 @@
     },
     {
       "id": "italiadomani",
+      "status": "RED",
+      "protocol": "html",
+      "http_code": "-",
+      "note": "Connection error (ProxyError)",
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "opencup",
       "status": "YELLOW",
       "protocol": "html",
-      "http_code": "403",
+      "http_code": "-",
+      "note": "Timeout (ConnectTimeout). Possibile blocco della rete del controllo (runner fuori Italia): non prova che la fonte sia dismessa o che i dati manchino.",
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "conto_annuale",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "siope",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "ec_ameco",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "fts",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "ted",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "202",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "istat_demo",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "istat_situas",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "istat_excel",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "senato_akn",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "eba",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "ispra_indicatori",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
+      "note": null,
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "ispra_snpa",
+      "status": "YELLOW",
+      "protocol": "html",
+      "http_code": "-",
+      "note": "Retry timeout/connection: Connection error (ConnectionError)",
+      "ssl_fallback_used": false
+    },
+    {
+      "id": "ispra_idrogeo",
+      "status": "GREEN",
+      "protocol": "html",
+      "http_code": "200",
       "note": null,
       "ssl_fallback_used": false
     }

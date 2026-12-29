@@ -1,19 +1,19 @@
 # Stato Radar
 
-Ultimo run: 2026-12-28
+Ultimo run: 2026-12-29
 
 ## Sommario
 
-- Fonti controllate: 50
-- GREEN: 45
-- YELLOW: 4
-- RED: 1
+- Fonti controllate: 65
+- GREEN: 51
+- YELLOW: 5
+- RED: 9
 
 ## Tipi sorgente
 
 | Tipo | Conteggio |
 | --- | --- |
-| catalog | 47 |
+| catalog | 63 |
 | portal | 0 |
 | source | 0 |
 
@@ -21,8 +21,8 @@ Ultimo run: 2026-12-28
 
 | Modalita' | Conteggio | Significato |
 | --- | --- | --- |
-| radar-only | 21 | Salute della fonte senza segnali di inventario |
-| catalog-watch | 29 | Inventario e drift strutturale del catalogo |
+| radar-only | 33 | Salute della fonte senza segnali di inventario |
+| catalog-watch | 32 | Inventario e drift strutturale del catalogo |
 | monitor-active | 0 | Caso ristretto con monitoraggio piu' vicino alla risorsa |
 
 Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornamento del dataset.
@@ -32,34 +32,34 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | Fonte | Tipo | Protocollo | Modalita' | Stato | HTTP code |
 | --- | --- | --- | --- | --- | --- |
 | istat_sdmx | catalog | sdmx | catalog-watch | GREEN | 200 |
-| anac | catalog | ckan | catalog-watch | GREEN | 200 |
+| anac | catalog | ckan | catalog-watch | RED | - |
 | inps | api | rest | radar-only | GREEN | 200 |
 | openbdap | catalog | ckan | catalog-watch | YELLOW | 200 |
 | inail_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
 | mim_opendata | catalog | html | catalog-watch | GREEN | 200 |
-| dati_camera | catalog | sparql | catalog-watch | YELLOW | 404 |
+| dati_camera | catalog | sparql | catalog-watch | RED | 503 |
 | dati_senato | catalog | sparql | catalog-watch | GREEN | 200 |
 | ispra_linked_data | catalog | sparql | catalog-watch | GREEN | 200 |
 | consip_open_data | catalog | ckan | catalog-watch | GREEN | 200 |
 | lavoro_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
-| mur_ustat | catalog | ckan | catalog-watch | GREEN | 200 |
-| opencoesione | catalog | html | catalog-watch | GREEN | 200 |
+| mur_ustat | catalog | ckan | catalog-watch | YELLOW | - |
+| opencoesione | catalog | html | catalog-watch | RED | - |
 | mef_dag | catalog | html | radar-only | GREEN | 200 |
-| mef_de | catalog | html | radar-only | GREEN | 200 |
+| mef_de | catalog | html | radar-only | RED | - |
 | mef_finanze | catalog | html | catalog-watch | GREEN | 200 |
-| mef_tesoro | catalog | html | catalog-watch | GREEN | 200 |
+| mef_tesoro | catalog | html | catalog-watch | RED | - |
 | opencivitas | catalog | html | catalog-watch | GREEN | 200 |
 | aifa | catalog | html | catalog-watch | GREEN | 200 |
-| dait | catalog | html | radar-only | GREEN | 200 |
-| eligendo | catalog | html | radar-only | GREEN | 200 |
+| dait | catalog | html | radar-only | RED | - |
+| eligendo | catalog | html | radar-only | RED | - |
 | mit_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
-| openga | catalog | ckan | catalog-watch | RED | 502 |
+| openga | catalog | ckan | catalog-watch | GREEN | 200 |
 | giustizia_statistiche | catalog | html | catalog-watch | GREEN | 200 |
 | corte_costituzionale | catalog | html | catalog-watch | GREEN | 200 |
 | terna_opendata | catalog | rest | radar-only | GREEN | 200 |
 | ministero_interno | catalog | ckan | radar-only | GREEN | 200 |
 | agid | catalog | ckan | catalog-watch | GREEN | 200 |
-| noipa_sparql | catalog | sparql | catalog-watch | GREEN | 200 |
+| noipa_sparql | catalog | sparql | catalog-watch | RED | - |
 | mimit_rna | catalog | ckan | catalog-watch | GREEN | 200 |
 | ministero_turismo_opendata | catalog | ckan | radar-only | GREEN | 200 |
 | ministero_salute | catalog | ckan | catalog-watch | GREEN | 200 |
@@ -74,19 +74,42 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | agenas | catalog | html | radar-only | GREEN | 200 |
 | gse | catalog | html | radar-only | YELLOW | - |
 | istat_dbnomics | catalog | rest | radar-only | GREEN | 200 |
-| eurostat | api | rest | radar-only | GREEN | 200 |
+| eurostat | catalog | sdmx | catalog-watch | GREEN | 200 |
+| ecb | catalog | sdmx | catalog-watch | GREEN | 200 |
 | normattiva | api | rest | radar-only | GREEN | 200 |
-| oecd | catalog | sdmx | radar-only | GREEN | 200 |
+| oecd | catalog | sdmx | catalog-watch | GREEN | 200 |
 | camcom_marche | catalog | html | radar-only | GREEN | 200 |
 | cnel_archivio | catalog | html | radar-only | GREEN | 200 |
 | comune_bologna_opendata | catalog | html | radar-only | GREEN | 200 |
-| italiadomani | catalog | html | radar-only | YELLOW | 403 |
+| italiadomani | catalog | html | radar-only | RED | - |
+| opencup | catalog | html | radar-only | YELLOW | - |
+| conto_annuale | catalog | html | radar-only | GREEN | 200 |
+| siope | catalog | html | radar-only | GREEN | 200 |
+| ec_ameco | catalog | html | radar-only | GREEN | 200 |
+| fts | catalog | html | radar-only | GREEN | 200 |
+| ted | catalog | html | radar-only | GREEN | 202 |
+| istat_demo | catalog | html | radar-only | GREEN | 200 |
+| istat_situas | catalog | html | radar-only | GREEN | 200 |
+| istat_excel | catalog | html | radar-only | GREEN | 200 |
+| senato_akn | catalog | html | radar-only | GREEN | 200 |
+| eba | catalog | html | radar-only | GREEN | 200 |
+| ispra_indicatori | catalog | html | radar-only | GREEN | 200 |
+| ispra_snpa | catalog | html | radar-only | YELLOW | - |
+| ispra_idrogeo | catalog | html | radar-only | GREEN | 200 |
 
 ## Note
 
+- `anac`: Connection error (ProxyError)
 - `openbdap`: HTTP 200 | content-type: text/html | url finale: https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_list?limit=1 | CKAN API returned non-JSON content
-- `dati_camera`: HTTP 404 | content-type: text/html; charset=utf-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
-- `openga`: HTTP 502 | content-type: text/html | url finale: https://openga.giustizia-amministrativa.it/api/3/action/package_list?limit=1 | Portale CKAN Giustizia Amministrativa — ~270 dataset su ricorsi TAR+CDS, sentenze, ordinanze, pareri. CC-BY 4.0. Aggiornamento mensile. Si incastra con civile_flussi (giustizia ordinaria).
-
+- `dati_camera`: HTTP 503 | content-type: text/html; charset=UTF-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
+- `mur_ustat`: Retry timeout/connection: Timeout (ConnectTimeout)
+- `opencoesione`: Connection error (ProxyError)
+- `mef_de`: Connection error (ProxyError)
+- `mef_tesoro`: Connection error (ProxyError)
+- `dait`: Connection error (ProxyError)
+- `eligendo`: Connection error (ProxyError)
+- `noipa_sparql`: Connection error (ProxyError)
 - `gse`: Retry timeout/connection: Timeout (ConnectTimeout)
-- `italiadomani`: HTTP 403 | content-type: text/html | url finale: https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html | Catalogo Open Data PNRR (ReGiS/Sogei): le pagine dei dataset dichiarano licenza CC-BY-4.0. Da questa rete il fetch diretto risponde 403 Akamai: il probe radar può richiedere proxy/CI.
+- `italiadomani`: Connection error (ProxyError)
+- `opencup`: Timeout (ConnectTimeout). Possibile blocco della rete del controllo (runner fuori Italia): non prova che la fonte sia dismessa o che i dati manchino.
+- `ispra_snpa`: Retry timeout/connection: Connection error (ConnectionError)
