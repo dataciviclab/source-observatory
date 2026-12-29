@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import urlsplit
 
-from lab_connectors.discovery.classify import (
+from lab_connectors.discovery import (
     is_file_like,
     is_sdmx_url,
     is_sparql_endpoint,

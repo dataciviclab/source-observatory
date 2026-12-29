@@ -24,8 +24,8 @@ from typing import Any
 
 import duckdb
 from lab_connectors.duckdb import safe_connect
-from lab_connectors.gcs.paths import CLEAN_BUCKET, parse_gs_url
-from lab_connectors.http import HttpClient
+from lab_connectors.gcs import CLEAN_BUCKET, public_url
+from lab_connectors.http import HttpClient, download
 
 from scripts.paths import (
     CATALOG_INVENTORY_REPORT_PATH,
@@ -158,7 +158,7 @@ def _gcs_object_info(uri: str, *, timeout: int = 5) -> dict[str, Any] | None:
         return cached[1]
     client = HttpClient(timeout=timeout)
     try:
-        result = client.head(_public_url(uri))
+        result = client.head(public_url(uri))
         if not result.is_ok or result.response is None:
             info = None
         else:
@@ -361,71 +361,46 @@ def _artifact_cache_info(
 # ── GCS download helpers ──────────────────────────────────────────────────────
 
 
-def _public_url(uri: str) -> str:
-    """Convert gs://bucket/key → https://storage.googleapis.com/bucket/key."""
-    if not uri.startswith("gs://"):
-        return uri
-    bucket, key = parse_gs_url(uri)
-    return f"https://storage.googleapis.com/{bucket}/{key}"
-
-
-def _gs_to_s3(uri: str) -> str:
-    """Convert gs://bucket/key → s3://bucket/key for DuckDB httpfs.
-
-    DuckDB's httpfs extension reads GCS public buckets via the S3 API,
-    using ``s3://`` URIs with ``s3_endpoint = storage.googleapis.com``.
-    """
-    bucket, key = parse_gs_url(uri)
-    return f"s3://{bucket}/{key}"
-
-
 def _direct_cache_info(
     uri: str,
     *,
     selected_reason: str | None = None,
     gcs_last_modified: str | None = None,
 ) -> dict[str, Any]:
-    """Cache info per artifact letto direttamente da GCS via S3 (nessun file locale)."""
+    """Cache info per artifact letto direttamente da GCS via HTTPS (nessun file locale)."""
     return {
         "source": "gcs_direct",
         "uri": uri,
         "selected_reason": selected_reason,
         "gcs_last_modified": gcs_last_modified,
-        "note": "Lettura diretta da GCS via S3 — nessuna cache locale.",
+        "note": "Lettura diretta da GCS via HTTPS — nessuna cache locale.",
     }
 
 
-def _probe_s3_parquet(s3_uri: str) -> bool:
-    """Prova a leggere una riga da un parquet su S3 via DuckDB httpfs.
+def _probe_gcs_parquet(url: str) -> bool:
+    """Prova a leggere una riga da un parquet GCS pubblico via HTTPS/DuckDB.
 
-    Restituisce True se l'URI è raggiungibile, False altrimenti.
+    Restituisce True se l'URL è raggiungibile, False altrimenti.
     Usata da ``auto`` backend per decidere se usare il path remoto o
     cascare sulla cache locale.
     """
     from lab_connectors.duckdb import gcs_connect
 
     try:
-        with gcs_connect(s3_uri) as con:
-            row = con.execute(f"SELECT 1 FROM read_parquet('{s3_uri}') LIMIT 1").fetchone()
+        with gcs_connect(url) as con:
+            row = con.execute("SELECT 1 FROM read_parquet(?) LIMIT 1", [url]).fetchone()
             return row is not None
     except Exception:
         return False
 
 
 def _download_public_to_temp(uri: str, tmp_path: Path) -> None:
-    """Scarica un artifact GCS pubblico su file temporaneo via HttpClient.
+    """Scarica un artifact GCS pubblico su file temporaneo via download LC.
 
     Usato per artifact JSON (es. catalog_inventory_report.json).
-    I parquet usano DuckDB S3 diretto (vedi _resolved_artifact → _ParquetArtifact).
+    I parquet usano DuckDB via HTTPS diretto (vedi _resolved_artifact → _ParquetArtifact).
     """
-    client = HttpClient(timeout=120)
-    try:
-        result = client.get(_public_url(uri))
-        if not result.is_ok or result.response is None:
-            raise RuntimeError(f"Failed to download {uri}: {result.err}")
-        tmp_path.write_bytes(result.response.content)
-    finally:
-        client.close()
+    tmp_path.write_bytes(download(public_url(uri), timeout=120))
 
 
 def _copy_gcs_to_temp(uri: str, artifact_name: str) -> Path:
@@ -492,11 +467,11 @@ def _resolved_artifact(artifact: _ParquetArtifact | _JsonArtifact):
         if uri is None:
             raise FileNotFoundError(f"{artifact.name}: nessun GCS URI configurato")
         if isinstance(artifact, _ParquetArtifact):
-            s3_uri = _gs_to_s3(uri)
-            if validate and not _probe_s3_parquet(s3_uri):
+            gcs_url = public_url(uri)
+            if validate and not _probe_gcs_parquet(gcs_url):
                 raise FileNotFoundError(f"{artifact.name}: GCS non leggibile ({uri})")
-            return s3_uri, _direct_cache_info(
-                s3_uri,
+            return gcs_url, _direct_cache_info(
+                gcs_url,
                 selected_reason=reason,
                 gcs_last_modified=gcs_last_modified,
             )
@@ -522,8 +497,8 @@ def _resolved_artifact(artifact: _ParquetArtifact | _JsonArtifact):
             raise FileNotFoundError(f"{artifact.name}: nessun GCS URI configurato")
         # Per i parquet _yield_gcs verifica la leggibilità; per JSON scarica.
         if isinstance(artifact, _ParquetArtifact):
-            s3_uri, cache = _yield_gcs("explicit_gcs", validate=False)
-            yield s3_uri, cache
+            gcs_url, cache = _yield_gcs("explicit_gcs", validate=False)
+            yield gcs_url, cache
             return
         tmp_path, cache = _yield_gcs("explicit_gcs")
         try:
@@ -542,7 +517,7 @@ def _resolved_artifact(artifact: _ParquetArtifact | _JsonArtifact):
             yield local_path, _local_info("local_newer")
             return
         try:
-            s3_uri, cache = _yield_gcs("gcs_newer")
+            gcs_url, cache = _yield_gcs("gcs_newer")
         except Exception:
             if local_fresh:
                 yield (
@@ -555,12 +530,12 @@ def _resolved_artifact(artifact: _ParquetArtifact | _JsonArtifact):
                 return
             raise
         if isinstance(artifact, _ParquetArtifact):
-            yield s3_uri, cache
+            yield gcs_url, cache
             return
         try:
-            yield s3_uri, cache
+            yield gcs_url, cache
         finally:
-            s3_uri.unlink(missing_ok=True)
+            gcs_url.unlink(missing_ok=True)
         return
 
     if local_available and local_valid:
@@ -580,14 +555,14 @@ def _resolved_artifact(artifact: _ParquetArtifact | _JsonArtifact):
         )
 
     if uri is not None and gcs_info is not None:
-        s3_uri, cache = _yield_gcs("gcs_only")
+        gcs_url, cache = _yield_gcs("gcs_only")
         if isinstance(artifact, _ParquetArtifact):
-            yield s3_uri, cache
+            yield gcs_url, cache
             return
         try:
-            yield s3_uri, cache
+            yield gcs_url, cache
         finally:
-            s3_uri.unlink(missing_ok=True)
+            gcs_url.unlink(missing_ok=True)
         return
 
     raise FileNotFoundError(

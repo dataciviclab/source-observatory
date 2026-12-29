@@ -18,9 +18,8 @@ from typing import Any, Literal
 from urllib.parse import urlsplit
 
 import requests
-from lab_connectors.discovery.classify import is_sdmx_url
-from lab_connectors.http import HttpClient, HttpFallbackError
-from lab_connectors.http.types import ResponseLike
+from lab_connectors.discovery import is_sdmx_url
+from lab_connectors.http import HttpClient, HttpFallbackError, ResponseLike
 
 USER_AGENT = "DataCivicLab-SourceObservatory/1.0"
 TIMEOUT_SECONDS = 10

@@ -163,8 +163,8 @@ def _extract_year_range(
 
     Ritorna (None, None) se non trova nulla.
     """
-    from lab_connectors.discovery.infer import infer_years_from_columns
-    from lab_connectors.discovery.links import extract_years as _filename_years
+    from lab_connectors.discovery import extract_years as _filename_years
+    from lab_connectors.discovery import infer_years_from_columns
 
     # 1. anni da nomi colonna
     y_cols = infer_years_from_columns(columns)

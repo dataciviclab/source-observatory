@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from lab_connectors.http.sparql import execute_sparql
+from lab_connectors.http import execute_sparql
 
 from .base import CollectorResult
 

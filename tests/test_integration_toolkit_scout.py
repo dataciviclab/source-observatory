@@ -5,8 +5,7 @@ Nessuna dipendenza di rete — solo funzioni pure.
 """
 
 import pytest
-from lab_connectors.discovery.classify import resolve_preview_kind
-from lab_connectors.discovery.infer import infer_granularity, infer_years
+from lab_connectors.discovery import infer_granularity, infer_years, resolve_preview_kind
 
 pytestmark = pytest.mark.contract
 

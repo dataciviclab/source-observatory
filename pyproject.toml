@@ -28,7 +28,7 @@ dependencies = [
   "requests>=2.34.2",
   "pyyaml>=6.0.3",
   "jsonschema>=4.26.0",
-  "lab-connectors @ git+https://github.com/dataciviclab/lab-connectors.git",
+  "lab-connectors==0.22.0",
 ]
 
 [project.optional-dependencies]
@@ -44,7 +44,7 @@ central = [
   "duckdb>=1.5.3",
   "pandas>=3.0.3",
   "pyarrow>=24.0.0",
-  "lab-connectors[gcs] @ git+https://github.com/dataciviclab/lab-connectors.git",
+  "lab-connectors[gcs]==0.22.0",
 ]
 dev = [
   "pytest>=9.0.3",

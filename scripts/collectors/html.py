@@ -12,7 +12,7 @@ Output:
 
 Non fa full crawl (191 pagine). Campiona per stimare.
 
-Il motore di estrazione link è in ``lab_connectors.discovery.links``.
+Il motore di estrazione link è in ``lab_connectors.discovery``.
 Questo modulo è solo orchestratore: fetch pagine, costruisce righe SO, calcola summary.
 
 Uso:
@@ -28,10 +28,13 @@ import time
 from collections import Counter
 from typing import Any
 
-from lab_connectors.discovery.classify import resolve_preview_kind
-from lab_connectors.discovery.links import DataLink, extract_data_links, group_links
-from lab_connectors.http import HttpClient
-from lab_connectors.http.probe import probe_url_headers
+from lab_connectors.discovery import (
+    DataLink,
+    extract_data_links,
+    group_links,
+    resolve_preview_kind,
+)
+from lab_connectors.http import HttpClient, probe_url_headers
 
 from scripts.collectors.robots import RobotsGuard
 from scripts.engine.portal import fetch_sitemap_pages, probe_html_portal
@@ -67,15 +70,15 @@ def _extract_page_meta(html: str) -> dict[str, str]:
 
 
 def _extract_prefix(filename: str) -> str:
-    """Delega a lab_connectors.discovery.links."""
-    from lab_connectors.discovery.links import extract_prefix
+    """Delega a lab_connectors.discovery."""
+    from lab_connectors.discovery import extract_prefix
 
     return extract_prefix(filename)
 
 
 def _extract_years(filename: str) -> list[int]:
-    """Delega a lab_connectors.discovery.links."""
-    from lab_connectors.discovery.links import extract_years
+    """Delega a lab_connectors.discovery."""
+    from lab_connectors.discovery import extract_years
 
     return extract_years(filename)
 
@@ -154,7 +157,7 @@ def _compute_summary(
 ) -> dict[str, Any]:
     """Calcola le statistiche aggregate da una lista di DataLink.
 
-    Usa ``group_links`` da ``lab_connectors.discovery.links``.
+    Usa ``group_links`` da ``lab_connectors.discovery``.
     """
     # Statistiche base
     by_format: dict[str, int] = {}
@@ -727,7 +730,7 @@ def collect(source_id: str, source_cfg: dict[str, Any], captured_at: str) -> Col
       - homepage only → quick probe only
 
     Il motore di estrazione e raggruppamento è in
-    ``lab_connectors.discovery.links``.
+    ``lab_connectors.discovery``.
     Questo modulo orchestra: fetch pagine, costruisce righe SO, calcola summary.
 
     Returns:

@@ -1,7 +1,7 @@
 """
 Test collectors/sparql.py — collect e validate_items (con execute_sparql mockato).
 
-Nessuna rete: execute_sparql (da lab_connectors.http.sparql) è mockato.
+Nessuna rete: execute_sparql (da lab_connectors.http) è mockato.
 Nota: _endpoint_cache è module-level, quindi ogni test usa un endpoint
 diverso per evitare contaminazione.
 """
