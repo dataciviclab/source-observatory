@@ -1,6 +1,6 @@
 # Stato Radar
 
-Ultimo run: 2026-12-29
+Ultimo run: 2026-12-30
 
 ## Sommario
 
@@ -42,7 +42,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | ispra_linked_data | catalog | sparql | catalog-watch | GREEN | 200 |
 | consip_open_data | catalog | ckan | catalog-watch | GREEN | 200 |
 | lavoro_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
-| mur_ustat | catalog | ckan | catalog-watch | GREEN | 200 |
+| mur_ustat | catalog | ckan | catalog-watch | YELLOW | - |
 | opencoesione | catalog | html | catalog-watch | GREEN | 200 |
 | mef_dag | catalog | html | radar-only | GREEN | 200 |
 | mef_de | catalog | html | radar-only | GREEN | 200 |
@@ -94,14 +94,14 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | senato_akn | catalog | html | radar-only | GREEN | 200 |
 | eba | catalog | html | radar-only | GREEN | 200 |
 | ispra_indicatori | catalog | html | radar-only | GREEN | 200 |
-| ispra_snpa | catalog | html | radar-only | YELLOW | - |
+| ispra_snpa | catalog | html | radar-only | GREEN | 200 |
 | ispra_idrogeo | catalog | html | radar-only | GREEN | 200 |
 
 ## Note
 
 - `openbdap`: HTTP 200 | content-type: text/html | url finale: https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_list?limit=1 | CKAN API returned non-JSON content
 - `dati_camera`: HTTP 503 | content-type: text/plain; charset=utf-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
+- `mur_ustat`: Retry timeout/connection: Timeout (ConnectTimeout)
 - `gse`: Retry timeout/connection: Timeout (ConnectTimeout)
 - `italiadomani`: HTTP 403 | content-type: text/html | url finale: https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html | Catalogo Open Data PNRR (ReGiS/Sogei): le pagine dei dataset dichiarano licenza CC-BY-4.0. Da questa rete il fetch diretto risponde 403 Akamai: il probe radar può richiedere proxy/CI.
 - `opencup`: Timeout (ConnectTimeout). Possibile blocco della rete del controllo (runner fuori Italia): non prova che la fonte sia dismessa o che i dati manchino.
-- `ispra_snpa`: Retry timeout/connection: Timeout (ReadTimeout)
