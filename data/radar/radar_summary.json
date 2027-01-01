@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-31T10:42:49.947285+00:00",
-  "probe_date": "2026-12-31",
+  "generated_at": "2027-01-01T10:58:05.138310+00:00",
+  "probe_date": "2027-01-01",
   "sources_total": 65,
   "status_counts": {
-    "GREEN": 59,
-    "YELLOW": 5,
-    "RED": 1
+    "GREEN": 57,
+    "YELLOW": 4,
+    "RED": 4
   },
   "persistent_red": 1,
   "sources": [
     {
       "id": "istat_sdmx",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "sdmx",
-      "http_code": "200",
+      "http_code": "500",
       "note": null,
       "ssl_fallback_used": false
     },
@@ -64,7 +64,7 @@
       "http_code": "503",
       "note": null,
       "ssl_fallback_used": false,
-      "red_streak": 4
+      "red_streak": 5
     },
     {
       "id": "dati_senato",
@@ -84,9 +84,9 @@
     },
     {
       "id": "consip_open_data",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "ckan",
-      "http_code": "200",
+      "http_code": "503",
       "note": null,
       "ssl_fallback_used": false
     },
@@ -100,10 +100,10 @@
     },
     {
       "id": "mur_ustat",
-      "status": "YELLOW",
+      "status": "GREEN",
       "protocol": "ckan",
-      "http_code": "-",
-      "note": "Retry timeout/connection: Timeout (ConnectTimeout)",
+      "http_code": "200",
+      "note": null,
       "ssl_fallback_used": false
     },
     {
@@ -436,9 +436,9 @@
     },
     {
       "id": "siope",
-      "status": "GREEN",
+      "status": "RED",
       "protocol": "html",
-      "http_code": "200",
+      "http_code": "503",
       "note": null,
       "ssl_fallback_used": false
     },

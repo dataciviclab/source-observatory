@@ -1,13 +1,13 @@
 # Stato Radar
 
-Ultimo run: 2026-12-31
+Ultimo run: 2027-01-01
 
 ## Sommario
 
 - Fonti controllate: 65
-- GREEN: 59
-- YELLOW: 5
-- RED: 1
+- GREEN: 57
+- YELLOW: 4
+- RED: 4
 
 ## Tipi sorgente
 
@@ -31,7 +31,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 
 | Fonte | Tipo | Protocollo | Modalita' | Stato | HTTP code |
 | --- | --- | --- | --- | --- | --- |
-| istat_sdmx | catalog | sdmx | catalog-watch | GREEN | 200 |
+| istat_sdmx | catalog | sdmx | catalog-watch | RED | 500 |
 | anac | catalog | ckan | catalog-watch | GREEN | 200 |
 | inps | api | rest | radar-only | GREEN | 200 |
 | openbdap | catalog | ckan | catalog-watch | YELLOW | 200 |
@@ -40,9 +40,9 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | dati_camera | catalog | sparql | catalog-watch | RED | 503 |
 | dati_senato | catalog | sparql | catalog-watch | GREEN | 200 |
 | ispra_linked_data | catalog | sparql | catalog-watch | GREEN | 200 |
-| consip_open_data | catalog | ckan | catalog-watch | GREEN | 200 |
+| consip_open_data | catalog | ckan | catalog-watch | RED | 503 |
 | lavoro_opendata | catalog | ckan | catalog-watch | GREEN | 200 |
-| mur_ustat | catalog | ckan | catalog-watch | YELLOW | - |
+| mur_ustat | catalog | ckan | catalog-watch | GREEN | 200 |
 | opencoesione | catalog | html | catalog-watch | GREEN | 200 |
 | mef_dag | catalog | html | radar-only | GREEN | 200 |
 | mef_de | catalog | html | radar-only | GREEN | 200 |
@@ -84,7 +84,7 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 | italiadomani | catalog | html | radar-only | YELLOW | 403 |
 | opencup | catalog | html | radar-only | YELLOW | - |
 | conto_annuale | catalog | html | radar-only | GREEN | 200 |
-| siope | catalog | html | radar-only | GREEN | 200 |
+| siope | catalog | html | radar-only | RED | 503 |
 | ec_ameco | catalog | html | radar-only | GREEN | 200 |
 | fts | catalog | html | radar-only | GREEN | 200 |
 | ted | catalog | html | radar-only | GREEN | 202 |
@@ -99,9 +99,11 @@ Nota: lo stato radar descrive la salute della fonte, non il valore o l'aggiornam
 
 ## Note
 
+- `istat_sdmx`: HTTP 500 | content-type: text/plain | url finale: https://esploradati.istat.it/SDMXWS/rest/dataflow/IT1?detail=allstubs | Endpoint SDMX ricco e ad alto valore per scouting e source-check.
 - `openbdap`: HTTP 200 | content-type: text/html | url finale: https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/package_list?limit=1 | CKAN API returned non-JSON content
 - `dati_camera`: HTTP 503 | content-type: text/plain; charset=utf-8 | url finale: https://dati.camera.it/sparql | Catalogo linked-data Camera inventariabile via query SPARQL custom. Il template DCAT generico non valorizza titolo e descrizione perché l'endpoint usa dc:title e dc:description.
-- `mur_ustat`: Retry timeout/connection: Timeout (ConnectTimeout)
+- `consip_open_data`: HTTP 503 | url finale: https://dati.consip.it/api/3/action/package_list?limit=1 | Catalogo CKAN piccolo ma difendibile per catalog-watch. I source-check dataset-specifici hanno confermato che il catalogo contiene almeno due target primari e un support dataset utile per il filone Consip acquisti PA.
 - `gse`: Retry timeout/connection: Timeout (ConnectTimeout)
 - `italiadomani`: HTTP 403 | content-type: text/html | url finale: https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html | Catalogo Open Data PNRR (ReGiS/Sogei): le pagine dei dataset dichiarano licenza CC-BY-4.0. Da questa rete il fetch diretto risponde 403 Akamai: il probe radar può richiedere proxy/CI.
 - `opencup`: Timeout (ConnectTimeout). Possibile blocco della rete del controllo (runner fuori Italia): non prova che la fonte sia dismessa o che i dati manchino.
+- `siope`: HTTP 503 | content-type: text/html | url finale: https://www.siope.it/ | SIOPE (Sistema Informativo delle Operazioni degli Enti Pubblici): la homepage riporta solo «Copyright 2015 Siope - Banca d'Italia», senza pagina di licenza o termini di riuso; i file open sono sotto /documenti/siope2/open/last/. unknown.
